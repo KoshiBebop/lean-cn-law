@@ -7,9 +7,11 @@ import CnLaw.Kernel.Organization
 版本：2023-12-29 第十四届全国人大常委会第七次会议《中华人民共和国刑法修正案（十二）》修正、
 2024-03-01 施行现行有效文本（`cn_08_001`，版别 `"2024-03-01"`，与仓库固定语料镜像逐字一致）。
 
-配套司法解释（逐字核对官方公布与仓库司法解释镜像文本）：
+配套司法解释与规范性文件（逐字核对官方公布与仓库语料镜像文本）：
 1. 《最高人民法院、最高人民检察院关于办理非法利用信息网络、帮助信息网络犯罪活动等刑事案件适用法律若干问题的解释》
-   （`法释〔2019〕15号`，2019-11-01 施行，待登记标识 `fashi_2019_15`）第1至18条。
+   （`法释〔2019〕15号`，2019-11-01 施行，待登记标识 `fashi_2019_15`）第1至18条；
+2. 《最高人民法院、最高人民检察院、公安部关于办理帮助信息网络犯罪活动等刑事案件有关问题的意见》
+   （`法发〔2025〕12号`，2025-07-22 印发、2025-07-28 公布施行，待登记标识 `fafa_2025_12`）第5点。
 
 阅读与核验导航：
 1. **第285条、第286条与第287条计算机系统侵入、控制、破坏及工具型犯罪转致**：
@@ -18,8 +20,8 @@ import CnLaw.Kernel.Organization
    核验网络接入计算存储传输、网络应用服务、网络公共服务三类网络服务提供者主体（第1条），严格证成**“经监管部门责令采取改正措施而拒不改正”**行政前置阻断铁律（无监管部门责令整改文书或欠缺法定依据、明确合理要求及整改能力时，即便四项危害结果全部发生亦严格否定刑事责任），并逐项量化第3至6条四类入罪结果（违法视频200个／其他违法信息2000个及10:1整数比例折算、账号2000个、群成员3000或关注30000、点击50000；用户信息泄露500／5000／50000条及100:10:1三档整数比例折算；可能判处60个月以上有期徒刑或四类重罪等影响定罪量刑证据灭失；日志留存与实名认证缺失等七类其他严重情节）及第3款择一重罪竞合；
 3. **第287条之一（`ArticleId.inserted 287 1`）非法利用信息网络罪与《法释〔2019〕15号》第7至10条**：
    界定第7条“违法犯罪”包含犯罪行为与属刑法分则行为类型但尚未构成犯罪的违法行为（排除非分则行为类型的一般违规），覆盖设立违法犯罪网站群组（第8条含设立目的与设立后主要用途）、发布违禁管制物品信息与为实施诈骗等发布信息（第9条含链接、截屏、二维码、账号密码等指引访问服务），并核验第10条网站3个／注册账号2000、群组5个／群成员1000、网站发帖100／发送账号2000／群成员3000／社交关注30000、违法所得1万元（`1_000_000`分）及二年内因三类网络违法受过行政处罚再犯的入罪门槛与择一重罪处断；
-4. **第287条之二（`ArticleId.inserted 287 2`）帮助信息网络犯罪活动罪（“帮信罪”）与《法释〔2019〕15号》第11至18条**：
-   建模第11条七类“明知”推定情形与**“但是有相反证据的除外”**法定反证推翻门禁（相反证据确证时一票推翻全部七类推定），建模第13条上游犯罪行为确认与被帮助人未到案、未裁判或未达刑事责任年龄相独立的认定规则，核验第16条未经处理或应追诉数额累计规则、第12条**三制式入罪体系**（上游犯罪查证属实时的`1×`标准门槛：3个对象／支付结算20万元=`20_000_000`分／广告推广提供资金5万元=`5_000_000`分／违法所得1万元=`1_000_000`分；上游查证属实且二年内受过网络行政处罚再犯的无金额门槛通道；以及第12条第2款“确因客观条件限制无法查证被帮助对象是否达到犯罪的程度”时的**`5×`高门槛例外**：支付结算100万元=`100_000_000`分／广告资金25万元=`25_000_000`分／违法所得5万元=`5_000_000`分或造成特别严重后果），并衔接第17条36至60个月职业禁止（刑法第37条之一）与管制缓刑禁止令（第72条第2款）及第287条之二第3款择一重罪竞合。
+4. **第287条之二（`ArticleId.inserted 287 2`）帮助信息网络犯罪活动罪（“帮信罪”）与《法释〔2019〕15号》第11至18条、《法发〔2025〕12号》第5点**：
+   严格区分第11条七类“明知”推认依据是否可用（`presumptionBasisAvailable`）、“但是有相反证据的除外”对第11条推认通道的阻断作用（`rebuttalEffect`，阻断推定本身不当然证明行为人主观不知）与依《法发〔2025〕12号》第5点结合认知能力、职业身份、既往经历及供述辩解等作出的最终三值“明知”综合认定（`finalKnowingFinding`，独立进入第287条之二定罪门槛），避免由单一交易异常信号与反证标否直接跳入定罪；建模第13条上游犯罪行为确认与被帮助人未到案、未裁判或未达刑事责任年龄相独立的认定规则，核验第16条未经处理或应追诉数额累计规则、第12条**三制式入罪体系**（上游犯罪查证属实时的`1×`标准门槛：3个对象／支付结算20万元=`20_000_000`分／广告推广提供资金5万元=`5_000_000`分／违法所得1万元=`1_000_000`分；上游查证属实且二年内受过网络行政处罚再犯的无金额门槛通道；以及第12条第2款“确因客观条件限制无法查证被帮助对象是否达到犯罪的程度”时的**`5×`高门槛例外**：支付结算100万元=`100_000_000`分／广告资金25万元=`25_000_000`分／违法所得5万元=`5_000_000`分或造成特别严重后果），并衔接第17条36至60个月职业禁止（刑法第37条之一）与管制缓刑禁止令（第72条第2款）及第287条之二第3款择一重罪竞合。
 
 模型边界：金额统一以整数“分”（`Nat`，`1 元 = 100 分`）精确运算，比例折算统一采用无截断整数线性组合，自由刑与职业禁止期限按整月核计（`1 年 = 12 个月`）。未查明事实在强克林三值逻辑下保持 `.undetermined`。《法释〔2011〕19号》关于第285、286条具体台数与违法所得的细分证据采信、第15条“犯罪情节轻微”不起诉或免予刑事处罚的裁量权衡，以及第18条罚金具体数额的量刑综合裁量由外部证据与总则规范另核。
 -/
@@ -1803,10 +1805,24 @@ theorem art287_1Evaluation_iff_and_heavier_competition :
       ("为他人逃避监管", [.aidedOthersToEvadeSupervision]),
       ("其他足以认定", [.otherSufficientKnowingGrounds])] }
 
-/-- 《法释〔2019〕15号》第11条“明知”推定与相反证据反证事实。 -/
+/-- 《法释〔2019〕15号》第11条推认信号、相反证据与《法发〔2025〕12号》第5点全案综合“明知”认定事实：
+- `presumptionStatus`：第11条七类客观推定事由的查证状态；
+- `contraryEvidence`：第11条但书“但是有相反证据的除外”中针对推定的相反证据状态（仅阻断第11条推认通道，不当然证明行为人主观不知）；
+- `comprehensiveKnowingFinding`：结合行为时间、方式、次数、工具、规避监管、非法获利及行为人认知能力、职业身份、既往经历、与被帮助对象关系及供述辩解等作出的最终三值“明知”综合认定。 -/
 @[legal_model] structure Art11KnowingFacts where
   presumptionStatus : Art11KnowingPresumptionProng → FactStatus
   contraryEvidence : FactStatus
+  comprehensiveKnowingFinding : FactStatus
+
+/-- 帮信罪“明知”三层区分核验输出：
+1. `presumptionBasisAvailable`：第11条推认依据是否可用（任一推定事由确证且排除相反证据时为 `.established`，有相反证据时推认依据被阻断为 `.negated`）；
+2. `rebuttalEffect`：第11条但书反证阻断作用状态（`.established` 表示第11条推认通道被反证阻断，不直接等同于证明主观不知）；
+3. `finalKnowingFinding`：经全案综合判断得出的最终三值“明知”事实认定（独立进入第287条之二定罪门槛）。 -/
+@[legal_model] structure Art11KnowingAssessment where
+  presumptionBasisAvailable : FactStatus
+  rebuttalEffect : FactStatus
+  finalKnowingFinding : FactStatus
+  deriving DecidableEq, Repr
 
 /-- 汇总第11条七类推定事由析取状态。 -/
 @[legal_model] def art11AnyPresumption (f : Art11KnowingFacts) : FactStatus :=
@@ -1818,21 +1834,30 @@ theorem art287_1Evaluation_iff_and_heavier_competition :
             ((f.presumptionStatus .aidedOthersToEvadeSupervision).or
               (f.presumptionStatus .otherSufficientKnowingGrounds))))))
 
-/-- 《法释〔2019〕15号》第11条“明知”三值认定模型（含**“但是有相反证据的除外”**反证推翻规则）：
-当 `contraryEvidence = .established`（例如确有证据证明行为人被蒙骗而不知情）时，无论七类推定事由成立多少项，结果恒为 `.negated`；
-当 `contraryEvidence = .undetermined` 且有推定事由时，保持 `.undetermined`（排除有罪推定）；
-仅当 `contraryEvidence = .negated` 且至少一项推定（或直接明知证据）确证时，方确证为 `.established`。 -/
+/-- 《法释〔2019〕15号》第11条与《法发〔2025〕12号》第5点“明知”三层区分核验模型：
+1. `presumptionBasisAvailable` 仅刻画第11条推认依据是否可用：任一推定事由确证且相反证据标否时为 `.established`，相反证据待查时为 `.undetermined`，相反证据成立或无推定事由时为 `.negated`；
+2. `rebuttalEffect` 独立记录第11条但书反证阻断作用：相反证据成立仅阻断第11条推认通道，不当然证明行为人主观不知；
+3. `finalKnowingFinding` 独立承载结合认知能力、职业身份、既往经历及供述辩解等作出的最终三值“明知”综合认定，避免从推认依据可用直接跳入定罪。 -/
 @[legal_model] def art11KnowingDetermination :
-    LegalModel (Art11KnowingFacts → FactStatus) :=
+    LegalModel (Art11KnowingFacts → Art11KnowingAssessment) :=
   ⟨{ source := art11KnowingPresumptionProngs.reading.source
      supporting := art11KnowingPresumptionProngs.reading.supporting ++ [
        ⟨art287_2AidModalities.reading.source, .relatedProvision,
-        "对应刑法第287条之二第1款‘明知他人利用信息网络实施犯罪’主观要件。"⟩]
+        "对应刑法第287条之二第1款‘明知他人利用信息网络实施犯罪’主观要件。"⟩,
+       ⟨⟨⟨.pending "fafa_2025_12"
+            "最高人民法院、最高人民检察院、公安部关于办理帮助信息网络犯罪活动等刑事案件有关问题的意见",
+            "2025-07-28", 5, "1"⟩,
+         "认定刑法第二百八十七条之二规定的“明知他人利用信息网络实施犯罪”，应当根据行为人提供帮助的时间、方式、次数、工具、相关行为是否违反法律禁止性规定、行为人是否逃避监管或者规避调查以及非法获利等情况，结合行为人的认知能力、职业身份、既往经历、与被帮助对象的关系及其供述和辩解等综合认定。"⟩,
+        .authoritativeInterpretation,
+        "两高一部2025年意见第5点：须结合行为人认知能力、职业身份、既往经历及供述辩解等全案综合认定‘明知’。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "第11条建立可反驳的事实推定结构：七类情形任一确证且排除相反证据时认定‘明知’；一旦相反证据成立（`contraryEvidence = .established`），立即推翻全部七类推定而否定‘明知’。"
-     scopeNote := "防止将客观异常信号机械等同于不可反驳的拟制明知。"
-     externalFacts := ["监管告知、举报记录、交易对价异常度、工具专门性、隐蔽加密销毁措施及行为人受蒙骗等相反证据。"] },
-   fun f => (art11AnyPresumption f).and f.contraryEvidence.not⟩
+     conclusion := "将第11条推认依据可用性、但书反证对推认通道的阻断作用与最终全案综合‘明知’认定三层分离：推认依据可用不直接替代最终‘明知’认定；反证成立阻断第11条推认通道，但不当然证明行为人主观不知。"
+     scopeNote := "下游第287条之二定罪门槛仅消费最终综合认定 `finalKnowingFinding`，而不以 `presumptionBasisAvailable` 径行定罪。"
+     externalFacts := ["监管告知、举报记录、交易价格方式异常度、工具专门性、隐蔽加密销毁措施、针对推定的相反证据，以及结合认知能力、职业身份、既往经历与供辩等形成的最终综合‘明知’认定。"] },
+   fun f =>
+     { presumptionBasisAvailable := (art11AnyPresumption f).and f.contraryEvidence.not
+       rebuttalEffect := f.contraryEvidence
+       finalKnowingFinding := f.comprehensiveKnowingFinding }⟩
 
 /-- 《法释〔2019〕15号》第13条上游被帮助对象犯罪行为确认及程序状态事实。 -/
 @[legal_model] structure Art13UpstreamFacts where
@@ -2131,7 +2156,12 @@ theorem art287_1Evaluation_iff_and_heavier_competition :
         "单位犯前款罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照第一款的规定处罚。",
         .relatedProvision, "第287条之二第2款单位双罚制。"⟩,
        ⟨art11KnowingPresumptionProngs.reading.source, .authoritativeInterpretation,
-        "第11条七类‘明知’推定与相反证据排除。"⟩,
+        "第11条七类‘明知’推认依据与但书相反证据阻断。"⟩,
+       ⟨⟨⟨.pending "fafa_2025_12"
+            "最高人民法院、最高人民检察院、公安部关于办理帮助信息网络犯罪活动等刑事案件有关问题的意见",
+            "2025-07-28", 5, "1"⟩,
+         "认定刑法第二百八十七条之二规定的“明知他人利用信息网络实施犯罪”，应当根据行为人提供帮助的时间、方式、次数、工具、相关行为是否违反法律禁止性规定、行为人是否逃避监管或者规避调查以及非法获利等情况，结合行为人的认知能力、职业身份、既往经历、与被帮助对象的关系及其供述和辩解等综合认定。"⟩,
+        .authoritativeInterpretation, "两高一部2025年意见第5点：全案综合认定‘明知’后方进入定罪门槛。"⟩,
        ⟨art12AidRegimes.reading.source, .authoritativeInterpretation,
         "第12条第1款常规1倍与行政再犯入罪标准。"⟩,
        ⟨art12AidSeriousDetermination.reading.source, .authoritativeInterpretation,
@@ -2154,14 +2184,15 @@ theorem art287_1Evaluation_iff_and_heavier_competition :
          "对于实施本解释规定的犯罪的，应当综合考虑犯罪的危害程度、违法所得数额以及被告人的前科情况、认罪悔罪态度等，依法判处罚金。"⟩,
         .authoritativeInterpretation, "第18条罚金刑综合裁量基准。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "同时具备六类技术支持或帮助行为之一、经第11条认定的‘明知’（无相反证据推翻）、第12条三制式之一的严重情节且非情节显著轻微危害不大的，成立帮信罪；同时构成诈骗共犯、掩饰隐瞒犯罪所得罪等更重犯罪时依第3款按较重规定处断。"
-     scopeNote := "罚金具体金额依第18条综合危害程度、违法所得、前科及认罪悔罪态度裁量。"
-     externalFacts := ["技术支持或帮助行为类别、第11条明知与相反证据、第12条三制式数额与情节、第15条显著轻微情节、单位属性及竞合他罪最高刑期。"] },
+     conclusion := "同时具备六类技术支持或帮助行为之一、经全案综合认定确认的‘明知’（`finalKnowingFinding = .established`，不得仅凭第11条推认依据可用直接跳过综合认定）、第12条三制式之一的严重情节且非情节显著轻微危害不大的，成立帮信罪；同时构成诈骗共犯、掩饰隐瞒犯罪所得罪等更重犯罪时依第3款按较重规定处断。"
+     scopeNote := "第11条推认依据可用性与反证阻断作用由 `art11KnowingDetermination` 独立核验；定罪门槛消费最终综合认定 `finalKnowingFinding`。罚金具体金额依第18条综合裁量。"
+     externalFacts := ["技术支持或帮助行为类别、第11条推认信号与相反证据、全案综合‘明知’认定、第12条三制式数额与情节、第15条显著轻微情节、单位属性及竞合他罪最高刑期。"] },
    fun f =>
      let aidOut := art12AidSeriousDetermination.expected f.aidThresholds
+     let knowingOut := art11KnowingDetermination.expected f.knowing
      let status := FactStatus.all [
        art287_2AnyAidModality f,
-       art11KnowingDetermination.expected f.knowing,
+       knowingOut.finalKnowingFinding,
        aidOut.1,
        f.manifestlyMinorNoGreatHarm.not]
      if status = .established then
@@ -2169,34 +2200,52 @@ theorem art287_1Evaluation_iff_and_heavier_competition :
      else
        (status, none, none, false)⟩
 
-/-! ### 第四节定理群（第287条之二 ×《法释〔2019〕15号》第11至18条） -/
+/-! ### 第四节定理群（第287条之二 ×《法释〔2019〕15号》第11至18条 ×《法发〔2025〕12号》第5点） -/
 
-/-- **《法释〔2019〕15号》第11条七类“明知”推定与“但是有相反证据的除外”一票推翻定理**：
-1. 无相反证据（`contraryEvidence = .negated`）时，七类推定事由任一成立即确证“明知”；
-2. 一旦相反证据成立（`contraryEvidence = .established`），**即便全部七类推定事由同时成立**，“明知”仍被刚性推翻为 `.negated`；
-3. 相反证据真伪待查（`contraryEvidence = .undetermined`）且存在推定事由时，保持 `.undetermined` 而不得径行认定“明知”。 -/
-theorem art11KnowingDetermination_iff_and_contrary_evidence_override :
+/-- **《法释〔2019〕15号》第11条与《法发〔2025〕12号》第5点“明知”三层分离全称定理**：
+1. **推认依据可用性**：`presumptionBasisAvailable = .established` 当且仅当第11条七类推定事由任一确证且相反证据标否，且七类情形任一单独确证时均使推认依据可用；
+2. **反证作用仅阻断推认通道、不当然证明主观不知**：当 `contraryEvidence = .established` 时，对任意七类信号与任意全案综合认定 `k`，`rebuttalEffect = .established` 且第11条推认依据被阻断（`presumptionBasisAvailable = .negated`），但最终综合认定 `finalKnowingFinding` 严格保持 `k`（不会因阻断特定推定而被强制改写为 `.negated`）；相反证据待查时推认依据保持 `.undetermined`；
+3. **最终明知认定独立性**：对任意推定信号与反证状态，`finalKnowingFinding` 严格等于 `f.comprehensiveKnowingFinding`，同一推认信号下最终待核（`.undetermined`）、已核（`.established`）与明确否定（`.negated`）严格可区分。 -/
+theorem art11KnowingDetermination_three_layer_separation_iff :
     (∀ f : Art11KnowingFacts,
-      art11KnowingDetermination.expected f = .established ↔
+      (art11KnowingDetermination.expected f).presumptionBasisAvailable = .established ↔
         art11AnyPresumption f = .established ∧ f.contraryEvidence = .negated) ∧
-    -- 1. 七类推定逐项独立充分（当 contraryEvidence = .negated）
+    (∀ f : Art11KnowingFacts,
+      (art11KnowingDetermination.expected f).rebuttalEffect = f.contraryEvidence ∧
+      (art11KnowingDetermination.expected f).finalKnowingFinding = f.comprehensiveKnowingFinding) ∧
+    -- 1. 七类推认事由逐项使推认依据可用（contraryEvidence = .negated），但最终综合认定待核时不自动跃升为已认定
     (∀ p : Art11KnowingPresumptionProng,
       art11KnowingDetermination.expected
-        ⟨fun x => if x = p then .established else .negated, .negated⟩ = .established) ∧
-    -- 2. 相反证据成立（.established）一票推翻全部七类推定同时成立的极端情形！
+        ⟨fun x => if x = p then .established else .negated, .negated, .undetermined⟩ =
+        ⟨.established, .negated, .undetermined⟩) ∧
+    -- 2. 反证成立（contraryEvidence = .established）阻断全部七类推认通道，但对任意最终综合认定 k 不强行推出不知
+    (∀ (ps : Art11KnowingPresumptionProng → FactStatus) (k : FactStatus),
+      art11KnowingDetermination.expected ⟨ps, .established, k⟩ =
+        ⟨.negated, .established, k⟩) ∧
+    -- 3. 七项全真且有相反证据但全案未否定明知时：推认依据被阻断（.negated），最终认定保持待核（.undetermined）而非 .negated
     art11KnowingDetermination.expected
-      ⟨fun _ => .established, .established⟩ = .negated ∧
-    -- 3. 相反证据待查（.undetermined）阻断有罪推定，保持 .undetermined
+      ⟨fun _ => .established, .established, .undetermined⟩ =
+      ⟨.negated, .established, .undetermined⟩ ∧
+    -- 4. 相反证据待查（.undetermined）时推认依据保持 .undetermined
     art11KnowingDetermination.expected
-      ⟨fun _ => .established, .undetermined⟩ = .undetermined := by
-  refine ⟨?_, ?_, by decide, by decide⟩
+      ⟨fun _ => .established, .undetermined, .undetermined⟩ =
+      ⟨.undetermined, .undetermined, .undetermined⟩ := by
+  refine ⟨?_, ?_, ?_, ?_, by decide, by decide⟩
   · intro f
     unfold art11KnowingDetermination
     dsimp only
     cases hp : art11AnyPresumption f <;>
       cases hc : f.contraryEvidence <;>
       simp [FactStatus.and, FactStatus.not]
-  · intro p; cases p <;> decide
+  · intro f
+    exact ⟨rfl, rfl⟩
+  · intro p
+    cases p <;> decide
+  · intro ps k
+    unfold art11KnowingDetermination
+    dsimp only
+    cases art11AnyPresumption ⟨ps, .established, k⟩ <;>
+      simp [FactStatus.and, FactStatus.not]
 
 /-- 《法释〔2019〕15号》第13条上游犯罪行为确认与被帮助人未到案、未依法裁判或因未达刑事责任年龄免责完全独立定理。 -/
 theorem art13UpstreamCrimeConfirmed_invariant_under_non_prosecution
@@ -2411,27 +2460,28 @@ theorem art17PreventiveMeasureValid_36_to_60m_and_penalty_gate_iff :
     subst hm
     cases sProb <;> cases sNeed <;> simp [FactStatus.all, FactStatus.and]
 
-/-- 第287条之二第1至3款帮信罪综合定罪、六类帮助方式完备性、相反证据阻断及第3款择一重罪（如诈骗共犯或第312条掩隐罪）竞合定理。 -/
+/-- 第287条之二第1至3款帮信罪综合定罪、六类帮助方式完备性、全案综合明知独立门禁及第3款择一重罪（如诈骗共犯或第312条掩隐罪）竞合定理。 -/
 theorem art287_2Evaluation_iff_and_heavier_competition :
     (∀ f : Art287_2Facts,
       (art287_2Evaluation.expected f).1 = .established ↔
         art287_2AnyAidModality f = .established ∧
-        art11KnowingDetermination.expected f.knowing = .established ∧
+        (art11KnowingDetermination.expected f.knowing).finalKnowingFinding = .established ∧
         (art12AidSeriousDetermination.expected f.aidThresholds).1 = .established ∧
         f.manifestlyMinorNoGreatHarm = .negated) ∧
-    -- 六类技术支持与帮助行为逐一可成立，且同时构成第312条掩隐罪重档（84个月）时择一重罪输出 some 84
+    -- 六类技术支持与帮助行为逐一可成立（全案综合认定明知已确证），且同时构成第312条掩隐罪重档（84个月）时择一重罪输出 some 84
     (∀ m : Art287_2AidModality,
       art287_2Evaluation.expected
         ⟨fun x => if x = m then .established else .negated,
-         ⟨fun x => if x = .obviouslyAbnormalPriceOrMethod then .established else .negated, .negated⟩,
+         ⟨fun x => if x = .persistedAfterRegulatorNotice then .established else .negated,
+          .negated, .established⟩,
          ⟨⟨.established, false, false, false⟩, .negated, 0, 20_000_000, 0, 0,
           .negated, .negated, .negated, .negated⟩,
          .negated, true, 84⟩ =
         (.established, some .standardVerifiedUpstream1x, some 84, true)) ∧
-    -- 相反证据确证（contraryEvidence = .established）时，即使支付结算达200万元亦整体阻断帮信罪（.negated）
+    -- 最终综合认定明确否定明知（comprehensiveKnowingFinding = .negated）时，即使七类推认信号全备且支付结算达200万元亦整体出罪（.negated）
     art287_2Evaluation.expected
       ⟨fun _ => .established,
-       ⟨fun _ => .established, .established⟩,
+       ⟨fun _ => .established, .negated, .negated⟩,
        ⟨⟨.established, false, false, false⟩, .negated, 10, 200_000_000, 0, 0,
         .established, .established, .established, .established⟩,
        .negated, false, 0⟩ = (.negated, none, none, false) := by
@@ -2440,18 +2490,70 @@ theorem art287_2Evaluation_iff_and_heavier_competition :
     change
       (art287_2Evaluation.2 f).1 = FactStatus.established ↔
         art287_2AnyAidModality f = FactStatus.established ∧
-        art11KnowingDetermination.2 f.knowing = FactStatus.established ∧
+        (art11KnowingDetermination.2 f.knowing).finalKnowingFinding = FactStatus.established ∧
         (art12AidSeriousDetermination.2 f.aidThresholds).1 = FactStatus.established ∧
         f.manifestlyMinorNoGreatHarm = FactStatus.negated
     unfold art287_2Evaluation
     dsimp only [LegalModel.expected]
     generalize (art12AidSeriousDetermination.2 f.aidThresholds).1 = s12
     cases art287_2AnyAidModality f <;>
-      cases art11KnowingDetermination.2 f.knowing <;>
+      cases (art11KnowingDetermination.2 f.knowing).finalKnowingFinding <;>
       cases s12 <;>
       cases f.manifestlyMinorNoGreatHarm <;>
       simp [FactStatus.all, FactStatus.and, FactStatus.not]
   · intro m; cases m <;> decide
+
+/-- **帮信罪“仅交易异常且综合明知待核不得直接定罪”及最终三态区分回归定理**：
+1. 仅存在第11条第3项“交易价格或者方式明显异常”信号且反证标否、其余帮助及严重等要件俱足，但最终综合明知仍为 `.undetermined` 时：
+   - 第11条推认依据可用（`presumptionBasisAvailable = .established`），但最终综合认定保持 `.undetermined`；
+   - `art287_2Evaluation` 输出 `(.undetermined, none, none, false)`，**不直接定罪**；
+2. 相同推认信号与反证状态下，将最终综合认定分别切换为 `.established`、`.undetermined`、`.negated`，三者在明知核验输出与定罪输出上均严格可区分；
+3. 监管告知后仍帮助、无反证且综合证据已确认明知时成立定罪；七项全真但有反证阻断推认、最终综合明知待核时，推认依据为 `.negated` 而定罪状态保持 `.undetermined`（不将阻断推认混同为证明不知）。 -/
+theorem art287_2_abnormal_signal_pending_holistic_finding_no_conviction :
+    let aidBase : Art12AidFacts :=
+      ⟨⟨.established, false, false, false⟩, .negated, 0, 20_000_000, 0, 0,
+       .negated, .negated, .negated, .negated⟩
+    let abnormalOnly : Art11KnowingPresumptionProng → FactStatus :=
+      fun x => if x = .obviouslyAbnormalPriceOrMethod then .established else .negated
+    let noticeOnly : Art11KnowingPresumptionProng → FactStatus :=
+      fun x => if x = .persistedAfterRegulatorNotice then .established else .negated
+    let mkCase (ps : Art11KnowingPresumptionProng → FactStatus) (ce kf : FactStatus) :
+        Art287_2Facts :=
+      ⟨fun x => if x = .paymentSettlementOrOtherAid then .established else .negated,
+       ⟨ps, ce, kf⟩, aidBase, .negated, false, 0⟩
+    -- 1. 仅交易异常 + 反证标否 + 最终综合认定待核：推认依据可用，但不直接定罪
+    art11KnowingDetermination.expected ⟨abnormalOnly, .negated, .undetermined⟩ =
+      ⟨.established, .negated, .undetermined⟩ ∧
+    art287_2Evaluation.expected (mkCase abnormalOnly .negated .undetermined) =
+      (.undetermined, none, none, false) ∧
+    -- 2. 同等信号下最终已核（.established）与明确否定（.negated）严格可区分，且均异于待核
+    art11KnowingDetermination.expected ⟨abnormalOnly, .negated, .established⟩ =
+      ⟨.established, .negated, .established⟩ ∧
+    art287_2Evaluation.expected (mkCase abnormalOnly .negated .established) =
+      (.established, some .standardVerifiedUpstream1x, some 36, false) ∧
+    art11KnowingDetermination.expected ⟨abnormalOnly, .negated, .negated⟩ =
+      ⟨.established, .negated, .negated⟩ ∧
+    art287_2Evaluation.expected (mkCase abnormalOnly .negated .negated) =
+      (.negated, none, none, false) ∧
+    -- 3. 监管告知后仍帮助 + 无反证 + 综合证据已认定明知：推认依据可用且定罪成立
+    art11KnowingDetermination.expected ⟨noticeOnly, .negated, .established⟩ =
+      ⟨.established, .negated, .established⟩ ∧
+    art287_2Evaluation.expected (mkCase noticeOnly .negated .established) =
+      (.established, some .standardVerifiedUpstream1x, some 36, false) ∧
+    -- 4. 反证阻断第11条推认但全案未否定明知：推认依据为 .negated，定罪状态保持 .undetermined 而非 .negated
+    art11KnowingDetermination.expected ⟨fun _ => .established, .established, .undetermined⟩ =
+      ⟨.negated, .established, .undetermined⟩ ∧
+    art287_2Evaluation.expected (mkCase (fun _ => .established) .established .undetermined) =
+      (.undetermined, none, none, false) ∧
+    -- 5. 全称：任意帮信事实下，定罪状态三值仅依赖最终综合认定，与推认信号及反证独立切换一致
+    (∀ (f : Art287_2Facts) (ps : Art11KnowingPresumptionProng → FactStatus) (ce : FactStatus),
+      art287_2Evaluation.expected { f with knowing := { f.knowing with
+        presumptionStatus := ps, contraryEvidence := ce } } =
+      art287_2Evaluation.expected f) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
+          by decide, by decide, by decide, by decide, ?_⟩
+  intro f ps ce
+  rfl
 
 /-! ## 五、辅助路由与枚举列表完备性核验及全部 LegalModel 主辅法源定位编译期锁定 -/
 
@@ -2552,7 +2654,7 @@ example :
      (.inserted 287 2, "1"),
      (11, "1"), (11, "1.1"), (11, "1.2"), (11, "1.3"), (11, "1.4"), (11, "1.5"), (11, "1.6"), (11, "1.7"),
      (11, "1"), (11, "1.1"), (11, "1.2"), (11, "1.3"), (11, "1.4"), (11, "1.5"), (11, "1.6"), (11, "1.7"),
-       (.inserted 287 2, "1"),
+       (.inserted 287 2, "1"), (5, "1"),
      (13, "1"), (.inserted 287 2, "1"),
      (16, "1"),
      (12, "1"), (12, "1.2"), (12, "1.5"), (12, "2"),
@@ -2561,7 +2663,7 @@ example :
      (17, "1"), (.inserted 37 1, "1"), (72, "2"),
      (17, "1"), (.inserted 37 1, "1"), (72, "2"), (99, "1"),
      (.inserted 287 2, "3"), (.inserted 287 2, "1"), (.inserted 287 2, "2"),
-       (11, "1"), (12, "1"), (12, "2"), (13, "1"), (14, "1"), (15, "1"), (18, "1")] := by
+       (11, "1"), (5, "1"), (12, "1"), (12, "2"), (13, "1"), (14, "1"), (15, "1"), (18, "1")] := by
   decide
 
 end CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid

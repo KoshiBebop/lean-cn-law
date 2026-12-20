@@ -105,7 +105,7 @@
     "law_id": "cn_08_001",
     "article": "287_2",
     "module": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid",
-    "theorem": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid.art11KnowingDetermination_iff_and_contrary_evidence_override"
+    "theorem": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid.art11KnowingDetermination_three_layer_separation_iff"
   },
   {
     "law_id": "cn_08_001",
@@ -142,5 +142,11 @@
     "article": "287_2",
     "module": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid",
     "theorem": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid.art287_2Evaluation_iff_and_heavier_competition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid.art287_2_abnormal_signal_pending_holistic_finding_no_conviction"
   }
 ]
