@@ -63,6 +63,12 @@
     "law_id": "cn_08_001",
     "article": "385",
     "module": "CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence.bribeItemRecognizedAmountFen_universal_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence",
     "theorem": "CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence.instructedPurchase_overrides_appraisal_and_escalates_tier"
   },
   {

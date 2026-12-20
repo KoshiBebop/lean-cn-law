@@ -16,7 +16,7 @@ import CnLaw.Kernel.Organization
 统一计算口径与模型结构：
 1. **精确整数分计量**：全部货币金额统一采用自然数人民币“分”（`Nat`，`1 元 = 100 分`，`1 万元 = 1_000_000 分`），全程无浮点数、无向下截断除法。
 2. **第385、386条索贿与收受不对称及从重降槛**：索取他人财物不以“为他人谋取利益”为构成要件，依法从重处罚（第386条），且“多次索贿”触发《法释〔2016〕9号》第1条第3款第1项减半/降档门槛（1万 / 10万 / 150万元）；非法收受他人财物须具备“为他人谋取利益”（含《法释〔2016〕9号》第13条下属或被管理人员3万元以上可能影响职权行使的拟制承诺）；同时建模第385条第2款经济回扣手续费归个人所有、《解释（二）》第15条以单位名义收受但归个人所有的个人受贿定性，以及《法释〔2016〕9号》第15至17条请托前1万元以上累计、特定关系人知情不退上交的受贿故意、事后公务支出或社会捐赠不阻却定罪与渎职数罪并罚。
-3. **2026《解释（二）》第11、12条受贿数额微积分**：形式化股票、股权预期收益按案发实际获利与未实际获利时市场价格减支付价格溢价的双轨计量，以及特定贵重物品价格认定豁免门槛与“受贿人授意购买特定物品按行贿人实际支付购买金额认定”对认定价格的覆盖升档效应。
+3. **2026《解释（二）》（`法释〔2026〕6号`）第11、12条受贿数额微积分**：形式化股票、股权预期收益按案发实际获利与未实际获利时市场价格减支付价格溢价的双轨计量，以及特定贵重物品价格认定豁免门槛与“受贿人授意购买特定物品按行贿人实际支付购买金额认定”对认定价格的全域覆盖规则（而非择高取 `max`）及20万元分档双向跨档推论。
 4. **第388条斡旋受贿与第385条职务隶属制约边界**：联读《解释（二）》第13、14条，证明通过有职务隶属、制约关系的其他国家工作人员谋利归入第385条“利用职务上的便利”（正当利益亦入罪），无隶属制约的横向便利条件归入第388条（严格要求“谋取不正当利益”），且明知具体不正当请托收受财物视为承诺、未向其他国家工作人员转达请托事项不影响定罪。
 5. **第388条之一利用影响力受贿罪与第385条量刑分叉**：联读《法释〔2016〕9号》第10条第1款，核验现职近亲属/关系密切人与离职人员/近亲属/关系密切人两款主体共用受贿罪数额情节门槛（3万/20万/300万元与1万/10万/150万元），但主刑严格封顶于36个月、36至84个月（3至7年）、84至180个月（7至15年，无无期徒刑与死刑），全称证明同数额下的入罪同构与法定刑上限分叉。
 -/
@@ -1552,12 +1552,43 @@ theorem luxuryPriceAppraisal_exemption_iff (f : LuxuryAppraisalGateFacts) :
     | none => cases vu <;> cases recp <;> cases prov <;> cases noObj <;> decide
     | some c => cases c <;> cases vu <;> cases recp <;> cases prov <;> cases noObj <;> decide
 
-/-- **定理11（授意购买实际支付金额覆盖价格认定并跨入“数额巨大”档定理）**：
-1. 依2026年《贪污贿赂解释（二）》第12条第3款，经价格认定的财物凡系行贿人按受贿人授意购买特定物品后给予受贿人的，受贿数额恒等于行贿人实际支付的购买金额（覆盖认定价格）；未经授意则按认定价格；未经价格认定则按收受时价值；
-2. 对任意认定价格低于20万元（如手表或玉石认定价格为`18_000_000`分 = `18万元`）但行贿人按受贿人授意实际支付购买金额在20万元至300万元之间（如`21_000_000`分 = `21万元`）的无其他特殊情节案件，非授意收受仅处第一档`largeOrSerious`（36个月以下），而授意购买则直接跨越20万元门槛升入第二档`hugeOrSerious`（36至120个月，即三年以上十年以下有期徒刑）！ -/
+/-- **定理11a（2026《贪污贿赂解释（二）》〔法释〔2026〕6号〕第11条第1款、第12条第3款受贿财物取价规则全称定理与择高错接排斥）**：
+对任意三种金额（`valAtReceipt`、`appraisedFen`、`paidFen : Nat`）、任意是否经过价格认定（`underwentAppraisal : Bool`）及任意是否按受贿人授意购买（`instructed : Bool`）：
+1. 经过价格认定且按授意购买的，受贿数额恒等于行贿人实际支付金额 `paidFen`（不论 `paidFen` 高于、等于还是低于认定价格 `appraisedFen`）；
+2. 经过价格认定但非按授意购买的，受贿数额恒等于认定价格 `appraisedFen`；
+3. 未经价格认定的（无论是否授意），受贿数额恒等于收受时价值 `valAtReceipt`；
+4. 只要 `paidFen < appraisedFen`，经价格认定且按授意购买时本模型严格不等于 `max appraisedFen paidFen`，并在审验反例（认定价格 `21_000_000` 分 = `21万元`、按授意实付 `18_000_000` 分 = `18万元`）下返回 `18_000_000` 分（无授意时返回 `21_000_000` 分），排斥择高实现。 -/
+theorem bribeItemRecognizedAmountFen_universal_characterization
+    (underwentAppraisal instructed : Bool)
+    (valAtReceipt appraisedFen paidFen : Nat) :
+    bribeItemRecognizedAmountFen.expected
+      ⟨underwentAppraisal, instructed, valAtReceipt, appraisedFen, paidFen⟩ =
+      (if underwentAppraisal then (if instructed then paidFen else appraisedFen) else valAtReceipt) ∧
+    bribeItemRecognizedAmountFen.expected ⟨true, true, valAtReceipt, appraisedFen, paidFen⟩ = paidFen ∧
+    bribeItemRecognizedAmountFen.expected ⟨true, false, valAtReceipt, appraisedFen, paidFen⟩ = appraisedFen ∧
+    bribeItemRecognizedAmountFen.expected ⟨false, true, valAtReceipt, appraisedFen, paidFen⟩ = valAtReceipt ∧
+    bribeItemRecognizedAmountFen.expected ⟨false, false, valAtReceipt, appraisedFen, paidFen⟩ = valAtReceipt ∧
+    (paidFen < appraisedFen →
+      bribeItemRecognizedAmountFen.expected ⟨true, true, valAtReceipt, appraisedFen, paidFen⟩ ≠
+        max appraisedFen paidFen) ∧
+    bribeItemRecognizedAmountFen.expected ⟨true, true, valAtReceipt, 21_000_000, 18_000_000⟩ = 18_000_000 ∧
+    bribeItemRecognizedAmountFen.expected ⟨true, true, valAtReceipt, 21_000_000, 18_000_000⟩ ≠
+      max 21_000_000 18_000_000 ∧
+    bribeItemRecognizedAmountFen.expected ⟨true, false, valAtReceipt, 21_000_000, 18_000_000⟩ = 21_000_000 := by
+  refine ⟨?_, rfl, rfl, rfl, rfl, ?_, rfl, ?_, rfl⟩
+  · cases underwentAppraisal <;> cases instructed <;> rfl
+  · intro hlt
+    simp [bribeItemRecognizedAmountFen, Nat.max_def]
+    omega
+  · simp [bribeItemRecognizedAmountFen]
+
+/-- **定理11b（授意购买实际支付金额覆盖价格认定在20万元分档线上的双向跨档推论）**：
+作为 `bribeItemRecognizedAmountFen_universal_characterization` 在第385、386条与《法释〔2016〕9号》第1、2条（无其他特别情节）下的量刑档位推论：
+1. 升档情形：对任意认定价格在3万元（含）至20万元（不含）之间（`[3_000_000, 20_000_000)`分，如`18万元`）而按受贿人授意实际支付金额在20万元（含）至300万元（不含）之间（`[20_000_000, 300_000_000)`分，如`21万元`）的案件，非授意收受处第一档`largeOrSerious`（36个月以下），授意购买跨过20万元线升入第二档`hugeOrSerious`（36至120个月）；
+2. 反向降档情形（排斥择高实现）：对任意认定价格在20万元（含）至300万元（不含）之间（如`21万元`）而按受贿人授意实际支付金额在3万元（含）至20万元（不含）之间（如`18万元`）的案件，非授意收受处第二档`hugeOrSerious`，而授意购买依实付金额落回第一档`largeOrSerious`。 -/
 theorem instructedPurchase_overrides_appraisal_and_escalates_tier
     (valAtReceipt appraisedFen paidFen : Nat)
-    (hAppraisedBelow200k : 3_000_000 ≤ appraisedFen ∧ appraisedFen < 20_000_000)
+    (hAppraisedInLargeBand : 3_000_000 ≤ appraisedFen ∧ appraisedFen < 20_000_000)
     (hPaidInHugeBand : 20_000_000 ≤ paidFen ∧ paidFen < 300_000_000) :
     let evalWithValuation := fun (instructed : Bool) (appFen payFen : Nat) =>
       let amt := bribeItemRecognizedAmountFen.expected
@@ -1575,18 +1606,19 @@ theorem instructedPurchase_overrides_appraisal_and_escalates_tier
         aggravatingPlot := fun _ => .negated
         causesEspeciallyHugeNationalPeopleLoss := .negated
       }
-    bribeItemRecognizedAmountFen.expected ⟨true, true, valAtReceipt, appraisedFen, paidFen⟩ = paidFen ∧
-    bribeItemRecognizedAmountFen.expected ⟨true, false, valAtReceipt, appraisedFen, paidFen⟩ = appraisedFen ∧
-    bribeItemRecognizedAmountFen.expected ⟨false, true, valAtReceipt, appraisedFen, paidFen⟩ = valAtReceipt ∧
     evalWithValuation false appraisedFen paidFen = (.established, some .largeOrSerious) ∧
     evalWithValuation true appraisedFen paidFen = (.established, some .hugeOrSerious) ∧
+    evalWithValuation false paidFen appraisedFen = (.established, some .hugeOrSerious) ∧
+    evalWithValuation true paidFen appraisedFen = (.established, some .largeOrSerious) ∧
     evalWithValuation false 18_000_000 21_000_000 = (.established, some .largeOrSerious) ∧
-    evalWithValuation true 18_000_000 21_000_000 = (.established, some .hugeOrSerious) := by
-  refine ⟨rfl, rfl, rfl, ?_, ?_, rfl, rfl⟩
+    evalWithValuation true 18_000_000 21_000_000 = (.established, some .hugeOrSerious) ∧
+    evalWithValuation false 21_000_000 18_000_000 = (.established, some .hugeOrSerious) ∧
+    evalWithValuation true 21_000_000 18_000_000 = (.established, some .largeOrSerious) := by
+  refine ⟨?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩
   · unfold art385PassiveBriberyEvaluation bribeItemRecognizedAmountFen
       passiveBriberyConductCore anyBribeAggravatingPlot anyStatus atLeastStatus layered4
     dsimp only
-    have h1 : 3_000_000 ≤ appraisedFen := hAppraisedBelow200k.1
+    have h1 : 3_000_000 ≤ appraisedFen := hAppraisedInLargeBand.1
     have h1k : 1_000_000 ≤ appraisedFen := by omega
     have h20 : ¬(20_000_000 ≤ appraisedFen) := by omega
     have h300 : ¬(300_000_000 ≤ appraisedFen) := by omega
@@ -1603,6 +1635,26 @@ theorem instructedPurchase_overrides_appraisal_and_escalates_tier
     have h300 : ¬(300_000_000 ≤ paidFen) := by omega
     by_cases h150 : 150_000_000 ≤ paidFen <;>
       simp [h20, h10, h3, h1k, h150, h300, FactStatus.and, FactStatus.or] <;> rfl
+  · unfold art385PassiveBriberyEvaluation bribeItemRecognizedAmountFen
+      passiveBriberyConductCore anyBribeAggravatingPlot anyStatus atLeastStatus layered4
+    dsimp only
+    have h20 : 20_000_000 ≤ paidFen := hPaidInHugeBand.1
+    have h10 : 10_000_000 ≤ paidFen := by omega
+    have h3 : 3_000_000 ≤ paidFen := by omega
+    have h1k : 1_000_000 ≤ paidFen := by omega
+    have h300 : ¬(300_000_000 ≤ paidFen) := by omega
+    by_cases h150 : 150_000_000 ≤ paidFen <;>
+      simp [h20, h10, h3, h1k, h150, h300, FactStatus.and, FactStatus.or] <;> rfl
+  · unfold art385PassiveBriberyEvaluation bribeItemRecognizedAmountFen
+      passiveBriberyConductCore anyBribeAggravatingPlot anyStatus atLeastStatus layered4
+    dsimp only
+    have h1 : 3_000_000 ≤ appraisedFen := hAppraisedInLargeBand.1
+    have h1k : 1_000_000 ≤ appraisedFen := by omega
+    have h20 : ¬(20_000_000 ≤ appraisedFen) := by omega
+    have h300 : ¬(300_000_000 ≤ appraisedFen) := by omega
+    have h150 : ¬(150_000_000 ≤ appraisedFen) := by omega
+    by_cases h10 : 10_000_000 ≤ appraisedFen <;>
+      simp [h1, h1k, h10, h20, h150, h300, FactStatus.and, FactStatus.or] <;> rfl
 
 /-! ## 三、第388条斡旋受贿 vs 第385条职务隶属/制约关系受贿（2026《贪污贿赂解释（二）》第13条、第14条） -/
 
