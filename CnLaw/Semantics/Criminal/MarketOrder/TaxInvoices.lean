@@ -307,6 +307,65 @@ theorem taxEvasion_cure_immunity_iff (c : TaxEvasionImmunityFacts) :
       · simp [FactStatus.ofBool, hk]
   · simp [ht]
 
+/-- 《法释〔2024〕4号》第3条第2款“未依法下达追缴通知”独立阻断路径的全称刻画、无关补救事实不变性与反例见证定理：
+1. 对任意事实记录 `c`，当纳税人身份已确认（`c.taxpayer = .established`）时，`taxEvasionMissingNoticeBar.expected c` 恒等于 `c.recoveryNoticeIssued.not`（未下达→`.established`、已下达→`.negated`、待查→`.undetermined`）；
+2. 对任意非已确认纳税人记录（`c.taxpayer ≠ .established`，包括 `.negated` 与 `.undetermined`），输出一律保持 `.undetermined`；
+3. 只改变补税事实 `paidBackTaxInTime`（或改变立案前时点、滞纳金、行政处罚履行、五年内刑罚及行政处罚次数等任意第3条第1款补救要件）均不影响 `taxEvasionMissingNoticeBar` 的结果；
+4. 在未补税（`paidBackTaxInTime = .negated`）等第1款补救要件被否定的记录上切换 `recoveryNoticeIssued` 为 `.established`／`.negated`／`.undetermined`，分别返回 `.negated`／`.established`／`.undetermined`，严格拒绝为第3条第2款误加 `paidBackTaxInTime` 前提的实现。 -/
+theorem taxEvasion_missingNoticeBar_characterization (c : TaxEvasionImmunityFacts) :
+    (c.taxpayer = .established →
+      taxEvasionMissingNoticeBar.expected c = c.recoveryNoticeIssued.not) ∧
+    (c.taxpayer ≠ .established →
+      taxEvasionMissingNoticeBar.expected c = .undetermined) ∧
+    (∀ paid : FactStatus,
+      taxEvasionMissingNoticeBar.expected { c with paidBackTaxInTime := paid } =
+        taxEvasionMissingNoticeBar.expected c) ∧
+    (∀ paid late pen beforeFiling priorCrim priorAdmin,
+      taxEvasionMissingNoticeBar.expected
+        { c with
+          paidBackTaxInTime := paid
+          paidLateFeeInTime := late
+          fulfilledAdminPenalty := pen
+          beforePoliceFiling := beforeFiling
+          priorCriminalWithin5Years := priorCrim
+          priorAdminPenaltiesWithin5Years := priorAdmin } =
+      taxEvasionMissingNoticeBar.expected c) ∧
+    -- 仅将补税事实置为否定并切换追缴通知 1 / 0 / ?，拒绝附加 paidBackTaxInTime 前提的实现
+    (let unpaidOnly : TaxEvasionImmunityFacts := {
+       c with
+       taxpayer := .established
+       paidBackTaxInTime := .negated
+     }
+     taxEvasionMissingNoticeBar.expected { unpaidOnly with recoveryNoticeIssued := .established } = .negated ∧
+     taxEvasionMissingNoticeBar.expected { unpaidOnly with recoveryNoticeIssued := .negated } = .established ∧
+     taxEvasionMissingNoticeBar.expected { unpaidOnly with recoveryNoticeIssued := .undetermined } = .undetermined) ∧
+    -- 第1款补救要件全部否定且存在前科/二次以上行政处罚时，未通知阻断仍仅取决于追缴通知 1 / 0 / ?
+    (let noCureAtAll : TaxEvasionImmunityFacts := {
+       c with
+       taxpayer := .established
+       beforePoliceFiling := .negated
+       paidBackTaxInTime := .negated
+       paidLateFeeInTime := .negated
+       fulfilledAdminPenalty := .negated
+       priorCriminalWithin5Years := .established
+       priorAdminPenaltiesWithin5Years := some 2
+     }
+     taxEvasionMissingNoticeBar.expected { noCureAtAll with recoveryNoticeIssued := .established } = .negated ∧
+     taxEvasionMissingNoticeBar.expected { noCureAtAll with recoveryNoticeIssued := .negated } = .established ∧
+     taxEvasionMissingNoticeBar.expected { noCureAtAll with recoveryNoticeIssued := .undetermined } = .undetermined) ∧
+    -- 其余主体（非纳税人或纳税人身份待查）恒保持未定
+    taxEvasionMissingNoticeBar.expected { c with taxpayer := .negated } = .undetermined ∧
+    taxEvasionMissingNoticeBar.expected { c with taxpayer := .undetermined } = .undetermined := by
+  refine ⟨?_, ?_, ?_, ?_, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl⟩
+  · intro ht
+    simp [taxEvasionMissingNoticeBar, ht]
+  · intro hnt
+    simp [taxEvasionMissingNoticeBar, hnt]
+  · intro paid
+    cases h : c.taxpayer <;> simp [taxEvasionMissingNoticeBar, h]
+  · intro paid late pen beforeFiling priorCrim priorAdmin
+    cases h : c.taxpayer <;> simp [taxEvasionMissingNoticeBar, h]
+
 /-- 核验五年内1次与2次行政处罚边界、公安机关立案前后边界，以及未下达追缴通知的前置阻断。 -/
 theorem taxEvasion_immunity_boundaries :
     let base := TaxEvasionImmunityFacts.mk .established .established .established

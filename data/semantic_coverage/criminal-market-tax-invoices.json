@@ -33,6 +33,12 @@
     "law_id": "cn_08_001",
     "article": "201",
     "module": "CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices.taxEvasion_missingNoticeBar_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices",
     "theorem": "CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices.taxEvasion_immunity_boundaries"
   },
   {
