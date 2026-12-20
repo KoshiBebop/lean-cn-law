@@ -15,7 +15,13 @@
     "law_id": "cn_08_001",
     "article": "229",
     "module": "CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes",
-    "theorem": "CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes.fashi2023Art10_envIntermediary_300k_vs_100kWithVolume_majorProject_and_emissionCheatTool_iff"
+    "theorem": "CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes.fashi2026No4_art10_envIntermediary_amended2026_enumeratedThresholds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "229",
+    "module": "CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes.fashi2023No7_vs_fashi2026No4_art10_envIntermediary_editionSplit_and_100kRegression"
   },
   {
     "law_id": "cn_08_001",
