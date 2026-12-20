@@ -69,6 +69,12 @@
     "law_id": "cn_08_001",
     "article": "397",
     "module": "CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.MalfeasanceInOffice",
+    "theorem": "CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.MalfeasanceInOffice.art8_itemized_vs_inclusive_equivalence_and_universal_tiers"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "397",
+    "module": "CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.MalfeasanceInOffice",
     "theorem": "CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.MalfeasanceInOffice.art6_limitation_starts_at_last_harm_result"
   },
   {

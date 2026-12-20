@@ -22,8 +22,7 @@ import Init.Data.List.Perm
    证明第1条第1款第（一）项五种伤亡组合在自然数三元组 `(deaths, serious, minor)` 上精确等价于
    `1 ≤ deaths ∨ 9 ≤ 3 * serious + minor`；对比第1条第2款第（一）项“规定人数3倍以上”逐项三倍与
    加权三倍的包含关系及离散化缺口 `(0, 8, 3)`；以精确“分”为单位核验 `30_000_000` 分（30万元）与
-   `150_000_000` 分（150万元，恰为5倍）的边界、瞒报谎报致损扩大的跨档升级、第8条“立案后挽回经济损失不予扣减
-   仅作酌定从轻”的不变性定理，以及第6条以最后一个危害结果发生日为准的追诉期限起算规则。
+   `150_000_000` 分（150万元，恰为5倍）的边界、瞒报谎报致损扩大的跨档升级、第8条分项互斥净损口径与含挽损费用审计总额口径的等价条件（确保必要挽损支出仅计一次）、全称分档定理与“立案后挽回经济损失不予扣减仅作酌定从轻”不变性定理，以及第6条以最后一个危害结果发生日为准的追诉期限起算规则。
 3. **第397条普通渎职与徇私舞弊渎职的非对称量刑跃迁及第2条双向特别法回落机制**（《刑法》第397条第1—2款、
    第402条 × 《解释（一）》第2条第1—2款）：
    核验普通档 `[0, 36]` / `[36, 84]` 个月与徇私舞弊档 `[0, 60]` / `[60, 120]` 个月的非对称跃迁（基本档上限
@@ -1123,10 +1122,28 @@ private theorem unrecoverableDebtGrounds_anchor :
        "2013-01-09", 8, "2"⟩ ∧
     unrecoverableDebtGrounds.supporting.map (·.provision) = [] := ⟨rfl, rfl⟩
 
-/-- 《解释（一）》第8条第1—3款渎职经济损失核算明细（单位：分）。 -/
+/-- 《解释（一）》第8条第1—3款渎职经济损失分项互斥核算明细（单位：分）：
+- `netPropertyLossAtFilingExclExpensesAndDebtFen`：立案时已实际造成的财产净损（严格剔除另列于 `remediationExpensesAtFilingFen` 的必要挽损开支费用及另列于 `unrecoverableReceivableFen` 的无法实现债权，且不含立案前已实际挽回部分）；
+- `remediationExpensesAtFilingFen`：为挽回渎职犯罪所造成损失而支付的必要开支、费用（仅在此分项计入一次，不得重复计入首字段）；
+- `continuingLossBeforeProsecutionFen`：立案后至提起公诉前持续发生的经济损失（与立案时各项互斥）；
+- `unrecoverableDebtGround` 与 `unrecoverableReceivableFen`：第8条第2款法定事由下无法实现的债权部分（与首字段及持续损失互斥）；
+- `postFilingRecovered*` / `postFilingReduced*`：立案后挽回或客观减少的金额（不予扣减，仅用于核验第8条第3款酌定从轻情节）。 -/
 @[legal_model] structure EconomicLossAccounting where
-  actualPropertyLossAtFilingFen : Nat
+  netPropertyLossAtFilingExclExpensesAndDebtFen : Nat
   remediationExpensesAtFilingFen : Nat
+  continuingLossBeforeProsecutionFen : Nat
+  unrecoverableDebtGround : Option UnrecoverableDebtGround
+  unrecoverableReceivableFen : Nat
+  postFilingRecoveredByOffenderOrRelativesFen : Nat
+  postFilingRecoveredByOrgansOrUnitFen : Nat
+  postFilingReducedByObjectiveCausesFen : Nat
+  deriving DecidableEq, Repr
+
+/-- 《解释（一）》第8条含挽损费用审计总额口径输入（单位：分）：
+`inclusiveActualLossAtFilingFen` 为立案时已经实际造成的财产损失审计总额（已包含 `includedRemediationExpensesFen` 所示必要挽损开支费用，故模型直接按含费用总额取数而不再重复叠加挽损费用；仍不含另列的公诉前持续损失与无法实现债权）。 -/
+@[legal_model] structure InclusiveFilingLossAccounting where
+  inclusiveActualLossAtFilingFen : Nat
+  includedRemediationExpensesFen : Nat
   continuingLossBeforeProsecutionFen : Nat
   unrecoverableDebtGround : Option UnrecoverableDebtGround
   unrecoverableReceivableFen : Nat
@@ -1172,10 +1189,12 @@ private theorem unrecoverableDebtGrounds_anchor :
             "2013-01-09", 1, "2.2"⟩,
             "（二）造成经济损失150万元以上的；"⟩,
           .relatedProvision, "150万元（150,000,000分）情节特别严重门槛。"⟩ ]
-     conclusion := "法定经济损失等于立案时实际财产损失、为挽回损失支付的开支费用、立案后至提起公诉前持续发生的损失以及已具法定事由的无法实现债权之和；立案后任何途径挽回或客观减少的损失一律不予扣减，仅在立案后挽损额大于 0 时构成酌定从轻处罚情节。"
-     scopeNote := "立案前已实际挽回从而未在立案时形成实际损失的部分不在 `actualPropertyLossAtFilingFen` 内。"
-     assumptions := ["全部金额以整分（1元 = 100分）输入。"]
-     externalFacts := ["立案时点、提起公诉时点、各项损失及开支审计额、债权无法实现事由及立案后挽回金额。"] },
+     conclusion := "在互斥分项核算口径下，法定经济损失等于立案时剔除另列挽损费用及无法实现债权后的财产净损、为挽回损失支付的必要开支费用、立案后至提起公诉前持续发生的损失以及已具法定事由的无法实现债权之和（确保挽损费用仅计一次）；立案后任何途径挽回或客观减少的损失一律不予扣减，仅在立案后挽损额大于 0 时构成酌定从轻处罚情节。"
+     scopeNote := "首字段 `netPropertyLossAtFilingExclExpensesAndDebtFen` 专指剔除另列挽损费用及无法实现债权后的立案时财产净损（且不含立案前已实际挽回部分）；若审计报告已给出含挽损费用的立案时实际损失总额，应改用 `art8InclusiveTotalEconomicLossModel` 直接取数而不再相加。"
+     assumptions :=
+       [ "全部金额以整分（1元 = 100分）输入。"
+       , "首字段 `netPropertyLossAtFilingExclExpensesAndDebtFen` 已从审计总额中剔除另列挽损开支费用及无法实现债权，与其余分项两两互斥，确保必要挽损费用仅计一次。" ]
+     externalFacts := ["立案时点、提起公诉时点、剔除重复项后的立案时财产净损与必要挽损支出审计额、公诉前持续损失、债权无法实现事由及立案后挽回金额。"] },
    fun a =>
      let debtPart :=
        match a.unrecoverableDebtGround with
@@ -1184,7 +1203,7 @@ private theorem unrecoverableDebtGrounds_anchor :
            else 0
        | none => 0
      let totalLoss :=
-       a.actualPropertyLossAtFilingFen +
+       a.netPropertyLossAtFilingExclExpensesAndDebtFen +
        a.remediationExpensesAtFilingFen +
        a.continuingLossBeforeProsecutionFen +
        debtPart
@@ -1201,6 +1220,49 @@ private theorem unrecoverableDebtGrounds_anchor :
        postFilingTotalRecoveredFen := postRecovered
        lossTierByAmount := tier
        discretionaryLeniencyEligible := leniency }⟩
+
+/-- 《解释（一）》第8条第1—3款含挽损费用审计总额口径模型：
+当审计结论已将必要挽损开支计入立案时实际损失总额（`inclusiveActualLossAtFilingFen`）时，直接以该总额衔接公诉前持续损失与无法实现债权，不再重复叠加 `includedRemediationExpensesFen`，防止挽损费用二次计入。 -/
+@[legal_model] def art8InclusiveTotalEconomicLossModel :
+    LegalModel (InclusiveFilingLossAccounting → EconomicLossAssessment) :=
+  ⟨{ source := art8EconomicLossModel.reading.source
+     methods := [.literal, .systematic]
+     supporting := art8EconomicLossModel.reading.supporting
+     conclusion := "当审计口径已给出包含必要挽损开支在内的立案时实际损失总额时，按含费用总额直接计入法定经济损失而不再另加 `includedRemediationExpensesFen`，确保挽损费用只计一次；该口径与互斥分项净损口径在 `inclusiveActualLossAtFilingFen = netPropertyLossAtFilingExclExpensesAndDebtFen + remediationExpensesAtFilingFen` 时完全等价。"
+     scopeNote := "适用于司法审计已合并计列立案时直接损失与必要挽损开支的案件；`includedRemediationExpensesFen` 仅作总额内含明细备查，不作二次相加。"
+     assumptions :=
+       [ "全部金额以整分（1元 = 100分）输入。"
+       , "`inclusiveActualLossAtFilingFen` 已包含 `includedRemediationExpensesFen`（正常审计口径满足 `includedRemediationExpensesFen ≤ inclusiveActualLossAtFilingFen`），且不包含另列的公诉前持续损失与无法实现债权。" ]
+     externalFacts := ["立案时含挽损费用的实际损失审计总额及内含挽损费用明细、公诉前持续损失、债权无法实现事由及立案后挽回金额。"] },
+   fun b =>
+     art8EconomicLossModel.expected
+       { netPropertyLossAtFilingExclExpensesAndDebtFen := b.inclusiveActualLossAtFilingFen
+         remediationExpensesAtFilingFen := 0
+         continuingLossBeforeProsecutionFen := b.continuingLossBeforeProsecutionFen
+         unrecoverableDebtGround := b.unrecoverableDebtGround
+         unrecoverableReceivableFen := b.unrecoverableReceivableFen
+         postFilingRecoveredByOffenderOrRelativesFen := b.postFilingRecoveredByOffenderOrRelativesFen
+         postFilingRecoveredByOrgansOrUnitFen := b.postFilingRecoveredByOrgansOrUnitFen
+         postFilingReducedByObjectiveCausesFen := b.postFilingReducedByObjectiveCausesFen }⟩
+
+private theorem art8InclusiveTotalEconomicLossModel_anchor :
+    art8InclusiveTotalEconomicLossModel.provision =
+      ⟨.pending "fashi_2012_18"
+         "最高人民法院、最高人民检察院关于办理渎职刑事案件适用法律若干问题的解释（一）",
+       "2013-01-09", 8, "1"⟩ ∧
+    art8InclusiveTotalEconomicLossModel.supporting.map (·.provision) =
+      [ ⟨.pending "fashi_2012_18"
+           "最高人民法院、最高人民检察院关于办理渎职刑事案件适用法律若干问题的解释（一）",
+         "2013-01-09", 8, "2"⟩
+      , ⟨.pending "fashi_2012_18"
+           "最高人民法院、最高人民检察院关于办理渎职刑事案件适用法律若干问题的解释（一）",
+         "2013-01-09", 8, "3"⟩
+      , ⟨.pending "fashi_2012_18"
+           "最高人民法院、最高人民检察院关于办理渎职刑事案件适用法律若干问题的解释（一）",
+         "2013-01-09", 1, "1.2"⟩
+      , ⟨.pending "fashi_2012_18"
+           "最高人民法院、最高人民检察院关于办理渎职刑事案件适用法律若干问题的解释（一）",
+         "2013-01-09", 1, "2.2"⟩ ] := ⟨rfl, rfl⟩
 
 private theorem art8EconomicLossModel_anchor :
     art8EconomicLossModel.provision =
@@ -1243,7 +1305,7 @@ theorem art8_post_filing_recovery_invariance
 同一笔 `20_000_000` 分（20万元）款项在 `40_000_000` 分（40万元）初始损失案中，若于立案前挽回使立案时实际损失降至 `20_000_000` 分，则不达 `30_000_000` 分入罪线（`none`）；若于立案后挽回，则法定损失仍为 `40_000_000` 分（`some .majorLoss`）；且具备第8条第2款任一法定事由的无法实现债权与公诉前持续损失均全额计入。 -/
 theorem art8_filing_cutoff_asymmetry (g : UnrecoverableDebtGround) :
     let preFilingRecovered : EconomicLossAccounting :=
-      { actualPropertyLossAtFilingFen := 20_000_000
+      { netPropertyLossAtFilingExclExpensesAndDebtFen := 20_000_000
         remediationExpensesAtFilingFen := 0
         continuingLossBeforeProsecutionFen := 0
         unrecoverableDebtGround := none
@@ -1252,7 +1314,7 @@ theorem art8_filing_cutoff_asymmetry (g : UnrecoverableDebtGround) :
         postFilingRecoveredByOrgansOrUnitFen := 0
         postFilingReducedByObjectiveCausesFen := 0 }
     let postFilingRecovered : EconomicLossAccounting :=
-      { actualPropertyLossAtFilingFen := 40_000_000
+      { netPropertyLossAtFilingExclExpensesAndDebtFen := 40_000_000
         remediationExpensesAtFilingFen := 0
         continuingLossBeforeProsecutionFen := 0
         unrecoverableDebtGround := none
@@ -1261,7 +1323,7 @@ theorem art8_filing_cutoff_asymmetry (g : UnrecoverableDebtGround) :
         postFilingRecoveredByOrgansOrUnitFen := 0
         postFilingReducedByObjectiveCausesFen := 0 }
     let withContinuingAndBadDebt : EconomicLossAccounting :=
-      { actualPropertyLossAtFilingFen := 20_000_000
+      { netPropertyLossAtFilingExclExpensesAndDebtFen := 20_000_000
         remediationExpensesAtFilingFen := 5_000_000
         continuingLossBeforeProsecutionFen := 10_000_000
         unrecoverableDebtGround := some g
@@ -1277,6 +1339,126 @@ theorem art8_filing_cutoff_asymmetry (g : UnrecoverableDebtGround) :
     (art8EconomicLossModel.expected withContinuingAndBadDebt).statutoryEconomicLossFen = 150_000_000 ∧
     (art8EconomicLossModel.expected withContinuingAndBadDebt).lossTierByAmount = some .especiallySerious := by
   cases g <;> decide
+
+/-- 定理 10b（第8条分项净损与含费用审计总额等价条件、挽损费用防重复计入及全称分档定理）：
+1. 对任意互斥分项核算记录 `a`，法定经济损失恒等于净损、挽损费用、公诉前持续损失与有效无法实现债权之和，且数额分档严格满足 `< 30_000_000` 为 `none`、`[30_000_000, 150_000_000)` 为 `some .majorLoss`、`≥ 150_000_000` 为 `some .especiallySerious`；
+2. 独立含费用审计总额口径 `b` 与互斥分项净损口径 `a`（在相同的公诉前持续损失、债权与立案后挽回字段下）法定经济损失相等，当且仅当 `b.inclusiveActualLossAtFilingFen = a.netPropertyLossAtFilingExclExpensesAndDebtFen + a.remediationExpensesAtFilingFen`，且此时两口径完整输出完全一致；
+3. 当 `b.includedRemediationExpensesFen ≤ b.inclusiveActualLossAtFilingFen` 时，按净损 `inclusive - expenses` 拆回分项口径严格保持结果不变（保证必要挽损支出仅计一次）；反之若将含费用总额误填入净损字段并再次填入非零挽损费用，法定损失必被高估该笔费用；
+4. 边界回归：28万元净损加1万元必要挽损支出（及含该1万元在内的29万元审计总额）均得 `29_000_000` 分、未达30万元线（`none`）；29万元净损加1万元必要挽损支出（及含该1万元在内的30万元审计总额）均得 `30_000_000` 分、精确跨入 `some .majorLoss`。 -/
+theorem art8_itemized_vs_inclusive_equivalence_and_universal_tiers :
+    let debtOf (g : Option UnrecoverableDebtGround) (recv : Nat) : Nat :=
+      match g with
+      | some _ => recv
+      | none => 0
+    let itemizedTotal (a : EconomicLossAccounting) : Nat :=
+      a.netPropertyLossAtFilingExclExpensesAndDebtFen +
+      a.remediationExpensesAtFilingFen +
+      a.continuingLossBeforeProsecutionFen +
+      debtOf a.unrecoverableDebtGround a.unrecoverableReceivableFen
+    -- 1. 全称分项加总与三档充要刻画
+    (∀ a : EconomicLossAccounting,
+      (art8EconomicLossModel.expected a).statutoryEconomicLossFen = itemizedTotal a ∧
+      ((art8EconomicLossModel.expected a).lossTierByAmount = none ↔
+        itemizedTotal a < 30_000_000) ∧
+      ((art8EconomicLossModel.expected a).lossTierByAmount = some .majorLoss ↔
+        30_000_000 ≤ itemizedTotal a ∧ itemizedTotal a < 150_000_000) ∧
+      ((art8EconomicLossModel.expected a).lossTierByAmount = some .especiallySerious ↔
+        150_000_000 ≤ itemizedTotal a)) ∧
+    -- 2. 独立含费用总额与互斥分项净损口径的精确等价条件
+    (∀ (net rem incl inclRem cont recv r₁ r₂ r₃ : Nat) (g : Option UnrecoverableDebtGround),
+      let a : EconomicLossAccounting := ⟨net, rem, cont, g, recv, r₁, r₂, r₃⟩
+      let b : InclusiveFilingLossAccounting := ⟨incl, inclRem, cont, g, recv, r₁, r₂, r₃⟩
+      ((art8InclusiveTotalEconomicLossModel.expected b).statutoryEconomicLossFen =
+          (art8EconomicLossModel.expected a).statutoryEconomicLossFen ↔
+        incl = net + rem) ∧
+      (incl = net + rem →
+        art8InclusiveTotalEconomicLossModel.expected b = art8EconomicLossModel.expected a)) ∧
+    -- 3. 含费用总额无重复拆回分项等价性与重复计入高估反证
+    (∀ b : InclusiveFilingLossAccounting,
+      (b.includedRemediationExpensesFen ≤ b.inclusiveActualLossAtFilingFen →
+        art8EconomicLossModel.expected
+          { netPropertyLossAtFilingExclExpensesAndDebtFen :=
+              b.inclusiveActualLossAtFilingFen - b.includedRemediationExpensesFen
+            remediationExpensesAtFilingFen := b.includedRemediationExpensesFen
+            continuingLossBeforeProsecutionFen := b.continuingLossBeforeProsecutionFen
+            unrecoverableDebtGround := b.unrecoverableDebtGround
+            unrecoverableReceivableFen := b.unrecoverableReceivableFen
+            postFilingRecoveredByOffenderOrRelativesFen := b.postFilingRecoveredByOffenderOrRelativesFen
+            postFilingRecoveredByOrgansOrUnitFen := b.postFilingRecoveredByOrgansOrUnitFen
+            postFilingReducedByObjectiveCausesFen := b.postFilingReducedByObjectiveCausesFen } =
+        art8InclusiveTotalEconomicLossModel.expected b) ∧
+      (0 < b.includedRemediationExpensesFen →
+        (art8EconomicLossModel.expected
+          { netPropertyLossAtFilingExclExpensesAndDebtFen := b.inclusiveActualLossAtFilingFen
+            remediationExpensesAtFilingFen := b.includedRemediationExpensesFen
+            continuingLossBeforeProsecutionFen := b.continuingLossBeforeProsecutionFen
+            unrecoverableDebtGround := b.unrecoverableDebtGround
+            unrecoverableReceivableFen := b.unrecoverableReceivableFen
+            postFilingRecoveredByOffenderOrRelativesFen := b.postFilingRecoveredByOffenderOrRelativesFen
+            postFilingRecoveredByOrgansOrUnitFen := b.postFilingRecoveredByOrgansOrUnitFen
+            postFilingReducedByObjectiveCausesFen := b.postFilingReducedByObjectiveCausesFen }).statutoryEconomicLossFen =
+          (art8InclusiveTotalEconomicLossModel.expected b).statutoryEconomicLossFen +
+            b.includedRemediationExpensesFen)) ∧
+    -- 4. 30万元数额线回归：28万净损+1万（与含1万的29万审计总额）均落在线下，29万净损+1万（与含1万的30万审计总额）均跨入重大损失
+    (let net28Plus1 : EconomicLossAccounting := ⟨28_000_000, 1_000_000, 0, none, 0, 0, 0, 0⟩
+     let incl29With1 : InclusiveFilingLossAccounting := ⟨29_000_000, 1_000_000, 0, none, 0, 0, 0, 0⟩
+     let net29Plus1 : EconomicLossAccounting := ⟨29_000_000, 1_000_000, 0, none, 0, 0, 0, 0⟩
+     let incl30With1 : InclusiveFilingLossAccounting := ⟨30_000_000, 1_000_000, 0, none, 0, 0, 0, 0⟩
+     (art8EconomicLossModel.expected net28Plus1).statutoryEconomicLossFen = 29_000_000 ∧
+     (art8EconomicLossModel.expected net28Plus1).lossTierByAmount = none ∧
+     art8InclusiveTotalEconomicLossModel.expected incl29With1 =
+       art8EconomicLossModel.expected net28Plus1 ∧
+     (art8EconomicLossModel.expected net29Plus1).statutoryEconomicLossFen = 30_000_000 ∧
+     (art8EconomicLossModel.expected net29Plus1).lossTierByAmount = some .majorLoss ∧
+     art8InclusiveTotalEconomicLossModel.expected incl30With1 =
+       art8EconomicLossModel.expected net29Plus1) := by
+  have hDebt : ∀ (g : Option UnrecoverableDebtGround) (recv : Nat),
+      (match g with
+       | some g' => if unrecoverableDebtGrounds.expected.contains g' then recv else 0
+       | none => 0) =
+      (match g with | some _ => recv | none => 0) := by
+    intro g recv
+    cases g with
+    | none => rfl
+    | some g' => cases g' <;> rfl
+  refine ⟨?_, ?_, ?_, by decide⟩
+  · intro a
+    rcases a with ⟨net, rem, cont, g, recv, r₁, r₂, r₃⟩
+    simp only [art8EconomicLossModel, hDebt]
+    generalize net + rem + cont + (match g with | some _ => recv | none => 0) = tot
+    refine ⟨trivial, ?_, ?_, ?_⟩
+    · by_cases h150 : 150_000_000 ≤ tot
+      · simp [h150]; omega
+      · by_cases h30 : 30_000_000 ≤ tot
+        · simp [h150, h30]
+        · simp [h150, h30]; omega
+    · by_cases h150 : 150_000_000 ≤ tot
+      · simp [h150]
+      · by_cases h30 : 30_000_000 ≤ tot
+        · simp [h150, h30]; omega
+        · simp [h150, h30]
+    · by_cases h150 : 150_000_000 ≤ tot
+      · simp [h150]
+      · by_cases h30 : 30_000_000 ≤ tot
+        · simp [h150, h30]
+        · simp [h150, h30]
+  · intro net rem incl inclRem cont recv r₁ r₂ r₃ g
+    constructor
+    · simp only [art8InclusiveTotalEconomicLossModel, art8EconomicLossModel, hDebt]
+      omega
+    · intro hEq
+      simp only [art8InclusiveTotalEconomicLossModel, art8EconomicLossModel,
+        hDebt, hEq, Nat.add_zero]
+  · intro b
+    rcases b with ⟨incl, inclRem, cont, g, recv, r₁, r₂, r₃⟩
+    constructor
+    · intro hle
+      have hSub : incl - inclRem + inclRem = incl := Nat.sub_add_cancel hle
+      simp only [art8InclusiveTotalEconomicLossModel, art8EconomicLossModel,
+        hDebt, hSub, Nat.add_zero]
+    · intro _
+      simp only [art8InclusiveTotalEconomicLossModel, art8EconomicLossModel, hDebt]
+      omega
 
 /-- 《解释（一）》第6条以危害结果为条件的渎职犯罪追诉期限起算日输入（以日序号计）。 -/
 @[legal_model] structure LimitationCalcInput where
@@ -2712,7 +2894,7 @@ theorem fashi2012_18_art9_and_art10_governance_iff
 且同为36个月渎职与48个月受贿组合在行政监管渎职（第397条）强制数罪并罚 `[48, 84]` 个月、在司法枉法（第399条）法定择一重罪 `48` 个月。 -/
 private theorem typicalCase_malfeasance_postFilingRecovery_and_briberyDuality_calibration :
     let lossCase : EconomicLossAccounting :=
-      { actualPropertyLossAtFilingFen := 45_000_000,
+      { netPropertyLossAtFilingExclExpensesAndDebtFen := 45_000_000,
         remediationExpensesAtFilingFen := 0,
         continuingLossBeforeProsecutionFen := 0,
         unrecoverableDebtGround := none,
