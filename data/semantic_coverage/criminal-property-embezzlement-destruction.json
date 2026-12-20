@@ -51,6 +51,12 @@
     "law_id": "cn_08_001",
     "article": "271",
     "module": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction.art271_amendmentXI_20210301_transition_and_no_old_mandatory_fine"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction",
     "theorem": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction.art271_temporal_transition_20260430_vs_20260501"
   },
   {
@@ -70,6 +76,12 @@
     "article": "272",
     "module": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction",
     "theorem": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction.art272_pathway_temporal_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction",
+    "theorem": "CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction.art272_amendmentXI_20210301_transition"
   },
   {
     "law_id": "cn_08_001",

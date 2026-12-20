@@ -5,22 +5,26 @@ import CnLaw.Kernel.Organization
 # 《中华人民共和国刑法》侵占、职务侵占、挪用与毁损破坏财物犯罪（第270、271、272、273、275、276条）
 
 版本：2023-12-29 第十四届全国人大常委会第七次会议《中华人民共和国刑法修正案（十二）》修正、
-2024-03-01 施行现行有效文本（`cn_08_001`，版别 `"2024-03-01"`，与仓库固定语料镜像逐字一致）。
+2024-03-01 施行现行有效文本（`cn_08_001`，版别 `"2024-03-01"`，与仓库固定语料镜像逐字一致）；
+并就第271条第1款、第272条第1款与第3款显式区分《刑法修正案（十一）》（2021-03-01 施行）修正前的
+1997 年修订版母法法定刑文本（`cn_08_001`，版别 `"1997-10-01"`，与官方公布修正前文本逐字一致）。
 
-配套司法解释（逐字核对官方公布与仓库司法解释镜像文本）：
-1. 《最高人民法院关于审理贪污、职务侵占案件如何认定共同犯罪几个问题的解释》
+配套规范与司法解释（逐字核对官方公布与仓库司法解释镜像文本）：
+1. 《中华人民共和国刑法修正案（十一）》（2020-12-26 通过，2021-03-01 施行，待登记标识 `criminal_amendment_11`）
+   第二十九项、第三十项、第四十八项；
+2. 《最高人民法院关于审理贪污、职务侵占案件如何认定共同犯罪几个问题的解释》
    （2000-07-08，待登记标识 `fashi_2000_15`）第1至3条；
-2. 《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》
+3. 《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》
    （2016-04-18 施行，待登记标识 `fashi_2016_9`）第1至3条、第5至6条、第11条、第20条；
-3. 《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》
+4. 《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》
    （2026-05-01 施行，待登记标识 `fashi_2026_graft_ii`）第8条、第24条；
-4. 《最高人民检察院关于挪用失业保险基金和下岗职工基本生活保障资金的行为适用法律问题的批复》
+5. 《最高人民检察院关于挪用失业保险基金和下岗职工基本生活保障资金的行为适用法律问题的批复》
    （高检发释字〔2003〕1号，2003-01-28，待登记标识 `gaojianfashizi_2003_1`）。
 
 阅读与核验导航：
 1. **第270条侵占罪**：严格区分第1款“代为保管的他人财物＋拒不退还”与第2款“遗忘物／埋藏物＋拒不交出”的配对要件（阻断跨款错配），建模两档法定刑（0至24个月或单处罚金 vs. 24至60个月并处罚金），并以第3款“本条罪，告诉的才处理”作为追诉与量刑前置门禁；
-2. **第271条职务侵占罪、共同犯罪定性与 2016-04-18 → 2026-05-01 数额标准变迁**：核验《刑法修正案（十一）》三档法定刑（36个月以下、36至120个月、120个月以上或无期徒刑，均并处罚金）、第2款公务人员转致贪污罪规则、《法释〔2000〕15号》第1至3条内外勾结共同犯罪三分流（仅利用国家工作人员职务便利按贪污共犯、仅利用非国家工作人员职务便利按职务侵占共犯、分别利用各自职务便利按主犯犯罪性质定罪），以及 2026-04-30 至 2026-05-01 由“2倍／5倍（6万元／100万元，无第三档量化标准）”切换为“1:1 参照贪污罪（3万元／20万元／300万元，补齐‘数额特别巨大’十年以上或无期徒刑档）”的精确分界；
-3. **第272条挪用资金罪、三类行为通道与提起公诉前退还从宽门禁**：核验超过三个月未还、进行营利活动、进行非法活动三通道的数额门槛与 2016-04-18 → 2026-05-01 标准切换（非法活动由6万元／200万元切换为3万元／100万元／300万元；营利或超三月未还由10万元／400万元切换为5万元／200万元／500万元），并建模第2款公务人员转致第384条及第3款提起公诉前退还从宽（一般从轻或减轻 vs. 犯罪较轻减轻或免除）；
+2. **第271条职务侵占罪、共同犯罪定性、修正案（十一）法定刑版本分离与 2016-04-18 → 2026-05-01 数额标准变迁**：将司法解释的数额类别判定（`art271AmountCategoryAtDate`）与母法法定刑版本（`art271PenaltyForEdition`）严格分层——2016-04-18 至 2021-02-28 适用修正前1997版两档法定刑（数额较大处五年以下有期徒刑或者拘役，数额巨大处五年以上有期徒刑、可以并处没收财产，旧版两档均无强制并处罚金），2021-03-01 起适用《刑法修正案（十一）》三档法定刑（36个月以下、36至120个月、120个月以上或无期徒刑，三档均强制并处罚金）；同步建模第2款公务人员转致贪污罪规则、《法释〔2000〕15号》第1至3条内外勾结共同犯罪三分流，以及 2026-04-30 至 2026-05-01 由“2倍／5倍（6万元／100万元，无第三档量化标准）”切换为“1:1 参照贪污罪（3万元／20万元／300万元，补齐‘数额特别巨大’十年以上或无期徒刑档）”的精确分界；
+3. **第272条挪用资金罪、修正案（十一）法定刑版本分离、三类行为通道与提起公诉前退还从宽门禁**：同样将三通道数额类别（`art272PathwayAmountCategoryAtDate`）与母法法定刑版本（`art272PenaltyForEdition`）分层——2016-04-18 至 2021-02-28 适用修正前1997版两档自由刑（数额较大处三年以下或拘役；数额巨大处三年以上十年以下有期徒刑，上限120个月，且尚未增设第3款提起公诉前退还从宽条款），2021-03-01 起适用《刑法修正案（十一）》三档自由刑（36个月以下、36至84个月、84至180个月）及新增第3款提起公诉前退还从宽门禁；数额标准于 2026-05-01 由非法活动6万元／200万元、营利或超三月未还10万元／400万元切换为非法活动3万元／100万元／300万元、营利或超三月未还5万元／200万元／500万元，并建模第2款公务人员转致第384条；
 4. **第273条挪用特定款物罪与《高检发释字〔2003〕1号》分流**：覆盖救灾、抢险、防汛、优抚、扶贫、移民、救济七类法定款物及失业保险基金、下岗职工基本生活保障资金归入“救济款物”的解释规则，严格区分特定公用挪用追责直接责任人员（0至36个月／36至84个月，无罚金）与国家工作人员挪归个人使用转依第384条挪用公款罪论处；
 5. **第275条故意毁坏财物罪与第276条破坏生产经营罪对比分流**：在相同两档有期徒刑月数上限（0至36个月、36至84个月，均无并处罚金）下，以“由于泄愤报复或者其他个人目的”且针对生产经营实施毁坏机器设备、残害耕畜或其他破坏生产经营方法作为精确分流轴，并证成基础档非监禁刑差异（第275条允许单处罚金 vs. 第276条配置管制且两档均无罚金）与“严重情节”在两条间的档位错位（第275条属第一档 vs. 第276条直升第二档）。
 
@@ -262,46 +266,117 @@ theorem art270ProsecutableSentencing_iff (f : Art270Facts) :
   · simp [art270ProsecutableSentencing, art270SubstantiveConviction, art270PairedConduct,
       progressiveScaleCheck, FactStatus.all, FactStatus.and, FactStatus.or]
 
-/-! ## 二、第271条：职务侵占罪三档刑幅、《法释〔2000〕15号》共同犯罪三分流与 2016→2026 数额标准切换 -/
+/-! ## 二、第271条：职务侵占罪双版本法定刑、《法释〔2000〕15号》共同犯罪三分流与 2016→2021→2026 分层切换 -/
 
-/-- 《刑法修正案（十一）》修正后第271条第1款的三档法定刑（三档均并处罚金）。 -/
+/-- 第271条第1款司法解释认定的三档数额类别（独立于母法法定刑版本）。 -/
+@[legal_model, legal_non_action] inductive Art271AmountCategory where
+  | relativelyLarge
+  | huge
+  | especiallyHuge
+  deriving DecidableEq, Repr
+
+@[legal_model] def art271AmountCategories : LegalModel (List Art271AmountCategory) :=
+  ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 271 "1"
+        "公司、企业或者其他单位的工作人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处三年以下有期徒刑或者拘役，并处罚金；数额巨大的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大的，处十年以上有期徒刑或者无期徒刑，并处罚金。"
+     methods := [.literal]
+     conclusion := "第271条第1款数额阶梯分为数额较大、数额巨大、数额特别巨大三类，其中数额特别巨大由《刑法修正案（十一）》自2021-03-01起增设。"
+     scopeNote := "仅表征司法解释所认定的数额类别，本身不预置修正前或修正后的具体法定刑幅度。" },
+   [.relativelyLarge, .huge, .especiallyHuge]⟩
+
+@[legal_model] def art271AmountCategoryTerms :
+    LegalModel.EnumerationMapping art271AmountCategories :=
+  { entries := [
+      ("数额较大", [.relativelyLarge]),
+      ("数额巨大", [.huge]),
+      ("数额特别巨大", [.especiallyHuge])] }
+
+/-- 第271条第1款《刑法修正案（十一）》修正前（1997版，2021-03-01前适用）与修正后（2021-03-01起适用）的全部法定刑档位。 -/
 @[legal_model, legal_non_action] inductive Art271Tier where
+  | preAmendmentXIUpToFiveYearsOrDetention
+  | preAmendmentXIFiveYearsOrMoreOptionalConfiscation
   | upToThreeYearsOrDetentionAndFine
   | threeToTenYearsAndFine
   | tenYearsUpOrLifeAndFine
   deriving DecidableEq, Repr
 
+/-- 《刑法修正案（十一）》修正前第271条第1款（1997年修订版，适用至2021-02-28）两档法定刑（无强制并处罚金）。 -/
+@[legal_model] def art271PreAmendmentXITiers : LegalModel (List Art271Tier) :=
+  ⟨{ source := .inEdition ⟨"cn_08_001", "1997-10-01"⟩ 271 "1"
+        "公司、企业或者其他单位的人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处五年以下有期徒刑或者拘役；数额巨大的，处五年以上有期徒刑，可以并处没收财产。"
+     methods := [.literal, .historical]
+     conclusion := "2021-03-01修正前，职务侵占罪仅设数额较大（五年以下有期徒刑或者拘役）与数额巨大（五年以上有期徒刑，可以并处没收财产）两档，两档均无强制并处罚金。"
+     scopeNote := "适用于《刑法修正案（十一）》2021-03-01施行前依法适用旧法的普通职务侵占案件。" },
+   [.preAmendmentXIUpToFiveYearsOrDetention, .preAmendmentXIFiveYearsOrMoreOptionalConfiscation]⟩
+
+@[legal_model] def art271PreAmendmentXITierTerms :
+    LegalModel.EnumerationMapping art271PreAmendmentXITiers :=
+  { entries := [
+      ("处五年以下有期徒刑或者拘役", [.preAmendmentXIUpToFiveYearsOrDetention]),
+      ("处五年以上有期徒刑", [.preAmendmentXIFiveYearsOrMoreOptionalConfiscation])] }
+
+/-- 《刑法修正案（十一）》修正后第271条第1款（自2021-03-01起施行）三档法定刑（三档均并处罚金）。 -/
 @[legal_model] def art271Tiers : LegalModel (List Art271Tier) :=
   ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 271 "1"
         "公司、企业或者其他单位的工作人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处三年以下有期徒刑或者拘役，并处罚金；数额巨大的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大的，处十年以上有期徒刑或者无期徒刑，并处罚金。"
-     methods := [.literal, .systematic]
-     conclusion := "职务侵占罪分设数额较大（三年以下或者拘役）、数额巨大（三至十年）、数额特别巨大（十年以上或者无期徒刑）三档，且各档均须并处罚金。"
-     scopeNote := "仅适用于不具有第271条第2款国家公务身份的公司、企业或者其他单位工作人员。" },
+     supporting := [
+       ⟨⟨⟨.pending "criminal_amendment_11" "中华人民共和国刑法修正案（十一）",
+          "2021-03-01", 29, "1"⟩,
+        "二十九、将刑法第二百七十一条第一款修改为：“公司、企业或者其他单位的工作人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处三年以下有期徒刑或者拘役，并处罚金；数额巨大的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大的，处十年以上有期徒刑或者无期徒刑，并处罚金。”"⟩,
+        .relatedProvision, "刑法修正案（十一）第29项确立三档并处罚金法定刑。"⟩,
+       ⟨⟨⟨.pending "criminal_amendment_11" "中华人民共和国刑法修正案（十一）",
+          "2021-03-01", 48, "1"⟩,
+        "四十八、本修正案自2021年3月1日起施行。"⟩,
+        .relatedProvision, "刑法修正案（十一）施行日期2021-03-01。"⟩]
+     methods := [.literal, .systematic, .historical]
+     conclusion := "自2021-03-01起，职务侵占罪分设数额较大（三年以下或者拘役）、数额巨大（三至十年）、数额特别巨大（十年以上或者无期徒刑）三档，且各档均须并处罚金。"
+     scopeNote := "仅适用于2021-03-01以后适用修正法且不具有第271条第2款国家公务身份的单位工作人员。" },
    [.upToThreeYearsOrDetentionAndFine, .threeToTenYearsAndFine, .tenYearsUpOrLifeAndFine]⟩
 
 @[legal_model] def art271TierTerms : LegalModel.EnumerationMapping art271Tiers :=
   { entries := [
-      ("处三年以下有期徒刑或者拘役，并处罚金", [.upToThreeYearsOrDetentionAndFine]),
-      ("处三年以上十年以下有期徒刑，并处罚金", [.threeToTenYearsAndFine]),
-      ("处十年以上有期徒刑或者无期徒刑，并处罚金", [.tenYearsUpOrLifeAndFine])] }
+      ("处三年以下有期徒刑或者拘役", [.upToThreeYearsOrDetentionAndFine]),
+      ("处三年以上十年以下有期徒刑", [.threeToTenYearsAndFine]),
+      ("十年以上有期徒刑或者无期徒刑", [.tenYearsUpOrLifeAndFine])] }
 
-/-- 第271条第1款各档有期徒刑整月数上下限及是否可选无期徒刑（`((下限月数, 单罪有期徒刑上限月数), 可选无期徒刑)`）：
-第三档单罪有期徒刑上限依《刑法》第45条按15年（180个月）计，同时标记 `true` 表示可判处无期徒刑。 -/
+/-- 第271条第1款修正前后各档有期徒刑整月数上下限及是否可选无期徒刑
+（`((下限月数, 单罪有期徒刑上限月数), 可选无期徒刑)`）：
+修正前数额较大为 0 至 60 个月（五年以下）、数额巨大为 60 至 180 个月（五年以上，无无期徒刑）；
+修正后三档为 0 至 36 个月、36 至 120 个月、120 至 180 个月（第三档可选无期徒刑）。单罪有期徒刑上限依《刑法》第45条按15年（180个月）计。 -/
 @[legal_model] def art271FixedTermBoundsAndLife :
     LegalModel (Art271Tier → (Nat × Nat) × Bool) :=
   ⟨{ source := art271Tiers.reading.source
      supporting := [
+       ⟨art271PreAmendmentXITiers.reading.source, .historicalText, "1997版修正前五年以下、五年以上两档法定刑上限。"⟩,
        ⟨.inEdition ⟨"cn_08_001", "2024-03-01"⟩ 99 "1"
         "本法所称以上、以下、以内，包括本数。",
-        .relatedProvision, "三年、十年分界含本数。"⟩]
-     methods := [.literal, .systematic]
-     conclusion := "第一档为0至36个月（无无期），第二档为36至120个月（无无期），第三档有期徒刑为120至180个月且可处无期徒刑。"
+        .relatedProvision, "三年、五年、十年分界含本数。"⟩]
+     methods := [.literal, .systematic, .historical]
+     conclusion := "修正前两档为0至60个月与60至180个月（均无无期）；修正后三档为0至36个月（无无期）、36至120个月（无无期）、120至180个月（可处无期徒刑）。"
      scopeNote := "单罪有期徒刑180个月上限源于刑法总则第45条，数罪并罚上限另依第69条核定。"
-     assumptions := ["1年=12个月；第三档单罪有期徒刑上限按15年（180个月）计。"] },
+     assumptions := ["1年=12个月；五年以上与十年以上单罪有期徒刑上限均按15年（180个月）计。"] },
    fun
+   | .preAmendmentXIUpToFiveYearsOrDetention => ((0, 60), false)
+   | .preAmendmentXIFiveYearsOrMoreOptionalConfiscation => ((60, 180), false)
    | .upToThreeYearsOrDetentionAndFine => ((0, 36), false)
    | .threeToTenYearsAndFine => ((36, 120), false)
    | .tenYearsUpOrLifeAndFine => ((120, 180), true)⟩
+
+/-- 第271条第1款各法定刑档位是否强制“并处罚金”：
+修正前两档均无强制并处罚金（`false`，第二档仅规定“可以并处没收财产”）；修正后三档均强制并处罚金（`true`）。 -/
+@[legal_model] def art271RequiresConcurrentFine : LegalModel (Art271Tier → Bool) :=
+  ⟨{ source := art271Tiers.reading.source
+     supporting := [
+       ⟨art271PreAmendmentXITiers.reading.source, .historicalText,
+        "1997版修正前第271条第1款第一档无财产刑，第二档仅规定可以并处没收财产，均无强制并处罚金。"⟩]
+     methods := [.literal, .historical]
+     conclusion := "修正前旧版两档均不强制并处罚金；《刑法修正案（十一）》2021-03-01施行后三档一律强制并处罚金。"
+     scopeNote := "仅刻画是否须强制并处罚金；修正前第二档‘可以并处没收财产’属裁量性财产刑而非强制罚金。" },
+   fun
+   | .preAmendmentXIUpToFiveYearsOrDetention => false
+   | .preAmendmentXIFiveYearsOrMoreOptionalConfiscation => false
+   | .upToThreeYearsOrDetentionAndFine => true
+   | .threeToTenYearsAndFine => true
+   | .tenYearsUpOrLifeAndFine => true⟩
 
 /-- 《法释〔2000〕15号》第1至3条区分的三类共同犯罪职务便利利用方式。 -/
 @[legal_model, legal_non_action] inductive JointOfficeUsageMode where
@@ -400,16 +475,18 @@ theorem art270ProsecutableSentencing_iff (f : Art270Facts) :
          | .undetermined => none
      else none⟩
 
-/-- 第271条第1款纯数额标准随生效日期（`YYYYMMDD`）与涉案金额（分，`1 元 = 100 分`）的档位映射：
+/-- 第271条第1款司法解释纯数额类别随生效日期（`YYYYMMDD`）与涉案金额（分，`1 元 = 100 分`）的映射（独立于母法法定刑版本）：
+- `dateYmd < 20160418`：不在本模型窗口内，返回 `none`；
 - `20160418 ≤ dateYmd < 20260501`（《法释〔2016〕9号》第11条第1款结合第1、2、20条）：
   - 数额较大起点 = 贪污罪3万元 × 2 = `6_000_000` 分（6万元）；
   - 数额巨大起点 = 贪污罪20万元 × 5 = `100_000_000` 分（100万元）；
-  - 因2016年解释未对《刑法修正案（十一）》（2021年）新增的“数额特别巨大”规定倍数标准，纯数额映射在该区间最高停于第二档；
+  - 2016年解释未为“数额特别巨大”规定倍数标准，纯数额类别在该区间最高停于 `.huge`；
 - `20260501 ≤ dateYmd`（《贪污贿赂解释（二）》第8条、第24条，自 2026-05-01 起 1:1 参照贪污罪定罪量刑标准执行）：
   - 数额较大：`3_000_000 ≤ amountFen < 20_000_000`（3万元以上不满20万元）；
   - 数额巨大：`20_000_000 ≤ amountFen < 300_000_000`（20万元以上不满300万元）；
-  - 数额特别巨大：`300_000_000 ≤ amountFen`（300万元以上，补齐修正案（十一）十年以上有期徒刑或无期徒刑档量化标准）。 -/
-@[legal_model] def art271AmountTierAtDate : LegalModel (Nat → Nat → Option Art271Tier) :=
+  - 数额特别巨大：`300_000_000 ≤ amountFen`（300万元以上）。 -/
+@[legal_model] def art271AmountCategoryAtDate :
+    LegalModel (Nat → Nat → Option Art271AmountCategory) :=
   ⟨{ source := ⟨⟨.pending "fashi_2026_graft_ii" "最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）",
         "2026-05-01", 8, "1"⟩,
         "刑法第一百六十三条规定的非国家工作人员受贿罪、第一百六十四条规定的对非国家工作人员行贿罪、第二百七十一条规定的职务侵占罪、第二百七十二条规定的挪用资金罪定罪量刑标准分别参照受贿罪、行贿罪（单位行贿罪）、贪污罪、挪用公款罪定罪量刑标准执行。在决定是否追究刑事责任和量刑时，应综合考虑犯罪的性质和情节，准确评估社会危害性，确保罪责刑相适应。"⟩
@@ -437,24 +514,67 @@ theorem art270ProsecutableSentencing_iff (f : Art270Facts) :
        ⟨⟨⟨.pending "fashi_2016_9" "最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释",
           "2016-04-18", 20, "1"⟩,
         "本解释自2016年4月18日起施行。最高人民法院、最高人民检察院此前发布的司法解释与本解释不一致的，以本解释为准。"⟩,
-        .authoritativeInterpretation, "2016年解释起始施行日（2016-04-18）。"⟩,
-       ⟨art271Tiers.reading.source, .relatedProvision, "刑法第271条第1款三档法定刑主法依据。"⟩]
+        .authoritativeInterpretation, "2016年解释起始施行日（2016-04-18）。"⟩]
      methods := [.literal, .systematic, .historical]
-     conclusion := "2016-04-18至2026-04-30按6万元、100万元分两档；2026-05-01起按3万元、20万元、300万元1:1对齐贪污罪三档并填补职务侵占罪‘数额特别巨大’量化标准。"
-     scopeNote := "仅建模2016-04-18以来的纯数额档位标准；早于20160418的历史标准不在本模型窗口内，返回none；跨新旧解释施行日的溯及力从旧兼从轻适用由刑法第12条及相关时间效力解释另定适用基准日后输入 dateYmd。"
+     conclusion := "2016-04-18至2026-04-30按6万元、100万元认定数额较大、数额巨大两档类别；2026-05-01起按3万元、20万元、300万元1:1对齐贪污罪三档数额类别。"
+     scopeNote := "本函数仅输出司法解释数额类别，不绑定具体母法法定刑版本；早于20160418的历史标准不在本模型窗口内，返回none；跨新旧规范施行日的溯及力从旧兼从轻适用基准日由刑法第12条另定后输入 dateYmd。"
      assumptions := ["金额以人民币分（1元=100分）计，日期以YYYYMMDD八位整数计。"]
      externalFacts := ["适用司法解释的基准日期（YYYYMMDD）与依法核定的职务侵占数额（分）。"] },
    fun dateYmd amountFen =>
      if dateYmd < 20160418 then none
      else if dateYmd < 20260501 then
        if amountFen < 6_000_000 then none
-       else if amountFen < 100_000_000 then some .upToThreeYearsOrDetentionAndFine
-       else some .threeToTenYearsAndFine
+       else if amountFen < 100_000_000 then some .relativelyLarge
+       else some .huge
      else
        if amountFen < 3_000_000 then none
-       else if amountFen < 20_000_000 then some .upToThreeYearsOrDetentionAndFine
-       else if amountFen < 300_000_000 then some .threeToTenYearsAndFine
-       else some .tenYearsUpOrLifeAndFine⟩
+       else if amountFen < 20_000_000 then some .relativelyLarge
+       else if amountFen < 300_000_000 then some .huge
+       else some .especiallyHuge⟩
+
+/-- 第271条第1款按适用基准日分派母法法定刑版本：
+- `dateYmd < 20210301`（《刑法修正案（十一）》施行前，适用1997版旧法）：数额较大→五年以下有期徒刑或者拘役（无强制罚金），数额巨大→五年以上有期徒刑、可以并处没收财产（无强制罚金），旧法无“数额特别巨大”档返回 `none`；
+- `20210301 ≤ dateYmd`（《刑法修正案（十一）》第29项、第48项自2021-03-01起施行）：三档分别对应三年以下或拘役并处罚金、三至十年并处罚金、十年以上或无期徒刑并处罚金。 -/
+@[legal_model] def art271PenaltyForEdition :
+    LegalModel (Nat → Art271AmountCategory → Option Art271Tier) :=
+  ⟨{ source := art271Tiers.reading.source
+     supporting := art271Tiers.reading.supporting ++ [
+       ⟨art271PreAmendmentXITiers.reading.source, .historicalText,
+        "2021-03-01修正前1997版第271条第1款两档法定刑（五年以下或拘役；五年以上可并处没收财产，无强制并处罚金）。"⟩]
+     methods := [.literal, .systematic, .historical]
+     conclusion := "以2021-03-01为《刑法修正案（十一）》施行分界点，将同一数额类别严格映射至对应生效母法版本的法定刑幅度，杜绝在2021-03-01前输出修正后三年以下并处罚金等新法刑档。"
+     scopeNote := "跨2021-03-01案件的从旧兼从轻择法结果由刑法第12条在外部确定适用基准日后输入 dateYmd。"
+     assumptions := ["日期以YYYYMMDD八位整数计，20210301对应《刑法修正案（十一）》施行首日2021年3月1日。"] },
+   fun dateYmd category =>
+     if dateYmd < 20210301 then
+       match category with
+       | .relativelyLarge => some .preAmendmentXIUpToFiveYearsOrDetention
+       | .huge => some .preAmendmentXIFiveYearsOrMoreOptionalConfiscation
+       | .especiallyHuge => none
+     else
+       match category with
+       | .relativelyLarge => some .upToThreeYearsOrDetentionAndFine
+       | .huge => some .threeToTenYearsAndFine
+       | .especiallyHuge => some .tenYearsUpOrLifeAndFine⟩
+
+/-- 第271条第1款将司法解释数额类别与生效母法法定刑版本分层组合后的档位映射：
+- `20160418 ≤ dateYmd < 20210301`：2016年解释数额类别（6万元／100万元）× 1997版旧法法定刑（五年以下或拘役／五年以上可并处没收财产，均无强制并处罚金）；
+- `20210301 ≤ dateYmd < 20260501`：2016年解释数额类别（6万元／100万元）× 修正案（十一）法定刑（三年以下或拘役并处罚金／三至十年并处罚金）；
+- `20260501 ≤ dateYmd`：2026年解释（二）数额类别（3万元／20万元／300万元）× 修正案（十一）三档并处罚金法定刑。 -/
+@[legal_model] def art271AmountTierAtDate : LegalModel (Nat → Nat → Option Art271Tier) :=
+  ⟨{ source := art271AmountCategoryAtDate.reading.source
+     supporting := [
+       ⟨art271PreAmendmentXITiers.reading.source, .historicalText, "2021-03-01前适用之1997版第271条第1款法定刑。"⟩,
+       ⟨art271Tiers.reading.source, .relatedProvision, "2021-03-01起适用之修正后第271条第1款三档并处罚金法定刑。"⟩] ++
+       art271Tiers.reading.supporting
+     methods := [.literal, .systematic, .historical]
+     conclusion := "先由 art271AmountCategoryAtDate 确定司法解释数额类别，再由 art271PenaltyForEdition 按2021-03-01前后母法版本映射对应法定刑档位。"
+     scopeNote := "2016-04-18前历史标准返回none；2016-04-18至2021-02-28不输出修正案（十一）法定刑或强制并处罚金；跨期从旧兼从轻基准日由外部按刑法第12条确定。"
+     assumptions := ["金额以人民币分（1元=100分）计，日期以YYYYMMDD八位整数计。"]
+     externalFacts := ["适用基准日期（YYYYMMDD）与依法核定的职务侵占数额（分）。"] },
+   fun dateYmd amountFen =>
+     (art271AmountCategoryAtDate.expected dateYmd amountFen).bind
+       (art271PenaltyForEdition.expected dateYmd)⟩
 
 /-- 第271条单人／本条主体案件事实。 -/
 @[legal_model] structure Art271Facts where
@@ -502,11 +622,25 @@ theorem art270ProsecutableSentencing_iff (f : Art270Facts) :
            | some tier => (.established, some .art271CorporateEmbezzlement, some tier)
            | none => (.negated, none, none)⟩
 
-/-- 第271条三档法定刑整月数上下限、无期徒刑可用性及 ±1 月边界核验。 -/
+/-- 第271条修正前后全部五档法定刑整月数上下限、无期徒刑可用性、强制并处罚金属性及 ±1 月边界核验。 -/
 theorem art271FixedTermBounds_edges :
+    art271FixedTermBoundsAndLife.expected .preAmendmentXIUpToFiveYearsOrDetention = ((0, 60), false) ∧
+    art271FixedTermBoundsAndLife.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation = ((60, 180), false) ∧
     art271FixedTermBoundsAndLife.expected .upToThreeYearsOrDetentionAndFine = ((0, 36), false) ∧
     art271FixedTermBoundsAndLife.expected .threeToTenYearsAndFine = ((36, 120), false) ∧
     art271FixedTermBoundsAndLife.expected .tenYearsUpOrLifeAndFine = ((120, 180), true) ∧
+    art271RequiresConcurrentFine.expected .preAmendmentXIUpToFiveYearsOrDetention = false ∧
+    art271RequiresConcurrentFine.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation = false ∧
+    art271RequiresConcurrentFine.expected .upToThreeYearsOrDetentionAndFine = true ∧
+    art271RequiresConcurrentFine.expected .threeToTenYearsAndFine = true ∧
+    art271RequiresConcurrentFine.expected .tenYearsUpOrLifeAndFine = true ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIUpToFiveYearsOrDetention).1 0 = true ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIUpToFiveYearsOrDetention).1 60 = true ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIUpToFiveYearsOrDetention).1 61 = false ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation).1 59 = false ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation).1 60 = true ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation).1 180 = true ∧
+    withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation).1 181 = false ∧
     withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .upToThreeYearsOrDetentionAndFine).1 0 = true ∧
     withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .upToThreeYearsOrDetentionAndFine).1 36 = true ∧
     withinMonthBounds.expected (art271FixedTermBoundsAndLife.expected .upToThreeYearsOrDetentionAndFine).1 37 = false ∧
@@ -561,45 +695,133 @@ theorem art271_joint_principal_pivot_and_fail_closed (s : FactStatus) :
       ⟨.negated, some .soleStateFunctionaryOffice, .established⟩ = none := by
   cases s <;> decide
 
-/-- 第271条数额标准在 `2016-04-18` 与 `2026-05-01` 两套司法解释体制下的完整充要条件。 -/
+/-- 第271条司法解释数额类别（`art271AmountCategoryAtDate`）与三阶段母法法定刑映射（`art271AmountTierAtDate`）在
+`2016-04-18`、`2021-03-01`（《刑法修正案（十一）》）与 `2026-05-01`（《贪污贿赂解释（二）》）下的完整充要条件。 -/
 theorem art271_temporal_regime_iff (dateYmd amountFen : Nat) :
+    (art271AmountCategoryAtDate.expected dateYmd amountFen = some .relativelyLarge ↔
+      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧
+        6_000_000 ≤ amountFen ∧ amountFen < 100_000_000) ∨
+      (20260501 ≤ dateYmd ∧
+        3_000_000 ≤ amountFen ∧ amountFen < 20_000_000)) ∧
+    (art271AmountCategoryAtDate.expected dateYmd amountFen = some .huge ↔
+      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧ 100_000_000 ≤ amountFen) ∨
+      (20260501 ≤ dateYmd ∧ 20_000_000 ≤ amountFen ∧ amountFen < 300_000_000)) ∧
+    (art271AmountCategoryAtDate.expected dateYmd amountFen = some .especiallyHuge ↔
+      20260501 ≤ dateYmd ∧ 300_000_000 ≤ amountFen) ∧
+    (art271AmountTierAtDate.expected dateYmd amountFen =
+        some .preAmendmentXIUpToFiveYearsOrDetention ↔
+      20160418 ≤ dateYmd ∧ dateYmd < 20210301 ∧
+      6_000_000 ≤ amountFen ∧ amountFen < 100_000_000) ∧
+    (art271AmountTierAtDate.expected dateYmd amountFen =
+        some .preAmendmentXIFiveYearsOrMoreOptionalConfiscation ↔
+      20160418 ≤ dateYmd ∧ dateYmd < 20210301 ∧
+      100_000_000 ≤ amountFen) ∧
     (art271AmountTierAtDate.expected dateYmd amountFen =
         some .upToThreeYearsOrDetentionAndFine ↔
-      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧
+      (20210301 ≤ dateYmd ∧ dateYmd < 20260501 ∧
         6_000_000 ≤ amountFen ∧ amountFen < 100_000_000) ∨
       (20260501 ≤ dateYmd ∧
         3_000_000 ≤ amountFen ∧ amountFen < 20_000_000)) ∧
     (art271AmountTierAtDate.expected dateYmd amountFen =
         some .threeToTenYearsAndFine ↔
-      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧ 100_000_000 ≤ amountFen) ∨
+      (20210301 ≤ dateYmd ∧ dateYmd < 20260501 ∧ 100_000_000 ≤ amountFen) ∨
       (20260501 ≤ dateYmd ∧ 20_000_000 ≤ amountFen ∧ amountFen < 300_000_000)) ∧
     (art271AmountTierAtDate.expected dateYmd amountFen =
         some .tenYearsUpOrLifeAndFine ↔
       20260501 ≤ dateYmd ∧ 300_000_000 ≤ amountFen) := by
-  unfold art271AmountTierAtDate
+  unfold art271AmountTierAtDate art271AmountCategoryAtDate art271PenaltyForEdition
   dsimp only
   split
   · simp; omega
   · split
     · split
       · simp; omega
-      · split <;> (simp; omega)
+      · split
+        · split <;> (simp; omega)
+        · split <;> (simp; omega)
     · split
       · simp; omega
       · split
-        · simp; omega
         · split <;> (simp; omega)
+        · split
+          · split <;> (simp; omega)
+          · split <;> (simp; omega)
 
-/-- 第271条 `2026-04-30` 与 `2026-05-01` 跨日切换定理及全部数额／日期 ±1 边界核验：
-1. `3_000_000` 分（3万元）在 `20260430` 未达6万元入罪门槛（`none`），在 `20260501` 满足“数额较大”（3年以下档）；
-2. `20_000_000` 分（20万元）在 `20260430` 处于基础档（不满100万元，3年以下），在 `20260501` 升入“数额巨大”（3至10年档）；
-3. `300_000_000` 分（300万元）在 `20260430` 仍停于《法释〔2016〕9号》第11条第1款第二档，在 `20260501` 正式触发《刑法修正案（十一）》新增的“数额特别巨大”（10年以上或无期徒刑档）。 -/
+/-- 第271条《刑法修正案（十一）》（`2021-03-01` 施行）版本分界全称定理与 `20210228` vs. `20210301` 回归核验：
+1. 对任意 `dateYmd < 20210301` 与任意金额，旧法输出的法定刑档位绝不强制并处罚金（`art271RequiresConcurrentFine = false`），且旧法无“数额特别巨大”档（`art271PenaltyForEdition dateYmd .especiallyHuge = none`）；
+2. 对任意 `20210301 ≤ dateYmd` 与任意金额，修正法输出的法定刑档位一律强制并处罚金（`art271RequiresConcurrentFine = true`）；
+3. 相同 6 万元（`6_000_000` 分）在 `20200601`／`20210228` 与 `20210301` 均属“数额较大”，但旧版返回五年以下有期徒刑或者拘役（上限 60 个月、无强制并处罚金），新版返回三年以下有期徒刑或者拘役并处罚金（上限 36 个月、强制并处罚金）；
+4. 相同 100 万元（`100_000_000` 分）在 `20210228` 与 `20210301` 均属“数额巨大”，旧版返回五年以上有期徒刑、可以并处没收财产（60 至 180 个月、无强制并处罚金），新版返回三年以上十年以下有期徒刑并处罚金（36 至 120 个月、强制并处罚金）。 -/
+theorem art271_amendmentXI_20210301_transition_and_no_old_mandatory_fine :
+    (∀ dateYmd amountFen tier,
+      dateYmd < 20210301 →
+      art271AmountTierAtDate.expected dateYmd amountFen = some tier →
+      art271RequiresConcurrentFine.expected tier = false) ∧
+    (∀ dateYmd amountFen tier,
+      20210301 ≤ dateYmd →
+      art271AmountTierAtDate.expected dateYmd amountFen = some tier →
+      art271RequiresConcurrentFine.expected tier = true) ∧
+    (∀ dateYmd,
+      dateYmd < 20210301 →
+      art271PenaltyForEdition.expected dateYmd .especiallyHuge = none) ∧
+    -- 6万元（数额较大）在 20200601 / 20210228 vs 20210301 回归对比
+    art271AmountCategoryAtDate.expected 20210228 6_000_000 = some .relativelyLarge ∧
+    art271AmountCategoryAtDate.expected 20210301 6_000_000 = some .relativelyLarge ∧
+    art271AmountTierAtDate.expected 20200601 6_000_000 = some .preAmendmentXIUpToFiveYearsOrDetention ∧
+    art271AmountTierAtDate.expected 20210228 6_000_000 = some .preAmendmentXIUpToFiveYearsOrDetention ∧
+    art271AmountTierAtDate.expected 20210301 6_000_000 = some .upToThreeYearsOrDetentionAndFine ∧
+    art271FixedTermBoundsAndLife.expected .preAmendmentXIUpToFiveYearsOrDetention = ((0, 60), false) ∧
+    art271FixedTermBoundsAndLife.expected .upToThreeYearsOrDetentionAndFine = ((0, 36), false) ∧
+    art271RequiresConcurrentFine.expected .preAmendmentXIUpToFiveYearsOrDetention = false ∧
+    art271RequiresConcurrentFine.expected .upToThreeYearsOrDetentionAndFine = true ∧
+    -- 100万元（数额巨大）在 20210228 vs 20210301 回归对比
+    art271AmountCategoryAtDate.expected 20210228 100_000_000 = some .huge ∧
+    art271AmountCategoryAtDate.expected 20210301 100_000_000 = some .huge ∧
+    art271AmountTierAtDate.expected 20210228 100_000_000 = some .preAmendmentXIFiveYearsOrMoreOptionalConfiscation ∧
+    art271AmountTierAtDate.expected 20210301 100_000_000 = some .threeToTenYearsAndFine ∧
+    art271FixedTermBoundsAndLife.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation = ((60, 180), false) ∧
+    art271FixedTermBoundsAndLife.expected .threeToTenYearsAndFine = ((36, 120), false) ∧
+    art271RequiresConcurrentFine.expected .preAmendmentXIFiveYearsOrMoreOptionalConfiscation = false ∧
+    art271RequiresConcurrentFine.expected .threeToTenYearsAndFine = true ∧
+    -- 通过综合评价入口 art271Evaluation 验证同一非公务主体6万元在 20210228 与 20210301 的分流
+    art271Evaluation.expected
+      ⟨.established, .negated, .established, .established, 20210228, 6_000_000⟩ =
+      (.established, some .art271CorporateEmbezzlement, some .preAmendmentXIUpToFiveYearsOrDetention) ∧
+    art271Evaluation.expected
+      ⟨.established, .negated, .established, .established, 20210301, 6_000_000⟩ =
+      (.established, some .art271CorporateEmbezzlement, some .upToThreeYearsOrDetentionAndFine) := by
+  refine ⟨?_, ?_, ?_, by decide⟩
+  · intro dateYmd amountFen tier hLt hEq
+    unfold art271AmountTierAtDate art271PenaltyForEdition at hEq
+    dsimp only at hEq
+    cases hCat : art271AmountCategoryAtDate.expected dateYmd amountFen with
+    | none => simp [hCat] at hEq
+    | some cat =>
+      cases cat <;> simp [hCat, hLt] at hEq <;> subst hEq <;> rfl
+  · intro dateYmd amountFen tier hGe hEq
+    have hNotLt : ¬ dateYmd < 20210301 := by omega
+    unfold art271AmountTierAtDate art271PenaltyForEdition at hEq
+    dsimp only at hEq
+    cases hCat : art271AmountCategoryAtDate.expected dateYmd amountFen with
+    | none => simp [hCat] at hEq
+    | some cat =>
+      cases cat <;> simp [hCat, hNotLt] at hEq <;> subst hEq <;> rfl
+  · intro dateYmd hLt
+    simp [art271PenaltyForEdition, hLt]
+
+/-- 第271条 `2016-04-18`、`2021-03-01` 与 `2026-04-30`／`2026-05-01` 跨日切换定理及全部数额／日期 ±1 边界核验：
+1. `20160418` 施行首日 6 万元归入数额较大并适用修正前旧法（五年以下有期徒刑或者拘役，无强制并处罚金）；
+2. `3_000_000` 分（3万元）在 `20260430` 未达6万元入罪门槛（`none`），在 `20260501` 满足“数额较大”（3年以下并处罚金档）；
+3. `20_000_000` 分（20万元）在 `20260430` 处于修正后基础档（不满100万元，3年以下并处罚金），在 `20260501` 升入“数额巨大”（3至10年并处罚金档）；
+4. `300_000_000` 分（300万元）在 `20260430` 仍停于《法释〔2016〕9号》第11条第1款第二档，在 `20260501` 正式触发《刑法修正案（十一）》新增的“数额特别巨大”（10年以上或无期徒刑并处罚金档）。 -/
 theorem art271_temporal_transition_20260430_vs_20260501 :
-    -- 施行日 ±1 天边界
+    -- 2016-04-18 施行日 ±1 天边界（修正前1997版旧法）
     art271AmountTierAtDate.expected 20160417 6_000_000 = none ∧
     art271AmountTierAtDate.expected 20160418 5_999_999 = none ∧
-    art271AmountTierAtDate.expected 20160418 6_000_000 = some .upToThreeYearsOrDetentionAndFine ∧
-    -- 20260430（法释〔2016〕9号最后一日）各分界点 ±1 分
+    art271AmountTierAtDate.expected 20160418 6_000_000 = some .preAmendmentXIUpToFiveYearsOrDetention ∧
+    art271AmountTierAtDate.expected 20160418 99_999_999 = some .preAmendmentXIUpToFiveYearsOrDetention ∧
+    art271AmountTierAtDate.expected 20160418 100_000_000 = some .preAmendmentXIFiveYearsOrMoreOptionalConfiscation ∧
+    -- 20260430（法释〔2016〕9号最后一日，适用修正案（十一）母法）各分界点 ±1 分
     art271AmountTierAtDate.expected 20260430 3_000_000 = none ∧
     art271AmountTierAtDate.expected 20260430 5_999_999 = none ∧
     art271AmountTierAtDate.expected 20260430 6_000_000 = some .upToThreeYearsOrDetentionAndFine ∧
@@ -652,7 +874,29 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
         simp [FactStatus.all, FactStatus.and, hDate, hGe]
   · simp [FactStatus.all, FactStatus.and]
 
-/-! ## 三、第272条：挪用资金罪三类行为通道、2016→2026 数额切换与提起公诉前退还从宽门禁 -/
+/-! ## 三、第272条：挪用资金罪双版本法定刑、三类行为通道、2016→2021→2026 分层切换与提起公诉前退还从宽门禁 -/
+
+/-- 第272条第1款司法解释认定的三档数额类别（独立于母法法定刑版本）。 -/
+@[legal_model, legal_non_action] inductive Art272AmountCategory where
+  | relativelyLarge
+  | huge
+  | especiallyHuge
+  deriving DecidableEq, Repr
+
+@[legal_model] def art272AmountCategories : LegalModel (List Art272AmountCategory) :=
+  ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 272 "1"
+        "公司、企业或者其他单位的工作人员，利用职务上的便利，挪用本单位资金归个人使用或者借贷给他人，数额较大、超过三个月未还的，或者虽未超过三个月，但数额较大、进行营利活动的，或者进行非法活动的，处三年以下有期徒刑或者拘役；挪用本单位资金数额巨大的，处三年以上七年以下有期徒刑；数额特别巨大的，处七年以上有期徒刑。"
+     methods := [.literal]
+     conclusion := "第272条第1款数额阶梯分为数额较大、数额巨大、数额特别巨大三类，其中数额特别巨大由《刑法修正案（十一）》自2021-03-01起增设。"
+     scopeNote := "仅表征司法解释所认定的数额类别，本身不预置修正前或修正后的具体法定刑幅度。" },
+   [.relativelyLarge, .huge, .especiallyHuge]⟩
+
+@[legal_model] def art272AmountCategoryTerms :
+    LegalModel.EnumerationMapping art272AmountCategories :=
+  { entries := [
+      ("数额较大", [.relativelyLarge]),
+      ("数额巨大", [.huge]),
+      ("数额特别巨大", [.especiallyHuge])] }
 
 /-- 第272条第1款明列的三类挪用资金入罪行为通道。 -/
 @[legal_model, legal_non_action] inductive Art272UsagePathway where
@@ -675,17 +919,43 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
       ("进行营利活动", [.forProfitActivity]),
       ("进行非法活动", [.illegalActivity])] }
 
-/-- 《刑法修正案（十一）》修正后第272条第1款的三档自由刑（无并处或单处罚金规定）。 -/
+/-- 第272条第1款《刑法修正案（十一）》修正前（1997版，2021-03-01前适用）与修正后（2021-03-01起适用）的全部自由刑档位（均无罚金）。 -/
 @[legal_model, legal_non_action] inductive Art272Tier where
   | upToThreeYearsOrDetention
+  | preAmendmentXIThreeToTenYears
   | threeToSevenYears
   | sevenYearsOrMore
   deriving DecidableEq, Repr
 
+/-- 《刑法修正案（十一）》修正前第272条第1款（1997年修订版，适用至2021-02-28）两档自由刑（无罚金）。 -/
+@[legal_model] def art272PreAmendmentXITiers : LegalModel (List Art272Tier) :=
+  ⟨{ source := .inEdition ⟨"cn_08_001", "1997-10-01"⟩ 272 "1"
+        "公司、企业或者其他单位的工作人员，利用职务上的便利，挪用本单位资金归个人使用或者借贷给他人，数额较大、超过三个月未还的，或者虽未超过三个月，但数额较大、进行营利活动的，或者进行非法活动的，处三年以下有期徒刑或者拘役；挪用本单位资金数额巨大的，或者数额较大不退还的，处三年以上十年以下有期徒刑。"
+     methods := [.literal, .historical]
+     conclusion := "2021-03-01修正前，挪用资金罪仅设三年以下有期徒刑或者拘役（数额较大）、三年以上十年以下有期徒刑（数额巨大或数额较大不退还）两档自由刑，无罚金刑。"
+     scopeNote := "纯数额模型聚焦于数额较大与数额巨大分档；修正前旧法中‘数额较大不退还’亦处三年以上十年以下有期徒刑，须结合退还事实另核。" },
+   [.upToThreeYearsOrDetention, .preAmendmentXIThreeToTenYears]⟩
+
+@[legal_model] def art272PreAmendmentXITierTerms :
+    LegalModel.EnumerationMapping art272PreAmendmentXITiers :=
+  { entries := [
+      ("处三年以下有期徒刑或者拘役", [.upToThreeYearsOrDetention]),
+      ("处三年以上十年以下有期徒刑", [.preAmendmentXIThreeToTenYears])] }
+
+/-- 《刑法修正案（十一）》修正后第272条第1款（自2021-03-01起施行）三档自由刑（无并处或单处罚金规定）。 -/
 @[legal_model] def art272Tiers : LegalModel (List Art272Tier) :=
   ⟨{ source := art272UsagePathways.reading.source
-     methods := [.literal]
-     conclusion := "挪用资金罪分设三年以下有期徒刑或者拘役、三年以上七年以下有期徒刑、七年以上有期徒刑三档自由刑，条文未配置罚金刑。"
+     supporting := [
+       ⟨⟨⟨.pending "criminal_amendment_11" "中华人民共和国刑法修正案（十一）",
+          "2021-03-01", 30, "1"⟩,
+        "三十、将刑法第二百七十二条修改为：“公司、企业或者其他单位的工作人员，利用职务上的便利，挪用本单位资金归个人使用或者借贷给他人，数额较大、超过三个月未还的，或者虽未超过三个月，但数额较大、进行营利活动的，或者进行非法活动的，处三年以下有期徒刑或者拘役；挪用本单位资金数额巨大的，处三年以上七年以下有期徒刑；数额特别巨大的，处七年以上有期徒刑。国有公司、企业或者其他国有单位中从事公务的人员和国有公司、企业或者其他国有单位委派到非国有公司、企业以及其他单位从事公务的人员有前款行为的，依照本法第三百八十四条的规定定罪处罚。有第一款行为，在提起公诉前将挪用的资金退还的，可以从轻或者减轻处罚。其中，犯罪较轻的，可以减轻或者免除处罚。”"⟩,
+        .relatedProvision, "刑法修正案（十一）第30项确立挪用资金罪三档自由刑及第3款提起公诉前退还从宽条款。"⟩,
+       ⟨⟨⟨.pending "criminal_amendment_11" "中华人民共和国刑法修正案（十一）",
+          "2021-03-01", 48, "1"⟩,
+        "四十八、本修正案自2021年3月1日起施行。"⟩,
+        .relatedProvision, "刑法修正案（十一）施行日期2021-03-01。"⟩]
+     methods := [.literal, .historical]
+     conclusion := "自2021-03-01起，挪用资金罪分设三年以下有期徒刑或者拘役、三年以上七年以下有期徒刑、七年以上有期徒刑三档自由刑，条文未配置罚金刑。"
      scopeNote := "第三档‘处七年以上有期徒刑’不含无期徒刑，区别于第271条第1款第三档。" },
    [.upToThreeYearsOrDetention, .threeToSevenYears, .sevenYearsOrMore]⟩
 
@@ -695,19 +965,22 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
       ("处三年以上七年以下有期徒刑", [.threeToSevenYears]),
       ("处七年以上有期徒刑", [.sevenYearsOrMore])] }
 
-/-- 第272条第1款三档自由刑整月数上下限：0至36个月、36至84个月、84至180个月（单罪有期徒刑上限15年=180个月）。 -/
+/-- 第272条第1款修正前后各档自由刑整月数上下限：
+0至36个月（三年以下）、修正前数额巨大36至120个月（三至十年）、修正后数额巨大36至84个月（三至七年）、修正后数额特别巨大84至180个月（七年以上，单罪有期徒刑上限15年=180个月）。 -/
 @[legal_model] def art272MonthBounds : LegalModel (Art272Tier → Nat × Nat) :=
   ⟨{ source := art272UsagePathways.reading.source
      supporting := [
+       ⟨art272PreAmendmentXITiers.reading.source, .historicalText, "1997版修正前数额巨大处三年以上十年以下有期徒刑（36至120个月）。"⟩,
        ⟨.inEdition ⟨"cn_08_001", "2024-03-01"⟩ 99 "1"
         "本法所称以上、以下、以内，包括本数。",
-        .relatedProvision, "三年、七年分界含本数。"⟩]
-     methods := [.literal, .systematic]
-     conclusion := "第一档为0至36个月，第二档为36至84个月，第三档单罪有期徒刑为84至180个月（含本数）。"
+        .relatedProvision, "三年、七年、十年分界含本数。"⟩]
+     methods := [.literal, .systematic, .historical]
+     conclusion := "第一档为0至36个月，修正前数额巨大档为36至120个月，修正后数额巨大档为36至84个月，第三档单罪有期徒刑为84至180个月（含本数）。"
      scopeNote := "第三档上限180个月依刑法总则第45条单罪有期徒刑上限核定。"
      assumptions := ["1年=12个月；单罪有期徒刑最高15年（180个月）。"] },
    fun
    | .upToThreeYearsOrDetention => (0, 36)
+   | .preAmendmentXIThreeToTenYears => (36, 120)
    | .threeToSevenYears => (36, 84)
    | .sevenYearsOrMore => (84, 180)⟩
 
@@ -731,20 +1004,20 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
       ("挪用本单位资金", [.art272CorporateMisappropriation]),
       ("依照本法第三百八十四条的规定定罪处罚", [.art384PublicFundsRedirect])] }
 
-/-- 第272条各行为通道在 `2016-04-18` 与 `2026-05-01` 两套解释标准下的纯数额档位映射：
+/-- 第272条各行为通道在 `2016-04-18` 与 `2026-05-01` 两套解释标准下的纯数额类别映射（独立于母法法定刑版本）：
 - `20160418 ≤ dateYmd < 20260501`（《法释〔2016〕9号》第11条第2款结合第5、6条，按挪用公款罪“数额较大”“情节严重”“进行非法活动”标准的2倍执行）：
-  - `illegalActivity`：6万元（`6_000_000` 分）入第一档，200万元（`200_000_000` 分）入第二档（无第三档量化倍数）；
-  - `overdueThreeMonths` / `forProfitActivity`：10万元（`10_000_000` 分）入第一档，400万元（`400_000_000` 分）入第二档（无第三档量化倍数）；
+  - `illegalActivity`：6万元（`6_000_000` 分）入 `.relativelyLarge`，200万元（`200_000_000` 分）入 `.huge`；
+  - `overdueThreeMonths` / `forProfitActivity`：10万元（`10_000_000` 分）入 `.relativelyLarge`，400万元（`400_000_000` 分）入 `.huge`；
 - `20260501 ≤ dateYmd`（《贪污贿赂解释（二）》第8条、第24条，1:1 参照挪用公款罪第5、6条三档数额阶梯执行）：
-  - `illegalActivity`：3万元（`3_000_000` 分）入第一档，100万元（`100_000_000` 分）入第二档，300万元（`300_000_000` 分）入第三档；
-  - `overdueThreeMonths` / `forProfitActivity`：5万元（`5_000_000` 分）入第一档，200万元（`200_000_000` 分）入第二档，500万元（`500_000_000` 分）入第三档。 -/
-@[legal_model] def art272PathwayTierAtDate :
-    LegalModel (Nat → Art272UsagePathway → Nat → Option Art272Tier) :=
+  - `illegalActivity`：3万元入 `.relativelyLarge`，100万元入 `.huge`，300万元入 `.especiallyHuge`；
+  - `overdueThreeMonths` / `forProfitActivity`：5万元入 `.relativelyLarge`，200万元入 `.huge`，500万元入 `.especiallyHuge`。 -/
+@[legal_model] def art272PathwayAmountCategoryAtDate :
+    LegalModel (Nat → Art272UsagePathway → Nat → Option Art272AmountCategory) :=
   ⟨{ source := ⟨⟨.pending "fashi_2016_9" "最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释",
         "2016-04-18", 11, "2"⟩,
         "刑法第二百七十二条规定的挪用资金罪中的“数额较大”“数额巨大”以及“进行非法活动”情形的数额起点，按照本解释关于挪用公款罪“数额较大”“情节严重”以及“进行非法活动”的数额标准规定的二倍执行。"⟩
      supporting := [
-       ⟨art271AmountTierAtDate.reading.source, .authoritativeInterpretation,
+       ⟨art271AmountCategoryAtDate.reading.source, .authoritativeInterpretation,
         "2026-05-01起挪用资金罪定罪量刑标准1:1参照挪用公款罪执行。"⟩,
        ⟨⟨⟨.pending "fashi_2026_graft_ii" "最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）",
           "2026-05-01", 24, "1"⟩,
@@ -765,11 +1038,10 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
        ⟨⟨⟨.pending "fashi_2016_9" "最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释",
           "2016-04-18", 6, "1.1"⟩,
         "（一）挪用公款数额在二百万元以上的；"⟩,
-        .authoritativeInterpretation, "挪用公款进行营利活动或超三个月未还200万元中间档基准。"⟩,
-       ⟨art272UsagePathways.reading.source, .relatedProvision, "刑法第272条第1款三通道与三档法定刑。"⟩]
+        .authoritativeInterpretation, "挪用公款进行营利活动或超三个月未还200万元中间档基准。"⟩]
      methods := [.literal, .systematic, .historical]
-     conclusion := "2016-04-18至2026-04-30按非法活动6万／200万、营利或超三月未还10万／400万分两档；2026-05-01起1:1参照挪用公款罪三档纯数额阶梯（非法活动3万／100万／300万，营利或超三月未还5万／200万／500万）。"
-     scopeNote := "第272条第1款第三档法定条件为‘数额特别巨大’（不同于第384条第1款‘数额巨大不退还’），退还从宽依第272条第3款单独评价；早于20160418返回none。"
+     conclusion := "2016-04-18至2026-04-30按非法活动6万／200万、营利或超三月未还10万／400万分两档数额类别；2026-05-01起1:1参照挪用公款罪三档纯数额阶梯（非法活动3万／100万／300万，营利或超三月未还5万／200万／500万）。"
+     scopeNote := "本函数仅输出司法解释数额类别，不绑定修正前或修正后母法法定刑版本；早于20160418返回none。"
      assumptions := ["金额以分（Nat）表示，日期以YYYYMMDD整数表示。"]
      externalFacts := ["适用基准日期、挪用资金用途／未还期限通道及涉案金额。"] },
    fun dateYmd pathway amountFen =>
@@ -778,29 +1050,73 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
        match pathway with
        | .illegalActivity =>
          if amountFen < 6_000_000 then none
-         else if amountFen < 200_000_000 then some .upToThreeYearsOrDetention
-         else some .threeToSevenYears
+         else if amountFen < 200_000_000 then some .relativelyLarge
+         else some .huge
        | .overdueThreeMonths | .forProfitActivity =>
          if amountFen < 10_000_000 then none
-         else if amountFen < 400_000_000 then some .upToThreeYearsOrDetention
-         else some .threeToSevenYears
+         else if amountFen < 400_000_000 then some .relativelyLarge
+         else some .huge
      else
        match pathway with
        | .illegalActivity =>
          if amountFen < 3_000_000 then none
-         else if amountFen < 100_000_000 then some .upToThreeYearsOrDetention
-         else if amountFen < 300_000_000 then some .threeToSevenYears
-         else some .sevenYearsOrMore
+         else if amountFen < 100_000_000 then some .relativelyLarge
+         else if amountFen < 300_000_000 then some .huge
+         else some .especiallyHuge
        | .overdueThreeMonths | .forProfitActivity =>
          if amountFen < 5_000_000 then none
-         else if amountFen < 200_000_000 then some .upToThreeYearsOrDetention
-         else if amountFen < 500_000_000 then some .threeToSevenYears
-         else some .sevenYearsOrMore⟩
+         else if amountFen < 200_000_000 then some .relativelyLarge
+         else if amountFen < 500_000_000 then some .huge
+         else some .especiallyHuge⟩
+
+/-- 第272条第1款按适用基准日分派母法法定刑版本：
+- `dateYmd < 20210301`（《刑法修正案（十一）》施行前，1997版旧法）：数额较大→三年以下有期徒刑或者拘役（0至36个月），数额巨大→三年以上十年以下有期徒刑（36至120个月），旧法无“数额特别巨大”档返回 `none`；
+- `20210301 ≤ dateYmd`（《刑法修正案（十一）》第30项、第48项自2021-03-01起施行）：三档分别对应0至36个月、36至84个月、84至180个月。 -/
+@[legal_model] def art272PenaltyForEdition :
+    LegalModel (Nat → Art272AmountCategory → Option Art272Tier) :=
+  ⟨{ source := art272Tiers.reading.source
+     supporting := art272Tiers.reading.supporting ++ [
+       ⟨art272PreAmendmentXITiers.reading.source, .historicalText,
+        "2021-03-01修正前1997版第272条第1款两档自由刑（三年以下或拘役；数额巨大或数额较大不退还处三年以上十年以下有期徒刑）。"⟩]
+     methods := [.literal, .systematic, .historical]
+     conclusion := "以2021-03-01为《刑法修正案（十一）》施行分界点，避免在2021-03-01前将‘数额巨大’套用修正后三年以上七年以下法定刑。"
+     scopeNote := "纯数额路径未覆盖修正前旧法‘数额较大不退还’升档情形；跨2021-03-01从旧兼从轻基准日由刑法第12条在外部另定。"
+     assumptions := ["日期以YYYYMMDD八位整数计，20210301为《刑法修正案（十一）》施行首日。"] },
+   fun dateYmd category =>
+     if dateYmd < 20210301 then
+       match category with
+       | .relativelyLarge => some .upToThreeYearsOrDetention
+       | .huge => some .preAmendmentXIThreeToTenYears
+       | .especiallyHuge => none
+     else
+       match category with
+       | .relativelyLarge => some .upToThreeYearsOrDetention
+       | .huge => some .threeToSevenYears
+       | .especiallyHuge => some .sevenYearsOrMore⟩
+
+/-- 第272条各行为通道将司法解释数额类别与生效母法法定刑版本分层组合后的档位映射。 -/
+@[legal_model] def art272PathwayTierAtDate :
+    LegalModel (Nat → Art272UsagePathway → Nat → Option Art272Tier) :=
+  ⟨{ source := art272PathwayAmountCategoryAtDate.reading.source
+     supporting := [
+       ⟨art272PreAmendmentXITiers.reading.source, .historicalText, "2021-03-01前适用之1997版第272条第1款法定刑。"⟩,
+       ⟨art272UsagePathways.reading.source, .relatedProvision, "2021-03-01起适用之修正后第272条第1款三通道与三档法定刑。"⟩] ++
+       art272Tiers.reading.supporting
+     methods := [.literal, .systematic, .historical]
+     conclusion := "先由 art272PathwayAmountCategoryAtDate 确定司法解释数额类别，再由 art272PenaltyForEdition 按2021-03-01前后母法版本映射对应法定刑。"
+     scopeNote := "第272条第1款第三档法定条件为‘数额特别巨大’（2021-03-01起增设，2026-05-01起1:1量化）；早于20160418返回none。"
+     assumptions := ["金额以分（Nat）表示，日期以YYYYMMDD整数表示。"]
+     externalFacts := ["适用基准日期、挪用资金用途／未还期限通道及涉案金额。"] },
+   fun dateYmd pathway amountFen =>
+     (art272PathwayAmountCategoryAtDate.expected dateYmd pathway amountFen).bind
+       (art272PenaltyForEdition.expected dateYmd)⟩
 
 /-- 多通道并存时取较高法定刑档位的纯模式归并函数。 -/
 @[legal_model] def maxArt272Tier (t₁ t₂ : Option Art272Tier) : Option Art272Tier :=
   match t₁, t₂ with
   | some .sevenYearsOrMore, _ | _, some .sevenYearsOrMore => some .sevenYearsOrMore
+  | some .preAmendmentXIThreeToTenYears, _ | _, some .preAmendmentXIThreeToTenYears =>
+    some .preAmendmentXIThreeToTenYears
   | some .threeToSevenYears, _ | _, some .threeToSevenYears => some .threeToSevenYears
   | some .upToThreeYearsOrDetention, _ | _, some .upToThreeYearsOrDetention =>
     some .upToThreeYearsOrDetention
@@ -925,22 +1241,24 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
       ("可以从轻或者减轻处罚", [.mayBeLighterOrMitigated]),
       ("可以减轻或者免除处罚", [.mayBeMitigatedOrExempted])] }
 
-/-- 第272条第3款提起公诉前全额退还从宽门禁模型：
-仅在构成第272条第1款挪用资金罪（排除第2款转致第384条情形）且于提起公诉前退还挪用资金时激活；
+/-- 第272条第3款提起公诉前全额退还从宽门禁模型（《刑法修正案（十一）》第30项新增，自 `2021-03-01` 起施行）：
+仅在适用基准日不早于 `20210301`、构成第272条第1款挪用资金罪（排除第2款转致第384条情形）且于提起公诉前退还挪用资金时激活；
 `crimeRelativelyMinor` 未决时返回 `none` 待核。 -/
 @[legal_model] def art272PreProsecutionReturnGate :
     LegalModel (Art272Facts → Option Art272ReturnLeniency) :=
   ⟨{ source := art272ReturnLeniencies.reading.source
      supporting := [
        ⟨art272UsagePathways.reading.source, .relatedProvision, "第1款挪用资金罪构成前提。"⟩,
-       ⟨art272SubjectRoutes.reading.source, .relatedProvision, "第2款国有公务人员转致第384条，不属于第3款‘有第一款行为’。"⟩]
-     methods := [.literal, .systematic]
-     conclusion := "唯有构成第272条第1款挪用资金罪并在提起公诉前退还资金者方可适用本款；其中犯罪较轻的升格为可减轻或免除处罚。"
-     scopeNote := "提起公诉后一审宣判前退还不满足本款法定时间门禁，仅可作酌定量刑情节另核。"
-     externalFacts := ["提起公诉前是否已将挪用的资金全部退还，以及综合挪用数额、时间、用途与后果是否属犯罪较轻。"] },
+       ⟨art272SubjectRoutes.reading.source, .relatedProvision, "第2款国有公务人员转致第384条，不属于第3款‘有第一款行为’。"⟩] ++
+       art272Tiers.reading.supporting
+     methods := [.literal, .systematic, .historical]
+     conclusion := "第272条第3款系《刑法修正案（十一）》自2021-03-01起增设；唯有适用2021-03-01起修正法、构成第272条第1款挪用资金罪并在提起公诉前退还资金者方可适用本款，其中犯罪较轻的升格为可减轻或免除处罚。"
+     scopeNote := "2021-03-01前旧法无第272条第3款法定门禁；提起公诉后一审宣判前退还不满足本款法定时间门禁，仅可作酌定量刑情节另核；跨2021-03-01从旧兼从轻基准日由刑法第12条在外部另定。"
+     externalFacts := ["适用基准日期（YYYYMMDD）、提起公诉前是否已将挪用的资金全部退还，以及综合挪用数额、时间、用途与后果是否属犯罪较轻。"] },
    fun f =>
      let eval := art272Evaluation.expected f
-     if eval.1 = .established ∧ eval.2.1 = some .art272CorporateMisappropriation ∧
+     if 20210301 ≤ f.dateYmd ∧ eval.1 = .established ∧
+        eval.2.1 = some .art272CorporateMisappropriation ∧
         f.returnedFullBeforeProsecution = .established then
        match f.crimeRelativelyMinor with
        | .established => some .mayBeMitigatedOrExempted
@@ -948,14 +1266,19 @@ theorem art271Evaluation_state_redirect_and_conviction_iff
        | .undetermined => none
      else none⟩
 
-/-- 第272条三档自由刑整月数上下限及 ±1 月边界核验。 -/
+/-- 第272条修正前后全部四档自由刑整月数上下限及 ±1 月边界核验。 -/
 theorem art272MonthBounds_edges :
     art272MonthBounds.expected .upToThreeYearsOrDetention = (0, 36) ∧
+    art272MonthBounds.expected .preAmendmentXIThreeToTenYears = (36, 120) ∧
     art272MonthBounds.expected .threeToSevenYears = (36, 84) ∧
     art272MonthBounds.expected .sevenYearsOrMore = (84, 180) ∧
     withinMonthBounds.expected (art272MonthBounds.expected .upToThreeYearsOrDetention) 0 = true ∧
     withinMonthBounds.expected (art272MonthBounds.expected .upToThreeYearsOrDetention) 36 = true ∧
     withinMonthBounds.expected (art272MonthBounds.expected .upToThreeYearsOrDetention) 37 = false ∧
+    withinMonthBounds.expected (art272MonthBounds.expected .preAmendmentXIThreeToTenYears) 35 = false ∧
+    withinMonthBounds.expected (art272MonthBounds.expected .preAmendmentXIThreeToTenYears) 36 = true ∧
+    withinMonthBounds.expected (art272MonthBounds.expected .preAmendmentXIThreeToTenYears) 120 = true ∧
+    withinMonthBounds.expected (art272MonthBounds.expected .preAmendmentXIThreeToTenYears) 121 = false ∧
     withinMonthBounds.expected (art272MonthBounds.expected .threeToSevenYears) 35 = false ∧
     withinMonthBounds.expected (art272MonthBounds.expected .threeToSevenYears) 36 = true ∧
     withinMonthBounds.expected (art272MonthBounds.expected .threeToSevenYears) 84 = true ∧
@@ -966,9 +1289,27 @@ theorem art272MonthBounds_edges :
     withinMonthBounds.expected (art272MonthBounds.expected .sevenYearsOrMore) 181 = false := by
   decide
 
-/-- 第272条三通道数额标准在 `2016-04-18` 与 `2026-05-01` 两套解释体制下的完整充要刻画定理。 -/
+/-- 第272条三通道司法解释数额类别与三阶段母法法定刑映射在 `2016-04-18`、`2021-03-01` 与 `2026-05-01` 下的完整充要刻画定理。 -/
 theorem art272_pathway_temporal_iff
     (dateYmd amountFen : Nat) (p : Art272UsagePathway) :
+    (art272PathwayAmountCategoryAtDate.expected dateYmd p amountFen = some .relativelyLarge ↔
+      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧
+        ((p = .illegalActivity ∧ 6_000_000 ≤ amountFen ∧ amountFen < 200_000_000) ∨
+         (p ≠ .illegalActivity ∧ 10_000_000 ≤ amountFen ∧ amountFen < 400_000_000))) ∨
+      (20260501 ≤ dateYmd ∧
+        ((p = .illegalActivity ∧ 3_000_000 ≤ amountFen ∧ amountFen < 100_000_000) ∨
+         (p ≠ .illegalActivity ∧ 5_000_000 ≤ amountFen ∧ amountFen < 200_000_000)))) ∧
+    (art272PathwayAmountCategoryAtDate.expected dateYmd p amountFen = some .huge ↔
+      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧
+        ((p = .illegalActivity ∧ 200_000_000 ≤ amountFen) ∨
+         (p ≠ .illegalActivity ∧ 400_000_000 ≤ amountFen))) ∨
+      (20260501 ≤ dateYmd ∧
+        ((p = .illegalActivity ∧ 100_000_000 ≤ amountFen ∧ amountFen < 300_000_000) ∨
+         (p ≠ .illegalActivity ∧ 200_000_000 ≤ amountFen ∧ amountFen < 500_000_000)))) ∧
+    (art272PathwayAmountCategoryAtDate.expected dateYmd p amountFen = some .especiallyHuge ↔
+      20260501 ≤ dateYmd ∧
+        ((p = .illegalActivity ∧ 300_000_000 ≤ amountFen) ∨
+         (p ≠ .illegalActivity ∧ 500_000_000 ≤ amountFen))) ∧
     (art272PathwayTierAtDate.expected dateYmd p amountFen =
         some .upToThreeYearsOrDetention ↔
       (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧
@@ -978,8 +1319,13 @@ theorem art272_pathway_temporal_iff
         ((p = .illegalActivity ∧ 3_000_000 ≤ amountFen ∧ amountFen < 100_000_000) ∨
          (p ≠ .illegalActivity ∧ 5_000_000 ≤ amountFen ∧ amountFen < 200_000_000)))) ∧
     (art272PathwayTierAtDate.expected dateYmd p amountFen =
+        some .preAmendmentXIThreeToTenYears ↔
+      20160418 ≤ dateYmd ∧ dateYmd < 20210301 ∧
+        ((p = .illegalActivity ∧ 200_000_000 ≤ amountFen) ∨
+         (p ≠ .illegalActivity ∧ 400_000_000 ≤ amountFen))) ∧
+    (art272PathwayTierAtDate.expected dateYmd p amountFen =
         some .threeToSevenYears ↔
-      (20160418 ≤ dateYmd ∧ dateYmd < 20260501 ∧
+      (20210301 ≤ dateYmd ∧ dateYmd < 20260501 ∧
         ((p = .illegalActivity ∧ 200_000_000 ≤ amountFen) ∨
          (p ≠ .illegalActivity ∧ 400_000_000 ≤ amountFen))) ∨
       (20260501 ≤ dateYmd ∧
@@ -991,30 +1337,75 @@ theorem art272_pathway_temporal_iff
         ((p = .illegalActivity ∧ 300_000_000 ≤ amountFen) ∨
          (p ≠ .illegalActivity ∧ 500_000_000 ≤ amountFen))) := by
   cases p <;>
-  · unfold art272PathwayTierAtDate
+  · unfold art272PathwayTierAtDate art272PathwayAmountCategoryAtDate art272PenaltyForEdition
     dsimp only
     split
     · simp; omega
     · split
       · split
         · simp; omega
-        · split <;> (simp; omega)
+        · split
+          · split <;> (simp; omega)
+          · split <;> (simp; omega)
       · split
         · simp; omega
         · split
-          · simp; omega
           · split <;> (simp; omega)
+          · split
+            · split <;> (simp; omega)
+            · split <;> (simp; omega)
 
-/-- 第272条 `20160418`、`20260430` 与 `20260501` 全部时间节点及数额分界点 ±1 分精确边界定理。 -/
+/-- 第272条《刑法修正案（十一）》（`2021-03-01` 施行）版本分界全称定理与 `20210228` vs. `20210301` 回归核验：
+1. 对任意 `dateYmd < 20210301`，旧法无“数额特别巨大”档（`art272PenaltyForEdition dateYmd .especiallyHuge = none`），且不会输出修正后 `threeToSevenYears` 或 `sevenYearsOrMore`；
+2. 相同非法活动 200 万元（及营利／超三月未还 400 万元）在 `20210228` 与 `20210301` 均属“数额巨大”，旧法处三年以上十年以下有期徒刑（36至120个月），新法处三年以上七年以下有期徒刑（36至84个月）；
+3. 第272条第3款提起公诉前退还从宽门禁在 `20210228` 尚未生效（返回 `none`），在 `20210301` 正式生效。 -/
+theorem art272_amendmentXI_20210301_transition :
+    (∀ dateYmd, dateYmd < 20210301 →
+      art272PenaltyForEdition.expected dateYmd .especiallyHuge = none) ∧
+    (∀ dateYmd p amountFen, dateYmd < 20210301 →
+      art272PathwayTierAtDate.expected dateYmd p amountFen ≠ some .threeToSevenYears ∧
+      art272PathwayTierAtDate.expected dateYmd p amountFen ≠ some .sevenYearsOrMore) ∧
+    art272PathwayAmountCategoryAtDate.expected 20210228 .illegalActivity 200_000_000 = some .huge ∧
+    art272PathwayAmountCategoryAtDate.expected 20210301 .illegalActivity 200_000_000 = some .huge ∧
+    art272PathwayTierAtDate.expected 20210228 .illegalActivity 200_000_000 =
+      some .preAmendmentXIThreeToTenYears ∧
+    art272PathwayTierAtDate.expected 20210301 .illegalActivity 200_000_000 =
+      some .threeToSevenYears ∧
+    art272PathwayTierAtDate.expected 20210228 .forProfitActivity 400_000_000 =
+      some .preAmendmentXIThreeToTenYears ∧
+    art272PathwayTierAtDate.expected 20210301 .forProfitActivity 400_000_000 =
+      some .threeToSevenYears ∧
+    art272MonthBounds.expected .preAmendmentXIThreeToTenYears = (36, 120) ∧
+    art272MonthBounds.expected .threeToSevenYears = (36, 84) ∧
+    art272PreProsecutionReturnGate.expected
+      ⟨.established, .negated, .established, .established,
+       .negated, .negated, .established, .established, .negated, 20210228, 6_000_000⟩ = none ∧
+    art272PreProsecutionReturnGate.expected
+      ⟨.established, .negated, .established, .established,
+       .negated, .negated, .established, .established, .negated, 20210301, 6_000_000⟩ =
+      some .mayBeLighterOrMitigated := by
+  refine ⟨?_, ?_, by decide⟩
+  · intro dateYmd hLt
+    simp [art272PenaltyForEdition, hLt]
+  · intro dateYmd p amountFen hLt
+    unfold art272PathwayTierAtDate art272PenaltyForEdition
+    dsimp only
+    cases hCat : art272PathwayAmountCategoryAtDate.expected dateYmd p amountFen with
+    | none => simp
+    | some cat => cases cat <;> simp [hLt]
+
+/-- 第272条 `20160418`、`20210301`、`20260430` 与 `20260501` 全部时间节点及数额分界点 ±1 分精确边界定理。 -/
 theorem art272_temporal_and_fen_boundaries :
-    -- 20160417 vs 20160418 施行起点边界
+    -- 20160417 vs 20160418 施行起点边界（修正前1997版旧法）
     art272PathwayTierAtDate.expected 20160417 .illegalActivity 6_000_000 = none ∧
     art272PathwayTierAtDate.expected 20160417 .forProfitActivity 10_000_000 = none ∧
     art272PathwayTierAtDate.expected 20160418 .illegalActivity 5_999_999 = none ∧
     art272PathwayTierAtDate.expected 20160418 .illegalActivity 6_000_000 = some .upToThreeYearsOrDetention ∧
+    art272PathwayTierAtDate.expected 20160418 .illegalActivity 200_000_000 = some .preAmendmentXIThreeToTenYears ∧
     art272PathwayTierAtDate.expected 20160418 .forProfitActivity 9_999_999 = none ∧
     art272PathwayTierAtDate.expected 20160418 .forProfitActivity 10_000_000 = some .upToThreeYearsOrDetention ∧
-    -- 20260430（2倍标准末日）各阈值 ±1 分
+    art272PathwayTierAtDate.expected 20160418 .forProfitActivity 400_000_000 = some .preAmendmentXIThreeToTenYears ∧
+    -- 20260430（2倍标准末日，适用修正案（十一）母法）各阈值 ±1 分
     art272PathwayTierAtDate.expected 20260430 .illegalActivity 3_000_000 = none ∧
     art272PathwayTierAtDate.expected 20260430 .illegalActivity 5_999_999 = none ∧
     art272PathwayTierAtDate.expected 20260430 .illegalActivity 6_000_000 = some .upToThreeYearsOrDetention ∧
@@ -1141,33 +1532,41 @@ theorem art272Evaluation_state_redirect_iff (f : Art272Facts) :
         exact False.elim (by simp at h)
     · simp [FactStatus.all, FactStatus.and, hDate]
 
-/-- 第272条第3款提起公诉前全额退还从宽门禁充要条件及第2款公务转致排除定理。 -/
+/-- 第272条第3款提起公诉前全额退还从宽门禁充要条件、2021-03-01生效分界及第2款公务转致排除定理。 -/
 theorem art272PreProsecutionReturnGate_iff (f : Art272Facts) :
     (art272PreProsecutionReturnGate.expected f = some .mayBeLighterOrMitigated ↔
+      20210301 ≤ f.dateYmd ∧
       (art272Evaluation.expected f).1 = .established ∧
       (art272Evaluation.expected f).2.1 = some .art272CorporateMisappropriation ∧
       f.returnedFullBeforeProsecution = .established ∧
       f.crimeRelativelyMinor = .negated) ∧
     (art272PreProsecutionReturnGate.expected f = some .mayBeMitigatedOrExempted ↔
+      20210301 ≤ f.dateYmd ∧
       (art272Evaluation.expected f).1 = .established ∧
       (art272Evaluation.expected f).2.1 = some .art272CorporateMisappropriation ∧
       f.returnedFullBeforeProsecution = .established ∧
       f.crimeRelativelyMinor = .established) ∧
+    (f.dateYmd < 20210301 → art272PreProsecutionReturnGate.expected f = none) ∧
     art272PreProsecutionReturnGate.expected { f with returnedFullBeforeProsecution := .negated } =
       none ∧
     art272PreProsecutionReturnGate.expected { f with isStatePublicServiceOrSeconded := .established } =
       none := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · by_cases h1 : (art272Evaluation.expected f).1 = .established <;>
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · by_cases hd : 20210301 ≤ f.dateYmd <;>
+      by_cases h1 : (art272Evaluation.expected f).1 = .established <;>
       by_cases h2 : (art272Evaluation.expected f).2.1 = some .art272CorporateMisappropriation <;>
       cases hRet : f.returnedFullBeforeProsecution <;>
       cases hMin : f.crimeRelativelyMinor <;>
-      simp [art272PreProsecutionReturnGate, h1, h2, hRet, hMin]
-  · by_cases h1 : (art272Evaluation.expected f).1 = .established <;>
+      simp [art272PreProsecutionReturnGate, hd, h1, h2, hRet, hMin]
+  · by_cases hd : 20210301 ≤ f.dateYmd <;>
+      by_cases h1 : (art272Evaluation.expected f).1 = .established <;>
       by_cases h2 : (art272Evaluation.expected f).2.1 = some .art272CorporateMisappropriation <;>
       cases hRet : f.returnedFullBeforeProsecution <;>
       cases hMin : f.crimeRelativelyMinor <;>
-      simp [art272PreProsecutionReturnGate, h1, h2, hRet, hMin]
+      simp [art272PreProsecutionReturnGate, hd, h1, h2, hRet, hMin]
+  · intro hLt
+    have hNotGe : ¬ 20210301 ≤ f.dateYmd := by omega
+    simp [art272PreProsecutionReturnGate, hNotGe]
   · simp [art272PreProsecutionReturnGate]
   · unfold art272PreProsecutionReturnGate art272Evaluation
     dsimp only
@@ -1903,9 +2302,18 @@ example :
     maxArt272Tier none none = none ∧
     maxArt272Tier (some .upToThreeYearsOrDetention) none = some .upToThreeYearsOrDetention ∧
     maxArt272Tier none (some .upToThreeYearsOrDetention) = some .upToThreeYearsOrDetention ∧
+    maxArt272Tier (some .upToThreeYearsOrDetention) (some .preAmendmentXIThreeToTenYears) =
+      some .preAmendmentXIThreeToTenYears ∧
+    maxArt272Tier (some .preAmendmentXIThreeToTenYears) (some .upToThreeYearsOrDetention) =
+      some .preAmendmentXIThreeToTenYears ∧
+    maxArt272Tier (some .preAmendmentXIThreeToTenYears) none = some .preAmendmentXIThreeToTenYears ∧
+    maxArt272Tier none (some .preAmendmentXIThreeToTenYears) = some .preAmendmentXIThreeToTenYears ∧
     maxArt272Tier (some .upToThreeYearsOrDetention) (some .threeToSevenYears) = some .threeToSevenYears ∧
     maxArt272Tier (some .threeToSevenYears) (some .upToThreeYearsOrDetention) = some .threeToSevenYears ∧
     maxArt272Tier (some .threeToSevenYears) (some .sevenYearsOrMore) = some .sevenYearsOrMore ∧
+    maxArt272Tier (some .sevenYearsOrMore) (some .threeToSevenYears) = some .sevenYearsOrMore ∧
+    maxArt272Tier (some .sevenYearsOrMore) (some .preAmendmentXIThreeToTenYears) = some .sevenYearsOrMore ∧
+    maxArt272Tier (some .preAmendmentXIThreeToTenYears) (some .sevenYearsOrMore) = some .sevenYearsOrMore ∧
     maxArt272Tier (some .sevenYearsOrMore) (some .upToThreeYearsOrDetention) = some .sevenYearsOrMore := by
   decide
 
@@ -1917,17 +2325,26 @@ example :
      [art270MonthBounds.reading.source] ++ art270MonthBounds.supporting ++
      [art270SubstantiveConviction.reading.source] ++ art270SubstantiveConviction.supporting ++
      [art270ProsecutableSentencing.reading.source] ++ art270ProsecutableSentencing.supporting ++
+     [art271AmountCategories.reading.source] ++ art271AmountCategories.supporting ++
+     [art271PreAmendmentXITiers.reading.source] ++ art271PreAmendmentXITiers.supporting ++
      [art271Tiers.reading.source] ++ art271Tiers.supporting ++
      [art271FixedTermBoundsAndLife.reading.source] ++ art271FixedTermBoundsAndLife.supporting ++
+     [art271RequiresConcurrentFine.reading.source] ++ art271RequiresConcurrentFine.supporting ++
      [jointOfficeUsageModes.reading.source] ++ jointOfficeUsageModes.supporting ++
      [embezzlementChargeRoutes.reading.source] ++ embezzlementChargeRoutes.supporting ++
      [art271JointChargeAttribution.reading.source] ++ art271JointChargeAttribution.supporting ++
+     [art271AmountCategoryAtDate.reading.source] ++ art271AmountCategoryAtDate.supporting ++
+     [art271PenaltyForEdition.reading.source] ++ art271PenaltyForEdition.supporting ++
      [art271AmountTierAtDate.reading.source] ++ art271AmountTierAtDate.supporting ++
      [art271Evaluation.reading.source] ++ art271Evaluation.supporting ++
+     [art272AmountCategories.reading.source] ++ art272AmountCategories.supporting ++
      [art272UsagePathways.reading.source] ++ art272UsagePathways.supporting ++
+     [art272PreAmendmentXITiers.reading.source] ++ art272PreAmendmentXITiers.supporting ++
      [art272Tiers.reading.source] ++ art272Tiers.supporting ++
      [art272MonthBounds.reading.source] ++ art272MonthBounds.supporting ++
      [art272SubjectRoutes.reading.source] ++ art272SubjectRoutes.supporting ++
+     [art272PathwayAmountCategoryAtDate.reading.source] ++ art272PathwayAmountCategoryAtDate.supporting ++
+     [art272PenaltyForEdition.reading.source] ++ art272PenaltyForEdition.supporting ++
      [art272PathwayTierAtDate.reading.source] ++ art272PathwayTierAtDate.supporting ++
      [art272Evaluation.reading.source] ++ art272Evaluation.supporting ++
      [art272ReturnLeniencies.reading.source] ++ art272ReturnLeniencies.supporting ++
@@ -1954,20 +2371,29 @@ example :
      (270, "1"), (270, "2"),
      (270, "3"), (270, "1"), (270, "2"),
      (271, "1"),
-     (271, "1"), (99, "1"),
+     (271, "1"),
+     (271, "1"), (29, "1"), (48, "1"),
+     (271, "1"), (271, "1"), (99, "1"),
+     (271, "1"), (271, "1"),
      (3, "1"), (1, "1"), (2, "1"),
      (1, "1"), (2, "1"), (271, "2"),
      (3, "1"), (1, "1"), (2, "1"), (382, "1"), (382, "3"),
-     (8, "1"), (24, "1"), (11, "1"), (1, "1"), (2, "1"), (3, "1"), (20, "1"), (271, "1"),
+     (8, "1"), (24, "1"), (11, "1"), (1, "1"), (2, "1"), (3, "1"), (20, "1"),
+     (271, "1"), (29, "1"), (48, "1"), (271, "1"),
+     (8, "1"), (271, "1"), (271, "1"), (29, "1"), (48, "1"),
      (271, "1"), (271, "2"), (8, "1"),
      (272, "1"),
      (272, "1"),
-     (272, "1"), (99, "1"),
+     (272, "1"),
+     (272, "1"), (30, "1"), (48, "1"),
+     (272, "1"), (272, "1"), (99, "1"),
      (272, "2"), (272, "1"),
-     (11, "2"), (8, "1"), (24, "1"), (5, "1"), (5, "1.1"), (6, "1"), (6, "1.1"), (272, "1"),
+     (11, "2"), (8, "1"), (24, "1"), (5, "1"), (5, "1.1"), (6, "1"), (6, "1.1"),
+     (272, "1"), (30, "1"), (48, "1"), (272, "1"),
+     (11, "2"), (272, "1"), (272, "1"), (30, "1"), (48, "1"),
      (272, "1"), (272, "2"), (11, "2"),
      (272, "3"),
-     (272, "3"), (272, "1"), (272, "2"),
+     (272, "3"), (272, "1"), (272, "2"), (30, "1"), (48, "1"),
      (273, "1"),
      (273, "1"), (275, "1"), (276, "1"),
      (273, "1"), (99, "1"),
