@@ -1431,10 +1431,10 @@ theorem art272_temporal_and_fen_boundaries :
     art272PathwayTierAtDate.expected 20260501 .forProfitActivity 500_000_000 = some .sevenYearsOrMore := by
   decide
 
-/-- 第272条三通道门槛不对称与多通道取高／潜在升档失败关闭定理（以 2026-05-01 现行标准为例）：
-1. 挪用3万元（`3_000_000` 分）进行非法活动，虽未超三个月且无营利活动（甚至营利与超三月是否成立未决），仍确定构成基础档（36个月以下）；
-2. 挪用5万元（`5_000_000` 分）未超三个月：用于营利活动即构成基础档，仅作普通个人生活消费（非营利、非非法活动）则确定不构成犯罪（`.negated`）；
-3. 挪用150万元（`150_000_000` 分）已查明进行营利活动（基础档），若同时查明进行非法活动则升入第二档（36至84个月），若是否用于非法活动尚未查明（`.undetermined`）则定罪成立而刑档保持 `none`（失败关闭）。 -/
+/-- 第272条三通道门槛不对称、组合出口全称刑档锁定、2021-02-28/03-01 201万元回归与潜在升档失败关闭定理：
+1. 对任意日期（`20160418 ≤ dateYmd`）与任意达标金额，当普通单位职工身份、职务便利、挪用归个人/借贷均确证、排除国家公务转致且仅单一通道确证、另两通道明确否定时，`art272Evaluation` 返回的第三分量精确等于 `art272PathwayTierAtDate` 在该日该通道的法定刑档；
+2. 复验 201 万元（`201_000_000` 分）非法活动单支：`20210228` 组合出口返回修正前 `some .preAmendmentXIThreeToTenYears`，`20210301` 返回修正后 `some .threeToSevenYears`（直接排斥错接旧三至十年档）；
+3. 保留更高档通道仍为 `.undetermined` 时定罪成立而刑档保持 `none`（失败关闭）的分支。 -/
 theorem art272_three_pathway_asymmetry (f : Art272Facts) :
     let base : Art272Facts := {
       f with
@@ -1448,6 +1448,30 @@ theorem art272_three_pathway_asymmetry (f : Art272Facts) :
       dateYmd := 20260501
       amountFen := 3_000_000
     }
+    (∀ (dateYmd amountFen : Nat) (t : Art272Tier), 20160418 ≤ dateYmd →
+      art272PathwayTierAtDate.expected dateYmd .illegalActivity amountFen = some t →
+      art272Evaluation.expected
+        { base with dateYmd := dateYmd, amountFen := amountFen, forIllegalActivity := .established } =
+      (.established, some .art272CorporateMisappropriation, some t)) ∧
+    (∀ (dateYmd amountFen : Nat) (t : Art272Tier), 20160418 ≤ dateYmd →
+      art272PathwayTierAtDate.expected dateYmd .forProfitActivity amountFen = some t →
+      art272Evaluation.expected
+        { base with dateYmd := dateYmd, amountFen := amountFen, forProfitActivity := .established } =
+      (.established, some .art272CorporateMisappropriation, some t)) ∧
+    (∀ (dateYmd amountFen : Nat) (t : Art272Tier), 20160418 ≤ dateYmd →
+      art272PathwayTierAtDate.expected dateYmd .overdueThreeMonths amountFen = some t →
+      art272Evaluation.expected
+        { base with dateYmd := dateYmd, amountFen := amountFen, exceededThreeMonthsUnreturned := .established } =
+      (.established, some .art272CorporateMisappropriation, some t)) ∧
+    art272Evaluation.expected
+      { base with dateYmd := 20210228, amountFen := 201_000_000, forIllegalActivity := .established } =
+      (.established, some .art272CorporateMisappropriation, some .preAmendmentXIThreeToTenYears) ∧
+    art272Evaluation.expected
+      { base with dateYmd := 20210301, amountFen := 201_000_000, forIllegalActivity := .established } =
+      (.established, some .art272CorporateMisappropriation, some .threeToSevenYears) ∧
+    art272Evaluation.expected
+      { base with dateYmd := 20210301, amountFen := 201_000_000, forIllegalActivity := .established } ≠
+      (.established, some .art272CorporateMisappropriation, some .preAmendmentXIThreeToTenYears) ∧
     art272Evaluation.expected
       { base with
         forIllegalActivity := .established
@@ -1471,7 +1495,30 @@ theorem art272_three_pathway_asymmetry (f : Art272Facts) :
         forProfitActivity := .established
         forIllegalActivity := .undetermined } =
       (.established, some .art272CorporateMisappropriation, none) := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, rfl, rfl, ?_, rfl, rfl, rfl, rfl, rfl⟩
+  · intro dateYmd amountFen t hDate hEq
+    have hNotLt : ¬ dateYmd < 20160418 := by omega
+    cases t <;>
+      cases h1 : art272PathwayTierAtDate.expected dateYmd .overdueThreeMonths amountFen <;>
+      cases h2 : art272PathwayTierAtDate.expected dateYmd .forProfitActivity amountFen <;>
+      simp [art272Evaluation, art272SinglePathwayConviction, hNotLt, hEq, h1, h2, maxArt272Tier,
+        FactStatus.all, FactStatus.and, FactStatus.or]
+  · intro dateYmd amountFen t hDate hEq
+    have hNotLt : ¬ dateYmd < 20160418 := by omega
+    cases t <;>
+      cases h1 : art272PathwayTierAtDate.expected dateYmd .overdueThreeMonths amountFen <;>
+      cases h3 : art272PathwayTierAtDate.expected dateYmd .illegalActivity amountFen <;>
+      simp [art272Evaluation, art272SinglePathwayConviction, hNotLt, hEq, h1, h3, maxArt272Tier,
+        FactStatus.all, FactStatus.and, FactStatus.or]
+  · intro dateYmd amountFen t hDate hEq
+    have hNotLt : ¬ dateYmd < 20160418 := by omega
+    cases t <;>
+      cases h2 : art272PathwayTierAtDate.expected dateYmd .forProfitActivity amountFen <;>
+      cases h3 : art272PathwayTierAtDate.expected dateYmd .illegalActivity amountFen <;>
+      simp [art272Evaluation, art272SinglePathwayConviction, hNotLt, hEq, h2, h3, maxArt272Tier,
+        FactStatus.all, FactStatus.and, FactStatus.or]
+  · intro h
+    cases h
 
 /-- 第272条第2款国有公务／委派从事公务人员转致第384条挪用公款罪充要刻画定理。 -/
 theorem art272Evaluation_state_redirect_iff (f : Art272Facts) :
