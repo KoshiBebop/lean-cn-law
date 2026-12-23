@@ -1554,9 +1554,13 @@ theorem fashi2023Arts4And5_importedWasteBridge_and_fiveAggravatingFactors_iff :
          none
      (outcome, outcome.isSome && (f.isMonitoringMaintenanceOrOperationStaff == .established))⟩
 
-/-- 《法释〔2023〕7号》第7、8、18条与第19条第4款：无危险废物经营许可证（含超出经营范围）从事危废经营或明知无证委托处置的定罪与出罪分流。 -/
+/-- 《法释〔2023〕7号》第7、8、18条与第19条第4款：无危险废物经营许可证（含超出经营范围）从事危废经营或明知无证委托处置的分流。
+返回 `(本条路径适用状态, 具体分流结果)`，严格区分三类非入罪出口：
+- `(.established, some .nonCrimeSignificantlyMinor)`：仅在无证/超范围经营且明确“不具有超标排放、非法倾倒或其他违法造成环境污染情形”且不构伪劣产品等他罪时，依第7条第2款输出；
+- `(.negated, none)`：持证未超范围等情形使本无证路径不适用（不断言第6条或第7条第2款轻微非罪）；
+- `(.undetermined, none)`：许可证状态、是否严重污染或是否造成污染待核（保守挂起，不误判为轻微非罪）。 -/
 @[legal_model] def evaluateUnlicensedHazardousWaste :
-    LegalModel (UnlicensedHazardousWasteFacts → PollutionConcurrenceOutcome) :=
+    LegalModel (UnlicensedHazardousWasteFacts → FactStatus × Option PollutionConcurrenceOutcome) :=
   ⟨{ source := ⟨⟨.pending "fashi_2023_7" "最高人民法院、最高人民检察院关于办理环境污染刑事案件适用法律若干问题的解释",
         "2026-03-30", 7, "1"⟩,
         "无危险废物经营许可证从事收集、贮存、利用、处置危险废物经营活动，严重污染环境的，按照污染环境罪定罪处罚；同时构成非法经营罪的，依照处罚较重的规定定罪处罚。"⟩
@@ -1582,34 +1586,40 @@ theorem fashi2023Arts4And5_importedWasteBridge_and_fiveAggravatingFactors_iff :
           "违反国家规定，排放、倾倒、处置含有毒害性、放射性、传染病病原体等物质的污染物，同时构成污染环境罪、非法处置进口的固体废物罪、投放危险物质罪等犯罪的，依照处罚较重的规定定罪处罚。"⟩,
         .relatedProvision, "排毒同时构成其他更重犯罪的择一重处。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "未取得或超出危废经营许可证范围：若系明知无证而提供委托且严重污染环境，成立污染环境共同犯罪；若自行无证经营且严重污染环境，按第338条或更重的第225条非法经营罪择一重处；若无超标排放、非法倾倒等环境污染行为，不以非法经营罪论处（构成伪劣产品等他罪除外）。"
-     scopeNote := "持合法许可证且未超范围的委托行为不触发第8条无证委托共犯。" },
+     conclusion := "未取得或超出危废经营许可证范围：明知无证委托且严重污染环境成立共同犯罪，严重程度待核返回待核、明确否定返回本路径不适用；自行无证经营且严重污染环境择一重处；明确无环境污染且不构他罪时依第7条第2款返回情节显著轻微不认为犯罪；持合法许可证且未超范围返回本无证路径不适用，许可证状态待核返回待核，绝不在缺少轻微事实时输出轻微非罪。"
+     scopeNote := "返回 `(.negated, none)` 仅表示第7、8条无证路径不适用，返回 `(.undetermined, none)` 表示关键要件待核，二者均不输出第6条或第7条第2款轻微非罪结论。" },
    fun f =>
-     let unlicensed :=
-       (f.lacksHazardousWasteLicense == .established) ||
-       (f.exceedsHazardousWasteLicenseScope == .established)
-     if !unlicensed then
-       .nonCrimeSignificantlyMinor
+     let unlicensedStatus := f.lacksHazardousWasteLicense.or f.exceedsHazardousWasteLicenseScope
+     if unlicensedStatus == .negated then
+       (.negated, none)
+     else if unlicensedStatus == .undetermined then
+       (.undetermined, none)
      else if f.isEntrustorKnowingUnlicensed == .established then
-       if f.severelyPollutesEnvironment == .established then
-         .jointCrimePollutionAccompliceArt338
-       else
-         .nonCrimeSignificantlyMinor
+       match f.severelyPollutesEnvironment with
+       | .established => (.established, some .jointCrimePollutionAccompliceArt338)
+       | .negated => (.negated, none)
+       | .undetermined => (.undetermined, none)
      else if f.severelyPollutesEnvironment == .established then
        if (f.constitutesIllegalBusinessArt225 == .established) &&
           (f.art225CarriesHeavierPenaltyThanArt338 == .established) then
-         .illegalBusinessOrHeavierOtherCrime
+         (.established, some .illegalBusinessOrHeavierOtherCrime)
        else
-         .pollutionArt338
+         (.established, some .pollutionArt338)
      else if f.causesPollutionOrOverStandardOrIllegalDumping == .negated then
        if f.constitutesCounterfeitOrOtherCrime == .established then
-         .counterfeitProductsOrOtherCrime
+         (.established, some .counterfeitProductsOrOtherCrime)
+       else if f.constitutesCounterfeitOrOtherCrime == .negated then
+         (.established, some .nonCrimeSignificantlyMinor)
        else
-         .nonCrimeSignificantlyMinor
+         (.undetermined, none)
      else if f.constitutesCounterfeitOrOtherCrime == .established then
-       .counterfeitProductsOrOtherCrime
+       (.established, some .counterfeitProductsOrOtherCrime)
+     else if f.severelyPollutesEnvironment == .undetermined ||
+             f.causesPollutionOrOverStandardOrIllegalDumping == .undetermined ||
+             f.isEntrustorKnowingUnlicensed == .undetermined then
+       (.undetermined, none)
      else
-       .nonCrimeSignificantlyMinor⟩
+       (.negated, none)⟩
 
 /-- 《法释〔2023〕7号》第6条与第12条：积极履行生态环境修复责任从宽、免罚与行刑衔接移送核验。 -/
 @[legal_model] def evaluateEcologicalRemediationLeniency :
@@ -1748,37 +1758,63 @@ theorem fashi2023Art11_autoMonitoring_art338_vs_art286_heavierProvision_and_oper
   dsimp only [evaluateAutoMonitoringConcurrence]
   simp [Bool.and_eq_true]
 
-/-- 定理 10：《法释〔2023〕7号》（经《法释〔2026〕4号》修正，2026-03-30 施行重公布版）第7、8、18、19(4)条无证（或超范围）经营危废的污染实害门禁（无污染不构成非法经营罪）与明知无证委托共犯充要刻画。 -/
+/-- 定理 10：《法释〔2023〕7号》（经《法释〔2026〕4号》修正，2026-03-30 施行重公布版）第7、8、18、19(4)条无证（或超范围）经营危废的污染实害门禁、明知无证委托共犯与待核/路径不适用/明确显著轻微三类非入罪出口严格分离充要刻画。 -/
 theorem fashi2023Arts7_8_18_unlicensedHazardousWaste_pollutionGate_and_knowingEntrustmentAccomplice_iff :
     (∀ f : UnlicensedHazardousWasteFacts,
-      evaluateUnlicensedHazardousWaste.expected f = .jointCrimePollutionAccompliceArt338 ↔
+      evaluateUnlicensedHazardousWaste.expected f = (.established, some .jointCrimePollutionAccompliceArt338) ↔
         (f.lacksHazardousWasteLicense = .established ∨ f.exceedsHazardousWasteLicenseScope = .established) ∧
         f.isEntrustorKnowingUnlicensed = .established ∧
         f.severelyPollutesEnvironment = .established) ∧
+    (∀ f : UnlicensedHazardousWasteFacts,
+      evaluateUnlicensedHazardousWaste.expected f = (.established, some .nonCrimeSignificantlyMinor) →
+        (f.lacksHazardousWasteLicense = .established ∨ f.exceedsHazardousWasteLicenseScope = .established) ∧
+        f.isEntrustorKnowingUnlicensed ≠ .established ∧
+        f.severelyPollutesEnvironment ≠ .established ∧
+        f.causesPollutionOrOverStandardOrIllegalDumping = .negated ∧
+        f.constitutesCounterfeitOrOtherCrime = .negated) ∧
+    -- 明确无污染、不构他罪的自行无证经营 → 依第7条第2款返回明确显著轻微非罪
     evaluateUnlicensedHazardousWaste.expected
       ⟨.established, .negated, .negated, .negated, .established, .established, .negated, .negated⟩ =
-      .nonCrimeSignificantlyMinor ∧
+      (.established, some .nonCrimeSignificantlyMinor) ∧
     evaluateUnlicensedHazardousWaste.expected
       ⟨.established, .negated, .negated, .negated, .established, .negated, .established, .negated⟩ =
-      .counterfeitProductsOrOtherCrime ∧
+      (.established, some .counterfeitProductsOrOtherCrime) ∧
     evaluateUnlicensedHazardousWaste.expected
       ⟨.negated, .established, .established, .established, .established, .negated, .negated, .negated⟩ =
-      .pollutionArt338 ∧
+      (.established, some .pollutionArt338) ∧
     evaluateUnlicensedHazardousWaste.expected
       ⟨.established, .negated, .established, .established, .established, .established, .negated, .negated⟩ =
-      .illegalBusinessOrHeavierOtherCrime ∧
+      (.established, some .illegalBusinessOrHeavierOtherCrime) ∧
     evaluateUnlicensedHazardousWaste.expected
       ⟨.negated, .established, .established, .established, .negated, .negated, .negated, .established⟩ =
-      .jointCrimePollutionAccompliceArt338 ∧
+      (.established, some .jointCrimePollutionAccompliceArt338) ∧
+    -- 审查反例 1：明知无证委托、已造成污染但严重程度待核（其余罪排除）→ 保持待核，不得输出轻微非罪
+    evaluateUnlicensedHazardousWaste.expected
+      ⟨.established, .negated, .established, .undetermined, .negated, .negated, .negated, .established⟩ =
+      (.undetermined, none) ∧
+    -- 审查反例 2：许可证状态待核 → 保持待核，不得输出轻微非罪
+    evaluateUnlicensedHazardousWaste.expected
+      ⟨.undetermined, .negated, .established, .established, .negated, .negated, .negated, .established⟩ =
+      (.undetermined, none) ∧
+    -- 审查反例 3：明确持证且未超范围 → 本无证路径不适用，不得输出轻微非罪
     evaluateUnlicensedHazardousWaste.expected
       ⟨.negated, .negated, .established, .established, .established, .established, .negated, .established⟩ =
-      .nonCrimeSignificantlyMinor := by
-  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
-  intro f
-  rcases f with ⟨lacks, exceeds, causes, sev, il225, h225, cft, entr⟩
-  cases lacks <;> cases exceeds <;> cases entr <;> cases sev <;>
-  cases il225 <;> cases h225 <;> cases causes <;> cases cft <;>
-  decide
+      (.negated, none) := by
+  refine ⟨?_, ?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  · intro f
+    rcases f with ⟨lacks, exceeds, causes, sev, il225, h225, cft, entr⟩
+    unfold evaluateUnlicensedHazardousWaste
+    dsimp only
+    cases lacks <;> cases exceeds <;> cases entr <;> cases sev <;>
+      simp [FactStatus.or] <;>
+      repeat (first | split | simp_all)
+  · intro f
+    rcases f with ⟨lacks, exceeds, causes, sev, il225, h225, cft, entr⟩
+    unfold evaluateUnlicensedHazardousWaste
+    dsimp only
+    cases lacks <;> cases exceeds <;> cases entr <;> cases sev <;>
+      simp [FactStatus.or] <;>
+      repeat (first | split | simp_all)
 
 /-- 定理 11：《法释〔2023〕7号》（经《法释〔2026〕4号》修正，2026-03-30 施行重公布版）第6条与第12条积极履行生态环境修复责任从宽、轻微免罚及行刑衔接移送全称充要刻画。 -/
 theorem fashi2023Arts6And12_ecologicalRemediation_leniency_exemption_and_adminTransfer_iff :
