@@ -1604,16 +1604,17 @@ attribute [legal_auxiliary "竞合两罪法定刑等重之比较边界状态"] A
      externalFacts := ["被告人缴纳罚金能力及是否存在例外不适用“一般应当”的情形。"] },
    fun amountFen => 2 * amountFen⟩
 
-/-- 第140条 50%–200% 罚金区间（整数精确计算：下限 `salesFen / 2`，上限 `2 * salesFen`；整数交叉验证 `2 * fine ≥ salesFen ∧ fine ≤ 2 * salesFen`）。 -/
+/-- 第140条 50%–200% 罚金区间（整数精确计算：下限向上取整 `(salesFen + 1) / 2`，上限 `2 * salesFen`；
+与整数交叉乘法条件 `salesFen ≤ 2 * fineFen ∧ fineFen ≤ 2 * salesFen` 精确充要等价）。 -/
 @[legal_model] def art140FineBounds (salesFen : Nat) : Nat × Nat :=
-  (salesFen / 2, 2 * salesFen)
+  ((salesFen + 1) / 2, 2 * salesFen)
 
 @[legal_model] def art140FineBoundsModel : LegalModel (Nat → Nat × Nat) :=
   ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 140 "1"
        "生产者、销售者在产品中掺杂、掺假，以假充真，以次充好或者以不合格产品冒充合格产品，销售金额五万元以上不满二十万元的，处二年以下有期徒刑或者拘役，并处或者单处销售金额百分之五十以上二倍以下罚金；销售金额二十万元以上不满五十万元的，处二年以上七年以下有期徒刑，并处销售金额百分之五十以上二倍以下罚金；销售金额五十万元以上不满二百万元的，处七年以上有期徒刑，并处销售金额百分之五十以上二倍以下罚金；销售金额二百万元以上的，处十五年有期徒刑或者无期徒刑，并处销售金额百分之五十以上二倍以下罚金或者没收财产。"
      methods := [.literal]
-     conclusion := "第140条四档统一配置销售金额百分之五十以上二倍以下罚金区间，在整数分域下精确表达为 `(salesFen / 2, 2 * salesFen)`。"
-     scopeNote := "仅建模第140条倍比罚金边界计算，不包含第四档并处没收财产的择一裁量。"
+     conclusion := "第140条四档统一配置销售金额百分之五十以上二倍以下罚金区间，在整数分域下最小合法整数罚金下限为 `(salesFen + 1) / 2`、最大合法整数罚金上限为 `2 * salesFen`，与交叉乘法 `salesFen ≤ 2 * fineFen ∧ fineFen ≤ 2 * salesFen` 精确充要等价。"
+     scopeNote := "仅建模第140条选择罚金后的精确倍比边界计算，不包含第四档并处没收财产的择一裁量，也不主张个案取整方式。"
      externalFacts := ["查明的实际销售金额。"] },
    art140FineBounds⟩
 
@@ -1702,20 +1703,23 @@ theorem art149_fallback_and_concurrence_with_art140 (salesFen : Nat) :
         · simp [h1, h2, h3, art140PenaltyBand]
         · simp [h1, h2, h3, hGe, art140PenaltyBand]
 
-/-- 定理14（通用 `∀` + 无隐瞒零金额坍塌 + ±1 分边界）：
-药品解释第15/17条与食品解释第21条的二倍罚金底线满足精确 `2 * amt`（`2 * amt - 1` 严格低于底线）；
-但在 `amt = 0` 时该倍比底线坍塌为 `0`（不产生正数底线），同时第140条 50%–200% 罚金区间在 0 分时坍塌为 `(0, 0)`、
-在 500 万分入罪门槛处为 `(2_500_000, 10_000_000)`。 -/
+/-- 定理14（通用 `∀` + 无隐瞒零金额坍塌 + 精确 50%–200% 整数充要边界 + 奇数销售金额回归）：
+药品解释第15/17条与食品解释第21条的二倍罚金底线满足精确 `2 * amt`（`2 * amt - 1` 严格低于底线），
+但在 `amt = 0` 时该倍比底线坍塌为 `0`；第140条 50%–200% 罚金区间在 0 分时坍塌为 `(0, 0)`，
+对任意销售金额 `amt` 与候选罚金 `fineFen` 严格满足 `lo ≤ fineFen ∧ fineFen ≤ hi ↔ amt ≤ 2 * fineFen ∧ fineFen ≤ 2 * amt`；
+在偶数门槛 5,000,000 分给 `(2_500_000, 10_000_000)`，在奇数 5,000,001 分给 `(2_500_001, 10_000_002)`（直接排斥旧向下整除 `2_500_000`）。 -/
 theorem drug_and_food_fine_floor_and_zero_collapse (amt fineFen : Nat) :
     (fineFen ≥ twoTimesAmountFineFloorModel.expected amt ↔ fineFen ≥ 2 * amt) ∧
     (amt > 0 → 2 * amt - 1 < twoTimesAmountFineFloorModel.expected amt) ∧
     twoTimesAmountFineFloorModel.expected 0 = 0 ∧
-    art140FineBounds 0 = (0, 0) ∧
-    art140FineBounds 5_000_000 = (2_500_000, 10_000_000) ∧
-    (art140FineBounds amt).1 * 2 ≤ amt ∧
-    (art140FineBounds amt).2 = 2 * amt := by
-  dsimp [twoTimesAmountFineFloorModel, art140FineBounds]
-  refine ⟨Iff.rfl, ?_, rfl, rfl, rfl, ?_, rfl⟩
+    art140FineBoundsModel.expected 0 = (0, 0) ∧
+    art140FineBoundsModel.expected 5_000_000 = (2_500_000, 10_000_000) ∧
+    art140FineBoundsModel.expected 5_000_001 = (2_500_001, 10_000_002) ∧
+    (art140FineBoundsModel.expected 5_000_001).1 ≠ 5_000_001 / 2 ∧
+    ((art140FineBoundsModel.expected amt).1 ≤ fineFen ∧ fineFen ≤ (art140FineBoundsModel.expected amt).2 ↔
+      amt ≤ 2 * fineFen ∧ fineFen ≤ 2 * amt) := by
+  dsimp [twoTimesAmountFineFloorModel, art140FineBoundsModel, art140FineBounds]
+  refine ⟨Iff.rfl, ?_, rfl, rfl, rfl, rfl, by decide, ?_⟩
   · intro hPos; omega
   · omega
 

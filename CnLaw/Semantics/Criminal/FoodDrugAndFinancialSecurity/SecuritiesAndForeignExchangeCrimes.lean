@@ -2460,13 +2460,16 @@ theorem art182_fashi2019No9_art10_neeqExclusion_scope_iff :
           "非法从事资金支付结算业务或者非法买卖外汇违法所得数额难以确定的，按非法经营数额的千分之一认定违法所得数额，依法并处或者单处违法所得一倍以上五倍以下罚金。"⟩,
         .relatedProvision, "第7条在违法所得难以确定时按经营数额千分之一认定违法所得并计算1至5倍罚金。"⟩]
      methods := [.literal]
-     conclusion := "累计经营数额为未经处理的支付结算数额与互斥的外汇买卖数额之和（严格排除已处理部分）；当违法所得难以确定时，按 `累计经营数额 / 1000` 折算违法所得并据此确定1至5倍罚金区间。"
-     scopeNote := "整除在累计经营数额低于1000分（10元）时向下取整为0分。" },
+     conclusion := "累计经营数额为未经处理的支付结算数额与互斥的外汇买卖数额之和（严格排除已处理部分）；当违法所得难以确定时，保持 `cumVol / 1000` 精确有理比例至罚金区间末端，使整数分罚金 `f` 精确满足 `cumVol ≤ 1000 * f ∧ 1000 * f ≤ 5 * cumVol`，即 `[ (cumVol + 999) / 1000, (5 * cumVol) / 1000 ]`（不先截断再乘 5）。"
+     scopeNote := "仅刻画精确比例关系 `cumVol ≤ 1000 * f ≤ 5 * cumVol` 对应的整数分闭区间，不主张个案量刑的具体取整规则；第二分量 `cumVol / 1000` 为整分显示参考值，不用于计算 1–5 倍罚金上下界。" },
    fun a =>
      let cumVol := a.untreatedPaymentVolumeFen + a.untreatedFxVolumeExclPaymentFen
-     let effGain := if a.illegalGainDifficultToDetermine then cumVol / 1000 else a.untreatedIllegalGainExclProcessedFen
-     let fineBounds := proportionalFineBoundsFen.expected effGain
-     (cumVol, effGain, fineBounds.1, fineBounds.2)⟩
+     if a.illegalGainDifficultToDetermine then
+       (cumVol, cumVol / 1000, (cumVol + 999) / 1000, (5 * cumVol) / 1000)
+     else
+       let effGain := a.untreatedIllegalGainExclProcessedFen
+       let fineBounds := proportionalFineBoundsFen.expected effGain
+       (cumVol, effGain, fineBounds.1, fineBounds.2)⟩
 
 /-- 第225条第3、4项非法支付结算与非法买卖外汇完整核验输入。 -/
 @[legal_model] structure Art225PayFxFacts where
@@ -2645,29 +2648,34 @@ theorem fashi2019No1_art1_2_item3_vs_item4_routing_and_art6_mutualExclusion_iff 
   · intro b; cases b <;> rfl
   · intro a pVol pGain; rfl
   · intro inclusiveVol processedVol uPay uGain pGain diff hle
-    simp [computePayFxAccounting]
-    omega
+    cases diff <;> simp [computePayFxAccounting] <;> omega
 
-/-- 定理21：全称刻画《法释〔2019〕1号》第7条千分之一折算违法所得规则——对累计经营数额 ≥ 1000 分缓释第225条零违法所得罚金塌缩，并显式揭示低于1000分时的整除归零边界。 -/
+/-- 定理21：全称刻画《法释〔2019〕1号》第7条千分之一精确比例罚金区间——保留有理比例至末端，
+证明对任意累计经营数额 `v` 与任意整数分罚金 `f` 严格满足 `lo ≤ f ∧ f ≤ hi ↔ v ≤ 1000 * f ∧ 1000 * f ≤ 5 * v`，
+并以 `v = 500_000_000`（`[500_000, 2_500_000]`）与 `v = 500_000_999`（`[500_001, 2_500_004]`）直接排斥先截断再乘 5 的旧实现 `[500_000, 2_500_000]`。 -/
 theorem fashi2019No1_art7_onePerThousandGainFallback_and_zeroGainFineRescue_iff :
     (∀ a,
       a.illegalGainDifficultToDetermine = true →
       computePayFxAccounting.expected a =
         let v := a.untreatedPaymentVolumeFen + a.untreatedFxVolumeExclPaymentFen
-        (v, v / 1000, v / 1000, 5 * (v / 1000))) ∧
-    (∀ a,
+        (v, v / 1000, (v + 999) / 1000, (5 * v) / 1000)) ∧
+    (∀ (a : PayFxAccountingFacts) (fineFen : Nat),
       a.illegalGainDifficultToDetermine = true →
-      (0 < (computePayFxAccounting.expected a).2.2.1 ↔
-        1000 ≤ a.untreatedPaymentVolumeFen + a.untreatedFxVolumeExclPaymentFen)) ∧
-    computePayFxAccounting.expected ⟨999, 0, 0, 0, 0, true⟩ = (999, 0, 0, 0) ∧
-    computePayFxAccounting.expected ⟨1000, 0, 0, 0, 0, true⟩ = (1000, 1, 1, 5) ∧
+      let res := computePayFxAccounting.expected a
+      let v := a.untreatedPaymentVolumeFen + a.untreatedFxVolumeExclPaymentFen
+      (res.2.2.1 ≤ fineFen ∧ fineFen ≤ res.2.2.2 ↔
+        v ≤ 1000 * fineFen ∧ 1000 * fineFen ≤ 5 * v)) ∧
+    computePayFxAccounting.expected ⟨0, 0, 0, 0, 0, true⟩ = (0, 0, 0, 0) ∧
     computePayFxAccounting.expected ⟨500_000_000, 0, 0, 0, 0, true⟩ =
-      (500_000_000, 500_000, 500_000, 2_500_000) := by
-  refine ⟨?_, ?_, by decide, by decide, by decide⟩
+      (500_000_000, 500_000, 500_000, 2_500_000) ∧
+    computePayFxAccounting.expected ⟨500_000_999, 0, 0, 0, 0, true⟩ =
+      (500_000_999, 500_000, 500_001, 2_500_004) ∧
+    (computePayFxAccounting.expected ⟨500_000_999, 0, 0, 0, 0, true⟩).2.2 ≠ (500_000, 2_500_000) := by
+  refine ⟨?_, ?_, by decide, by decide, by decide, by decide⟩
   · intro a hdiff
-    simp [computePayFxAccounting, proportionalFineBoundsFen, hdiff]
-  · intro a hdiff
-    simp only [computePayFxAccounting, proportionalFineBoundsFen, hdiff, ite_true]
+    simp [computePayFxAccounting, hdiff]
+  · intro a fineFen hdiff
+    simp only [computePayFxAccounting, hdiff, ite_true]
     omega
 
 /-- 定理22：无约束全称刻画《法释〔2019〕1号》第3、4、6条全部四档门槛（应当认定 vs 可以认定、精确5倍升档、高档覆盖低档与公历二年窗口）并检验 ±1 分边界。 -/

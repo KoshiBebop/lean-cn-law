@@ -3236,7 +3236,7 @@ private theorem probationCompletionEffects_anchor :
   sentence : PronouncedSentenceSpec
   /-- 是否“没有现实危险”。 -/
   noPresentDanger : FactStatus
-  /-- 戴罪立功期间是否“确有立功表现”。 -/
+  /-- 戴罪立功期间是否“确有立功表现”（须为战时缓刑戴罪立功期间的立功表现，调用方不得将一般侦查/审前立功直接填入；本结构亦不独立核验战时缓刑宣告程序经过）。 -/
   meritoriousServiceConfirmed : FactStatus
   deriving DecidableEq, Repr
 
