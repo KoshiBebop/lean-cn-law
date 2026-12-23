@@ -1528,7 +1528,7 @@ theorem equityExpectedReturn_valuation_characterization (f : EquityExpectedRetur
   · intro h; unfold equityExpectedReturnBribeFen; simp [h]
   · intro h hle; unfold equityExpectedReturnBribeFen; simp [h]; omega
 
-/-- **定理10**：2026年《贪污贿赂解释（二）》第12条第2款特定贵重财物价格认定义务与三要件豁免的充要条件。 -/
+/-- **定理10**：2026年《贪污贿赂解释（二）》第12条第2款价格认定义务三态全称刻画（含非特定财物结果恒等于 `valueUncertain` 与特定贵重财物三要件豁免）。 -/
 theorem luxuryPriceAppraisal_exemption_iff (f : LuxuryAppraisalGateFacts) :
     (luxuryRequiresPriceAppraisal.expected f = .established ↔
       f.valueUncertain = .established ∨
@@ -1540,17 +1540,25 @@ theorem luxuryPriceAppraisal_exemption_iff (f : LuxuryAppraisalGateFacts) :
       (luxuryRequiresPriceAppraisal.expected f = .negated ↔
         f.completePurchaseReceipts = .established ∧
         f.provesTruePriceAtReceipt = .established ∧
-        f.bothPartiesNoObjection = .established)) := by
+        f.bothPartiesNoObjection = .established)) ∧
+    (f.luxuryCategory = none →
+      luxuryRequiresPriceAppraisal.expected f = f.valueUncertain) ∧
+    luxuryRequiresPriceAppraisal.expected ⟨.undetermined, none, .undetermined, .undetermined, .undetermined⟩ = .undetermined ∧
+    luxuryRequiresPriceAppraisal.expected ⟨.established, none, .undetermined, .undetermined, .undetermined⟩ = .established ∧
+    luxuryRequiresPriceAppraisal.expected ⟨.negated, none, .undetermined, .undetermined, .undetermined⟩ = .negated := by
   rcases f with ⟨vu, cat, recp, prov, noObj⟩
   unfold luxuryRequiresPriceAppraisal
   dsimp only
-  constructor
+  refine ⟨?_, ?_, ?_, by decide, by decide, by decide⟩
   · cases cat with
     | none => cases vu <;> cases recp <;> cases prov <;> cases noObj <;> decide
     | some c => cases c <;> cases vu <;> cases recp <;> cases prov <;> cases noObj <;> decide
   · cases cat with
     | none => cases vu <;> cases recp <;> cases prov <;> cases noObj <;> decide
     | some c => cases c <;> cases vu <;> cases recp <;> cases prov <;> cases noObj <;> decide
+  · intro hNone
+    subst hNone
+    cases vu <;> rfl
 
 /-- **定理11a（2026《贪污贿赂解释（二）》〔法释〔2026〕6号〕第11条第1款、第12条第3款受贿财物取价规则全称定理与择高错接排斥）**：
 对任意三种金额（`valAtReceipt`、`appraisedFen`、`paidFen : Nat`）、任意是否经过价格认定（`underwentAppraisal : Bool`）及任意是否按受贿人授意购买（`instructed : Bool`）：
