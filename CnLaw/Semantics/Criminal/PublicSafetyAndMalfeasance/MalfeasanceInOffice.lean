@@ -1492,9 +1492,10 @@ private theorem art6LimitationStartModel_anchor :
        "2013-01-09", 6, "1"⟩ ∧
     art6LimitationStartModel.supporting.map (·.provision) = [] := ⟨rfl, rfl⟩
 
-/-- 定理 11（第6条结果犯追诉时效最晚结果日起算、顺序无关性与延后效应定理）：
+/-- 定理 11（第6条结果犯追诉时效最晚结果日起算、成员性唯一最大值锁定、顺序无关性与延后效应定理）：
 1. 返回 `none` 当且仅当危害结果列表为空或存在早于行为日的日期；
-2. 输入合法时，起算日等于危害结果发生日列表的最大值，对结果录入顺序置换不变（`Perm`），且当存在迟于行为日发生的危害结果时严格晚于行为实施日。 -/
+2. 输入合法时，起算日等于危害结果发生日列表的最大值（同时证明 `startDay ∈ xs` 与 `∀ d ∈ xs, d ≤ startDay`，唯一锁定为实际最晚结果日、排斥 `max + 1` 等偏移实现），对结果录入顺序置换不变（`Perm`），且当存在迟于行为日发生的危害结果时严格晚于行为实施日；
+3. 附重复日期、逆序、早于行为日及空列表边界回归见证。 -/
 theorem art6_limitation_starts_at_last_harm_result
     (conductDay : Nat) (xs ys : List Nat) :
     (art6LimitationStartModel.expected ⟨conductDay, xs⟩ = none ↔
@@ -1504,9 +1505,16 @@ theorem art6_limitation_starts_at_last_harm_result
         art6LimitationStartModel.expected ⟨conductDay, ys⟩) ∧
     (∀ startDay : Nat,
       art6LimitationStartModel.expected ⟨conductDay, xs⟩ = some startDay →
+        startDay ∈ xs ∧
         conductDay ≤ startDay ∧
         (∀ d ∈ xs, d ≤ startDay) ∧
-        (∀ d ∈ xs, conductDay < d → conductDay < startDay)) := by
+        (∀ d ∈ xs, conductDay < d → conductDay < startDay)) ∧
+    art6LimitationStartModel.expected ⟨10, [12, 15]⟩ = some 15 ∧
+    art6LimitationStartModel.expected ⟨10, [15, 12]⟩ = some 15 ∧
+    art6LimitationStartModel.expected ⟨10, [15, 12, 15]⟩ = some 15 ∧
+    art6LimitationStartModel.expected ⟨10, [12, 15]⟩ ≠ some 16 ∧
+    art6LimitationStartModel.expected ⟨10, [9, 15]⟩ = none ∧
+    art6LimitationStartModel.expected ⟨10, []⟩ = none := by
   have hmax_ge : ∀ (l : List Nat) (d : Nat), d ∈ l → d ≤ l.foldr Nat.max 0 := by
     intro l
     induction l with
@@ -1520,7 +1528,20 @@ theorem art6_limitation_starts_at_last_harm_result
         · rw [hdy]
           exact Nat.le_max_left y (rest.foldr Nat.max 0)
         · exact Nat.le_trans (ih d hmem) (Nat.le_max_right y (rest.foldr Nat.max 0))
-  refine ⟨?_, ?_, ?_⟩
+  have hmax_mem : ∀ (l : List Nat), l ≠ [] → l.foldr Nat.max 0 ∈ l := by
+    intro l
+    induction l with
+    | nil => intro h; exact absurd rfl h
+    | cons y rest ih =>
+        intro _
+        cases rest with
+        | nil => simp
+        | cons z zs =>
+            change (if y ≤ (z :: zs).foldr Nat.max 0 then (z :: zs).foldr Nat.max 0 else y) ∈ y :: z :: zs
+            split
+            · exact List.mem_cons_of_mem y (ih (List.cons_ne_nil z zs))
+            · exact List.mem_cons_self
+  refine ⟨?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
   · cases xs with
     | nil => simp [art6LimitationStartModel]
     | cons d rest =>
@@ -1588,7 +1609,8 @@ theorem art6_limitation_starts_at_last_harm_result
               of_decide_eq_true (List.all_eq_true.mp hball y (List.mem_cons_self ..))
             have hymax : y ≤ (y :: rest).foldr Nat.max 0 :=
               hmax_ge (y :: rest) y (List.mem_cons_self ..)
-            refine ⟨Nat.le_trans hyle hymax, fun d hd => hmax_ge (y :: rest) d hd, ?_⟩
+            refine ⟨hmax_mem (y :: rest) (List.cons_ne_nil y rest),
+              Nat.le_trans hyle hymax, fun d hd => hmax_ge (y :: rest) d hd, ?_⟩
             intro d hd hgt
             exact Nat.lt_of_lt_of_le hgt (hmax_ge (y :: rest) d hd)
 
