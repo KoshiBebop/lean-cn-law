@@ -480,9 +480,14 @@ theorem exportDualCharge_conservation_and_no_excess (paidTaxFen refundObtainedFe
     let s := splitExportRefundByPaidTax.expected paidTaxFen refundObtainedFen
     s.taxEvasionPortionFen + s.exportFraudExcessFen = refundObtainedFen ∧
     s.taxEvasionPortionFen ≤ paidTaxFen ∧
-    (s.exportFraudExcessFen = 0 ↔ refundObtainedFen ≤ paidTaxFen) := by
+    (s.exportFraudExcessFen = 0 ↔ refundObtainedFen ≤ paidTaxFen) ∧
+    (paidTaxFen < refundObtainedFen →
+      s.taxEvasionPortionFen = paidTaxFen ∧
+      s.exportFraudExcessFen = refundObtainedFen - paidTaxFen) := by
   simp only [splitExportRefundByPaidTax]
-  omega
+  refine ⟨by omega, by omega, by omega, ?_⟩
+  intro hlt
+  exact ⟨Nat.min_eq_right (Nat.le_of_lt hlt), trivial⟩
 
 theorem exportRefund_and_dualCharge_boundaries :
     -- 第204条第1款三档±1分边界（10万/50万/500万元）与情节升档
@@ -494,7 +499,12 @@ theorem exportRefund_and_dualCharge_boundaries :
     exportRefundFraudEvaluation.expected .established 499_999_999 .negated .negated = (.established, some .hugeOrSerious) ∧
     exportRefundFraudEvaluation.expected .established 500_000_000 .negated .negated = (.established, some .especiallyHugeOrSerious) ∧
     exportRefundFraudEvaluation.expected .established 300_000_000 .negated .established = (.established, some .especiallyHugeOrSerious) ∧
-    -- 第204条第2款：实缴20万（应纳税100万，占比20%），骗退25万（超出5万<10万）→ 仅构成逃税基本档，超出部分不构成骗取出口退税罪
+    -- 第204条第2款：实缴21万（应纳税100万），骗退30万 → 严格分账为21万与9万（不超10万），排斥错分(20万, 10万)
+    splitExportRefundByPaidTax.expected 21_000_000 30_000_000 = ⟨21_000_000, 9_000_000⟩ ∧
+    splitExportRefundByPaidTax.expected 21_000_000 30_000_000 ≠ ⟨20_000_000, 10_000_000⟩ ∧
+    evaluateExportDualCharge.expected .established .established 21_000_000 100_000_000 30_000_000 .negated .negated =
+      ((.established, some .basic), (.negated, none)) ∧
+    -- 实缴20万（应纳税100万，占比20%），骗退25万（超出5万<10万）→ 仅构成逃税基本档，超出部分不构成骗取出口退税罪
     evaluateExportDualCharge.expected .established .established 20_000_000 100_000_000 25_000_000 .negated .negated =
       ((.established, some .basic), (.negated, none)) ∧
     -- 实缴20万（应纳税100万），骗退30万（超出10万≥10万）→ 同时构成第201条逃税罪与第204条第1款骗取出口退税罪
