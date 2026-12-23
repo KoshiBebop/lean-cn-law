@@ -2517,43 +2517,64 @@ theorem art287_2_abnormal_signal_pending_holistic_finding_no_conviction :
       fun x => if x = .obviouslyAbnormalPriceOrMethod then .established else .negated
     let noticeOnly : Art11KnowingPresumptionProng → FactStatus :=
       fun x => if x = .persistedAfterRegulatorNotice then .established else .negated
-    let mkCase (ps : Art11KnowingPresumptionProng → FactStatus) (ce kf : FactStatus) :
+    let mkCase (isUnit : Bool) (ps : Art11KnowingPresumptionProng → FactStatus) (ce kf : FactStatus) :
         Art287_2Facts :=
       ⟨fun x => if x = .paymentSettlementOrOtherAid then .established else .negated,
-       ⟨ps, ce, kf⟩, aidBase, .negated, false, 0⟩
-    -- 1. 仅交易异常 + 反证标否 + 最终综合认定待核：推认依据可用，但不直接定罪
+       ⟨ps, ce, kf⟩, aidBase, .negated, isUnit, 0⟩
+    -- 1. 个人场景：仅交易异常 + 反证标否 + 最终综合认定待核：推认依据可用，但不直接定罪
     art11KnowingDetermination.expected ⟨abnormalOnly, .negated, .undetermined⟩ =
       ⟨.established, .negated, .undetermined⟩ ∧
-    art287_2Evaluation.expected (mkCase abnormalOnly .negated .undetermined) =
+    art287_2Evaluation.expected (mkCase false abnormalOnly .negated .undetermined) =
       (.undetermined, none, none, false) ∧
-    -- 2. 同等信号下最终已核（.established）与明确否定（.negated）严格可区分，且均异于待核
+    -- 2. 个人场景三态区分：已核 / 待核 / 明确否定
     art11KnowingDetermination.expected ⟨abnormalOnly, .negated, .established⟩ =
       ⟨.established, .negated, .established⟩ ∧
-    art287_2Evaluation.expected (mkCase abnormalOnly .negated .established) =
+    art287_2Evaluation.expected (mkCase false abnormalOnly .negated .established) =
       (.established, some .standardVerifiedUpstream1x, some 36, false) ∧
     art11KnowingDetermination.expected ⟨abnormalOnly, .negated, .negated⟩ =
       ⟨.established, .negated, .negated⟩ ∧
-    art287_2Evaluation.expected (mkCase abnormalOnly .negated .negated) =
+    art287_2Evaluation.expected (mkCase false abnormalOnly .negated .negated) =
       (.negated, none, none, false) ∧
-    -- 3. 监管告知后仍帮助 + 无反证 + 综合证据已认定明知：推认依据可用且定罪成立
+    -- 3. 单位场景（isUnitOffence = true）三态区分：单位身份不将待核变为否定
+    art287_2Evaluation.expected (mkCase true abnormalOnly .negated .undetermined) =
+      (.undetermined, none, none, false) ∧
+    art287_2Evaluation.expected (mkCase true abnormalOnly .negated .established) =
+      (.established, some .standardVerifiedUpstream1x, some 36, true) ∧
+    art287_2Evaluation.expected (mkCase true abnormalOnly .negated .negated) =
+      (.negated, none, none, false) ∧
+    -- 4. 监管告知后仍帮助 + 无反证 + 综合证据已认定明知：推认依据可用且定罪成立
     art11KnowingDetermination.expected ⟨noticeOnly, .negated, .established⟩ =
       ⟨.established, .negated, .established⟩ ∧
-    art287_2Evaluation.expected (mkCase noticeOnly .negated .established) =
+    art287_2Evaluation.expected (mkCase false noticeOnly .negated .established) =
       (.established, some .standardVerifiedUpstream1x, some 36, false) ∧
-    -- 4. 反证阻断第11条推认但全案未否定明知：推认依据为 .negated，定罪状态保持 .undetermined 而非 .negated
+    -- 5. 反证阻断第11条推认但全案未否定明知：个人与单位均保持 .undetermined 而非 .negated
     art11KnowingDetermination.expected ⟨fun _ => .established, .established, .undetermined⟩ =
       ⟨.negated, .established, .undetermined⟩ ∧
-    art287_2Evaluation.expected (mkCase (fun _ => .established) .established .undetermined) =
+    art287_2Evaluation.expected (mkCase false (fun _ => .established) .established .undetermined) =
       (.undetermined, none, none, false) ∧
-    -- 5. 全称：任意帮信事实下，定罪状态三值仅依赖最终综合认定，与推认信号及反证独立切换一致
+    art287_2Evaluation.expected (mkCase true (fun _ => .established) .established .undetermined) =
+      (.undetermined, none, none, false) ∧
+    -- 6. 全称（含任意单位标志 isUnitOffence）：帮助、严重已核且排除显著轻微时，定罪状态恒等于最终综合明知三态
+    (∀ f : Art287_2Facts,
+      art287_2AnyAidModality f = .established →
+      (art12AidSeriousDetermination.expected f.aidThresholds).1 = .established →
+      f.manifestlyMinorNoGreatHarm = .negated →
+      (art287_2Evaluation.expected f).1 = f.knowing.comprehensiveKnowingFinding) ∧
+    -- 7. 全称：任意帮信事实下，定罪状态三值仅依赖最终综合认定，与推认信号及反证独立切换一致
     (∀ (f : Art287_2Facts) (ps : Art11KnowingPresumptionProng → FactStatus) (ce : FactStatus),
       art287_2Evaluation.expected { f with knowing := { f.knowing with
         presumptionStatus := ps, contraryEvidence := ce } } =
       art287_2Evaluation.expected f) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
-          by decide, by decide, by decide, by decide, ?_⟩
-  intro f ps ce
-  rfl
+          by decide, by decide, by decide, by decide, by decide, by decide,
+          by decide, by decide, ?_, ?_⟩
+  · intro f hAid hSer hNotMinor
+    unfold art287_2Evaluation art11KnowingDetermination
+    dsimp only
+    rw [hAid, hSer, hNotMinor]
+    cases f.knowing.comprehensiveKnowingFinding <;> rfl
+  · intro f ps ce
+    rfl
 
 /-! ## 五、辅助路由与枚举列表完备性核验及全部 LegalModel 主辅法源定位编译期锁定 -/
 
