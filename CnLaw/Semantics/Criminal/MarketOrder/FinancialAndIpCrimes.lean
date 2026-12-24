@@ -913,9 +913,9 @@ theorem fundraising_all_tier_boundaries :
     LegalModel.EnumerationMapping trademarkTargetKinds where
   entries := [("商品", [.goods]), ("服务", [.service])]
 
-/-- 法释〔2025〕5号第 3 条第 1 款假冒商品注册商标“情节严重”的单一商标与两种以上注册商标阈值（分）：
-- 单一商品商标：违法所得 `30_000_000` 分（3 万元）或非法经营数额 `50_000_000` 分（5 万元）；
-- 两种以上不同来源商品商标（或二年内再犯）：违法所得 `20_000_000` 分（2 万元）或非法经营数额 `30_000_000` 分（3 万元）。 -/
+/-- 法释〔2025〕5号第 3 条第 1 款假冒商品注册商标“情节严重”的单一商标与两种以上注册商标阈值（分，`1 万元 = 1_000_000 分`）：
+- 单一商品商标：违法所得 `3_000_000` 分（3 万元）或非法经营数额 `5_000_000` 分（5 万元）；
+- 两种以上不同来源商品商标（或二年内再犯）：违法所得 `2_000_000` 分（2 万元）或非法经营数额 `3_000_000` 分（3 万元）。 -/
 @[legal_model] def art213GoodsThresholdsFen : LegalModel ((Nat × Nat) × (Nat × Nat)) :=
   ⟨{ source := ⟨⟨.pending "fashi-2025-5" "最高人民法院、最高人民检察院关于办理侵犯知识产权刑事案件适用法律若干问题的解释", "2025-04-26", 3, "1"⟩,
         "未经注册商标所有人许可，在同一种商品上使用与其注册商标相同的商标，具有下列情形之一的，应当认定为刑法第二百一十三条规定的“情节严重”："⟩
@@ -927,8 +927,8 @@ theorem fundraising_all_tier_boundaries :
         "（二）假冒两种以上注册商标，违法所得数额在二万元以上或者非法经营数额在三万元以上的；"⟩, .relatedProvision, "两种以上商品商标2万/3万元标准。"⟩]
      conclusion := "假冒两种以上商品注册商标的违法所得门槛（2万元）与非法经营额门槛（3万元）均严格低于单一商标（3万元、5万元）。"
      scopeNote := "首对为单一商品商标（违法所得分, 非法经营分），次对为两种以上商品商标（违法所得分, 非法经营分）。"
-     assumptions := ["金额统一折算为人民币整数分。"] },
-   ((30_000_000, 50_000_000), (20_000_000, 30_000_000))⟩
+     assumptions := ["金额统一折算为人民币整数分（1 元 = 100 分，1 万元 = 1_000_000 分）。"] },
+   ((3_000_000, 5_000_000), (2_000_000, 3_000_000))⟩
 
 /-- 假冒注册商标罪（第 213 条 × 法释〔2025〕5号第 3、7 条）核验事实：
 区分商品注册商标与服务注册商标，并按解释第 7 条第 1 款核定“识别不同商品、服务来源”的注册商标种数。 -/
@@ -976,34 +976,34 @@ theorem fundraising_all_tier_boundaries :
      let mixedReduced := (atLeastStatus 2 c.distinctSourceTotalMarkCount).or c.recidivismWithinTwoYears
      let goodsSerious :=
        (c.sameTargetUsed .goods).and
+         ((atLeastStatus 3_000_000 c.goodsIllegalGainFen).or
+           ((atLeastStatus 5_000_000 c.goodsIllegalBusinessFen).or
+             (goodsReduced.and ((atLeastStatus 2_000_000 c.goodsIllegalGainFen).or
+               (atLeastStatus 3_000_000 c.goodsIllegalBusinessFen)))))
+     let serviceSerious :=
+       (c.sameTargetUsed .service).and
+         ((atLeastStatus 5_000_000 c.serviceIllegalGainFen).or
+           (serviceReduced.and (atLeastStatus 3_000_000 c.serviceIllegalGainFen)))
+     let combinedGain := c.goodsIllegalGainFen + c.serviceIllegalGainFen
+     let mixedSerious :=
+       ((c.sameTargetUsed .goods).and (c.sameTargetUsed .service)).and
+         ((atLeastStatus 5_000_000 combinedGain).or
+           (mixedReduced.and (atLeastStatus 3_000_000 combinedGain)))
+     let anySerious := goodsSerious.or (serviceSerious.or mixedSerious)
+     let goodsEsp :=
+       (c.sameTargetUsed .goods).and
          ((atLeastStatus 30_000_000 c.goodsIllegalGainFen).or
            ((atLeastStatus 50_000_000 c.goodsIllegalBusinessFen).or
              (goodsReduced.and ((atLeastStatus 20_000_000 c.goodsIllegalGainFen).or
                (atLeastStatus 30_000_000 c.goodsIllegalBusinessFen)))))
-     let serviceSerious :=
+     let serviceEsp :=
        (c.sameTargetUsed .service).and
          ((atLeastStatus 50_000_000 c.serviceIllegalGainFen).or
            (serviceReduced.and (atLeastStatus 30_000_000 c.serviceIllegalGainFen)))
-     let combinedGain := c.goodsIllegalGainFen + c.serviceIllegalGainFen
-     let mixedSerious :=
+     let mixedEsp :=
        ((c.sameTargetUsed .goods).and (c.sameTargetUsed .service)).and
          ((atLeastStatus 50_000_000 combinedGain).or
            (mixedReduced.and (atLeastStatus 30_000_000 combinedGain)))
-     let anySerious := goodsSerious.or (serviceSerious.or mixedSerious)
-     let goodsEsp :=
-       (c.sameTargetUsed .goods).and
-         ((atLeastStatus 300_000_000 c.goodsIllegalGainFen).or
-           ((atLeastStatus 500_000_000 c.goodsIllegalBusinessFen).or
-             (goodsReduced.and ((atLeastStatus 200_000_000 c.goodsIllegalGainFen).or
-               (atLeastStatus 300_000_000 c.goodsIllegalBusinessFen)))))
-     let serviceEsp :=
-       (c.sameTargetUsed .service).and
-         ((atLeastStatus 500_000_000 c.serviceIllegalGainFen).or
-           (serviceReduced.and (atLeastStatus 300_000_000 c.serviceIllegalGainFen)))
-     let mixedEsp :=
-       ((c.sameTargetUsed .goods).and (c.sameTargetUsed .service)).and
-         ((atLeastStatus 500_000_000 combinedGain).or
-           (mixedReduced.and (atLeastStatus 300_000_000 combinedGain)))
      let anyEsp := goodsEsp.or (serviceEsp.or mixedEsp)
      let liab := authAndSameMark.and anySerious
      match liab with
@@ -1026,45 +1026,47 @@ theorem art213_twoMarks_strictly_dominates_singleMark :
       distinctSourceTotalMarkCount := 1
       recidivismWithinTwoYears := .negated
       goodsIllegalGainFen := 0
-      goodsIllegalBusinessFen := 30_000_000
+      goodsIllegalBusinessFen := 3_000_000
       serviceIllegalGainFen := 0
     }
     art213GoodsThresholdsFen.expected.2.1 < art213GoodsThresholdsFen.expected.1.1 ∧
     art213GoodsThresholdsFen.expected.2.2 < art213GoodsThresholdsFen.expected.1.2 ∧
-    -- 非法经营额 3 万元（30_000_000 分）：单一商标（含虽多标但同源即 distinctSourceGoodsMarkCount = 1）不构罪，两种不同来源商标构罪
+    -- 非法经营额 3 万元（3_000_000 分）：单一商标（含虽多标但同源即 distinctSourceGoodsMarkCount = 1）不构罪，两种不同来源商标构罪
     art213Sentencing.expected base = (.negated, none) ∧
     art213Sentencing.expected { base with distinctSourceGoodsMarkCount := 2, distinctSourceTotalMarkCount := 2 } =
       (.established, some .upToThreeYears) ∧
-    -- 单一商品商标 ±1 分入罪与 10 倍升档边界（3万/5万 与 30万/50万）
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 49_999_999 } = (.negated, none) ∧
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 50_000_000 } = (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 29_999_999 } = (.negated, none) ∧
+    -- 单一商品商标 ±1 分入罪与 10 倍升档边界（3万/5万 与 30万/50万；含 3.5万元 = 3_500_000 分正例回归）
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 4_999_999 } = (.negated, none) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 5_000_000 } = (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 2_999_999 } = (.negated, none) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 3_000_000 } =
+      (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 3_500_000 } =
+      (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 49_999_999 } = (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 50_000_000 } = (.established, some .threeToTenYears) ∧
+    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 29_999_999 } =
+      (.established, some .upToThreeYears) ∧
     art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 30_000_000 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 499_999_999 } = (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 500_000_000 } = (.established, some .threeToTenYears) ∧
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 299_999_999 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { base with goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 300_000_000 } =
       (.established, some .threeToTenYears) ∧
     -- 两种不同来源商品商标 ±1 分入罪与 10 倍升档边界（2万/3万 与 20万/30万）
+    art213Sentencing.expected { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 2_999_999 } =
+      (.negated, none) ∧
+    art213Sentencing.expected
+      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 1_999_999 } =
+      (.negated, none) ∧
+    art213Sentencing.expected
+      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 2_000_000 } =
+      (.established, some .upToThreeYears) ∧
     art213Sentencing.expected { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 29_999_999 } =
-      (.negated, none) ∧
-    art213Sentencing.expected
-      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 19_999_999 } =
-      (.negated, none) ∧
-    art213Sentencing.expected
-      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 20_000_000 } =
       (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 299_999_999 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 300_000_000 } =
+    art213Sentencing.expected { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 30_000_000 } =
       (.established, some .threeToTenYears) ∧
     art213Sentencing.expected
-      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 199_999_999 } =
+      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 19_999_999 } =
       (.established, some .upToThreeYears) ∧
     art213Sentencing.expected
-      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 200_000_000 } =
+      { base with distinctSourceGoodsMarkCount := 2, goodsIllegalBusinessFen := 0, goodsIllegalGainFen := 20_000_000 } =
       (.established, some .threeToTenYears) := by
   decide
 
@@ -1088,51 +1090,51 @@ theorem art213_service_and_mixed_boundaries :
       distinctSourceGoodsMarkCount := 1
       distinctSourceServiceMarkCount := 1
       distinctSourceTotalMarkCount := 2
-      goodsIllegalGainFen := 15_000_000
-      serviceIllegalGainFen := 14_999_999
+      goodsIllegalGainFen := 1_500_000
+      serviceIllegalGainFen := 1_499_999
     }
-    -- 单一服务商标：5万元（50_000_000分）入罪，50万元（500_000_000分）十倍升档
-    art213Sentencing.expected { svc with serviceIllegalGainFen := 49_999_999 } = (.negated, none) ∧
-    art213Sentencing.expected { svc with serviceIllegalGainFen := 50_000_000 } = (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { svc with serviceIllegalGainFen := 499_999_999 } = (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { svc with serviceIllegalGainFen := 500_000_000 } = (.established, some .threeToTenYears) ∧
+    -- 单一服务商标：5万元（5_000_000分）入罪，50万元（50_000_000分）十倍升档
+    art213Sentencing.expected { svc with serviceIllegalGainFen := 4_999_999 } = (.negated, none) ∧
+    art213Sentencing.expected { svc with serviceIllegalGainFen := 5_000_000 } = (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { svc with serviceIllegalGainFen := 49_999_999 } = (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { svc with serviceIllegalGainFen := 50_000_000 } = (.established, some .threeToTenYears) ∧
     -- 两种不同来源服务商标（或二年内再犯）：3万元入罪，30万元十倍升档
-    art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 29_999_999 } =
+    art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 2_999_999 } =
       (.negated, none) ∧
+    art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 3_000_000 } =
+      (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 29_999_999 } =
+      (.established, some .upToThreeYears) ∧
     art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 30_000_000 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 299_999_999 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { svc with distinctSourceServiceMarkCount := 2, serviceIllegalGainFen := 300_000_000 } =
       (.established, some .threeToTenYears) ∧
-    -- 商品+服务混合累计（第3款）：商品获利 15_000_000 + 服务获利 15_000_000 = 30_000_000（跨类两种来源商标）入罪，十倍升档
+    -- 商品+服务混合累计（第3款）：商品获利 1_500_000 + 服务获利 1_500_000 = 3_000_000（跨类两种来源商标）入罪，十倍升档
     art213Sentencing.expected mix = (.negated, none) ∧
-    art213Sentencing.expected { mix with serviceIllegalGainFen := 15_000_000 } = (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected { mix with serviceIllegalGainFen := 1_500_000 } = (.established, some .upToThreeYears) ∧
+    art213Sentencing.expected
+      { mix with distinctSourceTotalMarkCount := 1, goodsIllegalGainFen := 2_000_000, serviceIllegalGainFen := 2_999_999 } =
+      (.negated, none) ∧
+    art213Sentencing.expected
+      { mix with distinctSourceTotalMarkCount := 1, goodsIllegalGainFen := 2_000_000, serviceIllegalGainFen := 3_000_000 } =
+      (.established, some .upToThreeYears) ∧
     art213Sentencing.expected
       { mix with distinctSourceTotalMarkCount := 1, goodsIllegalGainFen := 20_000_000, serviceIllegalGainFen := 29_999_999 } =
-      (.negated, none) ∧
+      (.established, some .upToThreeYears) ∧
     art213Sentencing.expected
       { mix with distinctSourceTotalMarkCount := 1, goodsIllegalGainFen := 20_000_000, serviceIllegalGainFen := 30_000_000 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected
-      { mix with distinctSourceTotalMarkCount := 1, goodsIllegalGainFen := 200_000_000, serviceIllegalGainFen := 299_999_999 } =
-      (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected
-      { mix with distinctSourceTotalMarkCount := 1, goodsIllegalGainFen := 200_000_000, serviceIllegalGainFen := 300_000_000 } =
       (.established, some .threeToTenYears) ∧
-    art213Sentencing.expected { mix with goodsIllegalGainFen := 150_000_000, serviceIllegalGainFen := 149_999_999 } =
+    art213Sentencing.expected { mix with goodsIllegalGainFen := 15_000_000, serviceIllegalGainFen := 14_999_999 } =
       (.established, some .upToThreeYears) ∧
-    art213Sentencing.expected { mix with goodsIllegalGainFen := 150_000_000, serviceIllegalGainFen := 150_000_000 } =
+    art213Sentencing.expected { mix with goodsIllegalGainFen := 15_000_000, serviceIllegalGainFen := 15_000_000 } =
       (.established, some .threeToTenYears) ∧
     art213Sentencing.expected
       { mix with
-        goodsIllegalGainFen := 150_000_000
-        serviceIllegalGainFen := 150_000_000
+        goodsIllegalGainFen := 15_000_000
+        serviceIllegalGainFen := 15_000_000
         recidivismWithinTwoYears := .undetermined
         distinctSourceTotalMarkCount := 1
-        goodsIllegalBusinessFen := 50_000_000 } = (.established, none) ∧
+        goodsIllegalBusinessFen := 5_000_000 } = (.established, none) ∧
     art213Sentencing.expected
-      { mix with withoutOwnerPermission := .undetermined, serviceIllegalGainFen := 15_000_000 } =
+      { mix with withoutOwnerPermission := .undetermined, serviceIllegalGainFen := 1_500_000 } =
       (.undetermined, none) := by
   decide
 
@@ -1148,10 +1150,10 @@ theorem art213_service_and_mixed_boundaries :
 
 /-- 刑法第 214 条 × 法释〔2025〕5号第 5 条第 1、2 款定罪量刑模型：
 - 第一档（`≤ 36` 个月）：
-  - 一般情形：违法所得 `≥ 3万元`（`30_000_000` 分），或销售金额 `≥ 5万元`（`50_000_000` 分），
-    或尚未销售货值金额 / 已销金额与未销货值合计达到销售金额标准 **3 倍**以上（`15万元` = `150_000_000` 分）；
-  - 二年内再犯：违法所得 `≥ 2万元`（`20_000_000` 分），或销售金额 `≥ 3万元`（`30_000_000` 分），
-    或未销货值 / 已销与未销合计达到 **3 倍**以上（`9万元` = `90_000_000` 分）；
+  - 一般情形：违法所得 `≥ 3万元`（`3_000_000` 分），或销售金额 `≥ 5万元`（`5_000_000` 分），
+    或尚未销售货值金额 / 已销金额与未销货值合计达到销售金额标准 **3 倍**以上（`15万元` = `15_000_000` 分）；
+  - 二年内再犯：违法所得 `≥ 2万元`（`2_000_000` 分），或销售金额 `≥ 3万元`（`3_000_000` 分），
+    或未销货值 / 已销与未销合计达到 **3 倍**以上（`9万元` = `9_000_000` 分）；
 - 第二档（`36—120` 个月）：上述相应标准 **10 倍**以上（`30万`/`50万`/`150万元`，再犯 `20万`/`30万`/`90万元`）。 -/
 @[legal_model] def art214Sentencing :
     LegalModel (Art214CounterfeitSaleCase → FactStatus × Option IpCustodialTier) :=
@@ -1179,19 +1181,19 @@ theorem art213_service_and_mixed_boundaries :
      let base := c.sellsOrHoldsForSaleCounterfeitGoods.and c.knowsCounterfeitTrademark
      let totalValue := c.salesAmountFen + c.unsoldGoodsValueFen
      let stdTier1 :=
+       (atLeastStatus 3_000_000 c.illegalGainFen).or
+         ((atLeastStatus 5_000_000 c.salesAmountFen).or (atLeastStatus 15_000_000 totalValue))
+     let recTier1 :=
+       c.recidivismWithinTwoYears.and
+         ((atLeastStatus 2_000_000 c.illegalGainFen).or
+           ((atLeastStatus 3_000_000 c.salesAmountFen).or (atLeastStatus 9_000_000 totalValue)))
+     let stdTier2 :=
        (atLeastStatus 30_000_000 c.illegalGainFen).or
          ((atLeastStatus 50_000_000 c.salesAmountFen).or (atLeastStatus 150_000_000 totalValue))
-     let recTier1 :=
+     let recTier2 :=
        c.recidivismWithinTwoYears.and
          ((atLeastStatus 20_000_000 c.illegalGainFen).or
            ((atLeastStatus 30_000_000 c.salesAmountFen).or (atLeastStatus 90_000_000 totalValue)))
-     let stdTier2 :=
-       (atLeastStatus 300_000_000 c.illegalGainFen).or
-         ((atLeastStatus 500_000_000 c.salesAmountFen).or (atLeastStatus 1_500_000_000 totalValue))
-     let recTier2 :=
-       c.recidivismWithinTwoYears.and
-         ((atLeastStatus 200_000_000 c.illegalGainFen).or
-           ((atLeastStatus 300_000_000 c.salesAmountFen).or (atLeastStatus 900_000_000 totalValue)))
      let liab := base.and (stdTier1.or recTier1)
      let huge := stdTier2.or recTier2
      match liab with
@@ -1207,11 +1209,11 @@ theorem art214Sentencing_iff (c : Art214CounterfeitSaleCase) :
     (art214Sentencing.expected c).1 = .established ↔
       c.sellsOrHoldsForSaleCounterfeitGoods = .established ∧
       c.knowsCounterfeitTrademark = .established ∧
-      (30_000_000 ≤ c.illegalGainFen ∨ 50_000_000 ≤ c.salesAmountFen ∨
-        150_000_000 ≤ c.salesAmountFen + c.unsoldGoodsValueFen ∨
+      (3_000_000 ≤ c.illegalGainFen ∨ 5_000_000 ≤ c.salesAmountFen ∨
+        15_000_000 ≤ c.salesAmountFen + c.unsoldGoodsValueFen ∨
         (c.recidivismWithinTwoYears = .established ∧
-          (20_000_000 ≤ c.illegalGainFen ∨ 30_000_000 ≤ c.salesAmountFen ∨
-            90_000_000 ≤ c.salesAmountFen + c.unsoldGoodsValueFen))) := by
+          (2_000_000 ≤ c.illegalGainFen ∨ 3_000_000 ≤ c.salesAmountFen ∨
+            9_000_000 ≤ c.salesAmountFen + c.unsoldGoodsValueFen))) := by
   simp only [art214Sentencing, layered_fst]
   simp [FactStatus.and_eq_established_iff, either, (atLeastStatus_iff _ _).1]
   grind
@@ -1228,39 +1230,39 @@ theorem art214_unsold_threefold_and_tenfold_boundaries :
     }
     let cr : Art214CounterfeitSaleCase := { c0 with recidivismWithinTwoYears := .established }
     -- 一般情形：3万违法所得、5万销售金额、15万（3倍）未销/合计货值 ±1 分入罪边界
-    art214Sentencing.expected { c0 with illegalGainFen := 29_999_999 } = (.negated, none) ∧
-    art214Sentencing.expected { c0 with illegalGainFen := 30_000_000 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { c0 with salesAmountFen := 49_999_999 } = (.negated, none) ∧
-    art214Sentencing.expected { c0 with salesAmountFen := 50_000_000 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 149_999_999 } = (.negated, none) ∧
-    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 150_000_000 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { c0 with salesAmountFen := 40_000_000, unsoldGoodsValueFen := 109_999_999 } =
+    art214Sentencing.expected { c0 with illegalGainFen := 2_999_999 } = (.negated, none) ∧
+    art214Sentencing.expected { c0 with illegalGainFen := 3_000_000 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { c0 with salesAmountFen := 4_999_999 } = (.negated, none) ∧
+    art214Sentencing.expected { c0 with salesAmountFen := 5_000_000 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 14_999_999 } = (.negated, none) ∧
+    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 15_000_000 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { c0 with salesAmountFen := 4_000_000, unsoldGoodsValueFen := 10_999_999 } =
       (.negated, none) ∧
-    art214Sentencing.expected { c0 with salesAmountFen := 40_000_000, unsoldGoodsValueFen := 110_000_000 } =
+    art214Sentencing.expected { c0 with salesAmountFen := 4_000_000, unsoldGoodsValueFen := 11_000_000 } =
       (.established, some .upToThreeYears) ∧
     -- 一般情形 10 倍升档：30万违法所得、50万销售金额、150万未销/合计货值 ±1 分边界
-    art214Sentencing.expected { c0 with illegalGainFen := 299_999_999 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { c0 with illegalGainFen := 300_000_000 } = (.established, some .threeToTenYears) ∧
-    art214Sentencing.expected { c0 with salesAmountFen := 499_999_999 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { c0 with salesAmountFen := 500_000_000 } = (.established, some .threeToTenYears) ∧
-    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 1_499_999_999 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 1_500_000_000 } = (.established, some .threeToTenYears) ∧
+    art214Sentencing.expected { c0 with illegalGainFen := 29_999_999 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { c0 with illegalGainFen := 30_000_000 } = (.established, some .threeToTenYears) ∧
+    art214Sentencing.expected { c0 with salesAmountFen := 49_999_999 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { c0 with salesAmountFen := 50_000_000 } = (.established, some .threeToTenYears) ∧
+    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 149_999_999 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { c0 with unsoldGoodsValueFen := 150_000_000 } = (.established, some .threeToTenYears) ∧
     -- 二年内再犯：2万违法所得、3万销售金额、9万（3倍）未销货值及其 10 倍（20万、30万、90万）±1 分边界
-    art214Sentencing.expected { cr with illegalGainFen := 19_999_999 } = (.negated, none) ∧
-    art214Sentencing.expected { cr with illegalGainFen := 20_000_000 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { cr with salesAmountFen := 29_999_999 } = (.negated, none) ∧
-    art214Sentencing.expected { cr with salesAmountFen := 30_000_000 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { cr with unsoldGoodsValueFen := 89_999_999 } = (.negated, none) ∧
-    art214Sentencing.expected { cr with unsoldGoodsValueFen := 90_000_000 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { cr with illegalGainFen := 199_999_999 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { cr with illegalGainFen := 200_000_000 } = (.established, some .threeToTenYears) ∧
-    art214Sentencing.expected { cr with salesAmountFen := 299_999_999 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { cr with salesAmountFen := 300_000_000 } = (.established, some .threeToTenYears) ∧
-    art214Sentencing.expected { cr with unsoldGoodsValueFen := 899_999_999 } = (.established, some .upToThreeYears) ∧
-    art214Sentencing.expected { cr with unsoldGoodsValueFen := 900_000_000 } = (.established, some .threeToTenYears) ∧
-    art214Sentencing.expected { c0 with illegalGainFen := 200_000_000, recidivismWithinTwoYears := .undetermined } =
+    art214Sentencing.expected { cr with illegalGainFen := 1_999_999 } = (.negated, none) ∧
+    art214Sentencing.expected { cr with illegalGainFen := 2_000_000 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { cr with salesAmountFen := 2_999_999 } = (.negated, none) ∧
+    art214Sentencing.expected { cr with salesAmountFen := 3_000_000 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { cr with unsoldGoodsValueFen := 8_999_999 } = (.negated, none) ∧
+    art214Sentencing.expected { cr with unsoldGoodsValueFen := 9_000_000 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { cr with illegalGainFen := 19_999_999 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { cr with illegalGainFen := 20_000_000 } = (.established, some .threeToTenYears) ∧
+    art214Sentencing.expected { cr with salesAmountFen := 29_999_999 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { cr with salesAmountFen := 30_000_000 } = (.established, some .threeToTenYears) ∧
+    art214Sentencing.expected { cr with unsoldGoodsValueFen := 89_999_999 } = (.established, some .upToThreeYears) ∧
+    art214Sentencing.expected { cr with unsoldGoodsValueFen := 90_000_000 } = (.established, some .threeToTenYears) ∧
+    art214Sentencing.expected { c0 with illegalGainFen := 20_000_000, recidivismWithinTwoYears := .undetermined } =
       (.established, none) ∧
-    art214Sentencing.expected { c0 with illegalGainFen := 30_000_000, knowsCounterfeitTrademark := .undetermined } =
+    art214Sentencing.expected { c0 with illegalGainFen := 3_000_000, knowsCounterfeitTrademark := .undetermined } =
       (.undetermined, none) := by
   dsimp only
   and_intros <;> decide
@@ -1278,8 +1280,8 @@ theorem art214_unsold_threefold_and_tenfold_boundaries :
 
 /-- 刑法第 215 条 × 法释〔2025〕5号第 6 条第 1、2 款定罪量刑模型：
 - 第一档“情节严重”（`≤ 36` 个月）：
-  - 单一商标：标识 `≥ 10_000` 件，或违法所得 `≥ 2万元`（`20_000_000` 分），或非法经营额 `≥ 3万元`（`30_000_000` 分）；
-  - 两种以上不同来源商标或二年内再犯：标识 `≥ 5_000` 件，或违法所得 `≥ 1万元`（`10_000_000` 分），或非法经营额 `≥ 2万元`（`20_000_000` 分）；
+  - 单一商标：标识 `≥ 10_000` 件，或违法所得 `≥ 2万元`（`2_000_000` 分），或非法经营额 `≥ 3万元`（`3_000_000` 分）；
+  - 两种以上不同来源商标或二年内再犯：标识 `≥ 5_000` 件，或违法所得 `≥ 1万元`（`1_000_000` 分），或非法经营额 `≥ 2万元`（`2_000_000` 分）；
   - 销售他人非法制造的注册商标标识尚未销售或部分销售的，未销或合计标识件数达上述标准 **3 倍**以上（`30_000` 件或 `15_000` 件）；
 - 第二档“情节特别严重”（`36—120` 个月）：法释〔2025〕5号第 6 条第 2 款明定为前款相应标准的 **五倍以上**（`5×`，区别于第 213、214、217、219 条的十倍）。 -/
 @[legal_model] def art215Sentencing :
@@ -1306,25 +1308,25 @@ theorem art214_unsold_threefold_and_tenfold_boundaries :
      let totalOthersBadges := c.completedOrSoldBadgeCount + c.unsoldOthersBadgeCount
      let stdTier1 :=
        (atLeastStatus 10_000 c.completedOrSoldBadgeCount).or
-         ((atLeastStatus 20_000_000 c.illegalGainFen).or
-           ((atLeastStatus 30_000_000 c.illegalBusinessFen).or
+         ((atLeastStatus 2_000_000 c.illegalGainFen).or
+           ((atLeastStatus 3_000_000 c.illegalBusinessFen).or
              (c.sellingOthersIllegalBadges.and (atLeastStatus 30_000 totalOthersBadges))))
      let redTier1 :=
        reduced.and
          ((atLeastStatus 5_000 c.completedOrSoldBadgeCount).or
-           ((atLeastStatus 10_000_000 c.illegalGainFen).or
-             ((atLeastStatus 20_000_000 c.illegalBusinessFen).or
+           ((atLeastStatus 1_000_000 c.illegalGainFen).or
+             ((atLeastStatus 2_000_000 c.illegalBusinessFen).or
                (c.sellingOthersIllegalBadges.and (atLeastStatus 15_000 totalOthersBadges)))))
      let stdTier2 :=
        (atLeastStatus 50_000 c.completedOrSoldBadgeCount).or
-         ((atLeastStatus 100_000_000 c.illegalGainFen).or
-           ((atLeastStatus 150_000_000 c.illegalBusinessFen).or
+         ((atLeastStatus 10_000_000 c.illegalGainFen).or
+           ((atLeastStatus 15_000_000 c.illegalBusinessFen).or
              (c.sellingOthersIllegalBadges.and (atLeastStatus 150_000 totalOthersBadges))))
      let redTier2 :=
        reduced.and
          ((atLeastStatus 25_000 c.completedOrSoldBadgeCount).or
-           ((atLeastStatus 50_000_000 c.illegalGainFen).or
-             ((atLeastStatus 100_000_000 c.illegalBusinessFen).or
+           ((atLeastStatus 5_000_000 c.illegalGainFen).or
+             ((atLeastStatus 10_000_000 c.illegalBusinessFen).or
                (c.sellingOthersIllegalBadges.and (atLeastStatus 75_000 totalOthersBadges)))))
      let liab := c.manufacturesOrSellsIllegalBadges.and (stdTier1.or redTier1)
      let esp := stdTier2.or redTier2
@@ -1355,14 +1357,14 @@ theorem art215_fivefold_and_badge_boundaries :
     art215Sentencing.expected { c0 with completedOrSoldBadgeCount := 10_000 } = (.established, some .upToThreeYears) ∧
     art215Sentencing.expected { c0 with completedOrSoldBadgeCount := 49_999 } = (.established, some .upToThreeYears) ∧
     art215Sentencing.expected { c0 with completedOrSoldBadgeCount := 50_000 } = (.established, some .threeToTenYears) ∧
-    art215Sentencing.expected { c0 with illegalGainFen := 19_999_999 } = (.negated, none) ∧
-    art215Sentencing.expected { c0 with illegalGainFen := 20_000_000 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { c0 with illegalGainFen := 99_999_999 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { c0 with illegalGainFen := 100_000_000 } = (.established, some .threeToTenYears) ∧
-    art215Sentencing.expected { c0 with illegalBusinessFen := 29_999_999 } = (.negated, none) ∧
-    art215Sentencing.expected { c0 with illegalBusinessFen := 30_000_000 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { c0 with illegalBusinessFen := 149_999_999 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { c0 with illegalBusinessFen := 150_000_000 } = (.established, some .threeToTenYears) ∧
+    art215Sentencing.expected { c0 with illegalGainFen := 1_999_999 } = (.negated, none) ∧
+    art215Sentencing.expected { c0 with illegalGainFen := 2_000_000 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { c0 with illegalGainFen := 9_999_999 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { c0 with illegalGainFen := 10_000_000 } = (.established, some .threeToTenYears) ∧
+    art215Sentencing.expected { c0 with illegalBusinessFen := 2_999_999 } = (.negated, none) ∧
+    art215Sentencing.expected { c0 with illegalBusinessFen := 3_000_000 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { c0 with illegalBusinessFen := 14_999_999 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { c0 with illegalBusinessFen := 15_000_000 } = (.established, some .threeToTenYears) ∧
     -- 销售他人非法制造标识 3倍未销（30_000件）及 5×3倍（150_000件）±1 边界
     art215Sentencing.expected { c0 with sellingOthersIllegalBadges := .established, unsoldOthersBadgeCount := 29_999 } =
       (.negated, none) ∧
@@ -1377,14 +1379,14 @@ theorem art215_fivefold_and_badge_boundaries :
     art215Sentencing.expected { cm with completedOrSoldBadgeCount := 5_000 } = (.established, some .upToThreeYears) ∧
     art215Sentencing.expected { cm with completedOrSoldBadgeCount := 24_999 } = (.established, some .upToThreeYears) ∧
     art215Sentencing.expected { cm with completedOrSoldBadgeCount := 25_000 } = (.established, some .threeToTenYears) ∧
-    art215Sentencing.expected { cm with illegalGainFen := 9_999_999 } = (.negated, none) ∧
-    art215Sentencing.expected { cm with illegalGainFen := 10_000_000 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { cm with illegalGainFen := 49_999_999 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { cm with illegalGainFen := 50_000_000 } = (.established, some .threeToTenYears) ∧
-    art215Sentencing.expected { cm with illegalBusinessFen := 19_999_999 } = (.negated, none) ∧
-    art215Sentencing.expected { cm with illegalBusinessFen := 20_000_000 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { cm with illegalBusinessFen := 99_999_999 } = (.established, some .upToThreeYears) ∧
-    art215Sentencing.expected { cm with illegalBusinessFen := 100_000_000 } = (.established, some .threeToTenYears) ∧
+    art215Sentencing.expected { cm with illegalGainFen := 999_999 } = (.negated, none) ∧
+    art215Sentencing.expected { cm with illegalGainFen := 1_000_000 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { cm with illegalGainFen := 4_999_999 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { cm with illegalGainFen := 5_000_000 } = (.established, some .threeToTenYears) ∧
+    art215Sentencing.expected { cm with illegalBusinessFen := 1_999_999 } = (.negated, none) ∧
+    art215Sentencing.expected { cm with illegalBusinessFen := 2_000_000 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { cm with illegalBusinessFen := 9_999_999 } = (.established, some .upToThreeYears) ∧
+    art215Sentencing.expected { cm with illegalBusinessFen := 10_000_000 } = (.established, some .threeToTenYears) ∧
     art215Sentencing.expected { cm with sellingOthersIllegalBadges := .established, unsoldOthersBadgeCount := 14_999 } =
       (.negated, none) ∧
     art215Sentencing.expected { cm with sellingOthersIllegalBadges := .established, unsoldOthersBadgeCount := 15_000 } =
@@ -1464,9 +1466,9 @@ theorem art215_fivefold_and_badge_boundaries :
 
 /-- 刑法第 217 条 × 法释〔2025〕5号第 13 条第 1—3 款定罪量刑模型：
 - 第一档（`≤ 36` 个月）：
-  - 违法所得 `≥ 3万元`（`30_000_000` 分）；或
-  - 非法经营额 `≥ 5万元`（`50_000_000` 分）；或
-  - 二年内因第 217、218 条受罚后再犯，违法所得 `≥ 2万元`（`20_000_000` 分）或非法经营额 `≥ 3万元`（`30_000_000` 分）；或
+  - 违法所得 `≥ 3万元`（`3_000_000` 分）；或
+  - 非法经营额 `≥ 5万元`（`5_000_000` 分）；或
+  - 二年内因第 217、218 条受罚后再犯，违法所得 `≥ 2万元`（`2_000_000` 分）或非法经营额 `≥ 3万元`（`3_000_000` 分）；或
   - 复制发行复制件合计 `≥ 500` 份（张）；或
   - 信息网络传播作品/制品/表演 `≥ 500` 件（部），或下载 `≥ 10_000` 次，或点击 `≥ 100_000` 次，或会员制注册会员 `≥ 1_000` 人；
   （注：解释第 13 条第 2 款明知他人犯罪而提供避开/破坏技术措施装置部件或服务的，仅按违法所得或非法经营额核定标准）；
@@ -1504,20 +1506,20 @@ theorem art215_fivefold_and_badge_boundaries :
                ((c.infringingAct .makeOrSellCounterfeitSignedArt).or
                  (c.infringingAct .circumventOrDestroyTechnicalMeasures)))))
      let monetaryTier1 :=
-       (atLeastStatus 30_000_000 c.illegalGainFen).or
-         ((atLeastStatus 50_000_000 c.illegalBusinessFen).or
+       (atLeastStatus 3_000_000 c.illegalGainFen).or
+         ((atLeastStatus 5_000_000 c.illegalBusinessFen).or
            (c.recidivismWithinTwoYears.and
-             ((atLeastStatus 20_000_000 c.illegalGainFen).or (atLeastStatus 30_000_000 c.illegalBusinessFen))))
+             ((atLeastStatus 2_000_000 c.illegalGainFen).or (atLeastStatus 3_000_000 c.illegalBusinessFen))))
      let quantityTier1 :=
        (atLeastStatus 500 c.reproducedCopyCount).or
          ((atLeastStatus 500 c.networkWorkCount).or
            ((atLeastStatus 10_000 c.downloadCount).or
              ((atLeastStatus 100_000 c.clickCount).or (atLeastStatus 1_000 c.registeredMemberCount))))
      let monetaryTier2 :=
-       (atLeastStatus 300_000_000 c.illegalGainFen).or
-         ((atLeastStatus 500_000_000 c.illegalBusinessFen).or
+       (atLeastStatus 30_000_000 c.illegalGainFen).or
+         ((atLeastStatus 50_000_000 c.illegalBusinessFen).or
            (c.recidivismWithinTwoYears.and
-             ((atLeastStatus 200_000_000 c.illegalGainFen).or (atLeastStatus 300_000_000 c.illegalBusinessFen))))
+             ((atLeastStatus 20_000_000 c.illegalGainFen).or (atLeastStatus 30_000_000 c.illegalBusinessFen))))
      let quantityTier2 :=
        (atLeastStatus 5_000 c.reproducedCopyCount).or
          ((atLeastStatus 5_000 c.networkWorkCount).or
@@ -1554,29 +1556,29 @@ theorem art217_monetary_and_copy_boundaries :
       registeredMemberCount := 0
     }
     -- 违法所得 3万/30万、非法经营额 5万/50万、再犯 2万/3万 及 20万/30万 ±1 分边界
-    art217Sentencing.expected { c0 with illegalGainFen := 29_999_999 } = (.negated, none) ∧
-    art217Sentencing.expected { c0 with illegalGainFen := 30_000_000 } = (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with illegalGainFen := 299_999_999 } = (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with illegalGainFen := 300_000_000 } = (.established, some .threeToTenYears) ∧
-    art217Sentencing.expected { c0 with illegalBusinessFen := 49_999_999 } = (.negated, none) ∧
-    art217Sentencing.expected { c0 with illegalBusinessFen := 50_000_000 } = (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with illegalBusinessFen := 499_999_999 } = (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with illegalBusinessFen := 500_000_000 } = (.established, some .threeToTenYears) ∧
+    art217Sentencing.expected { c0 with illegalGainFen := 2_999_999 } = (.negated, none) ∧
+    art217Sentencing.expected { c0 with illegalGainFen := 3_000_000 } = (.established, some .upToThreeYears) ∧
+    art217Sentencing.expected { c0 with illegalGainFen := 29_999_999 } = (.established, some .upToThreeYears) ∧
+    art217Sentencing.expected { c0 with illegalGainFen := 30_000_000 } = (.established, some .threeToTenYears) ∧
+    art217Sentencing.expected { c0 with illegalBusinessFen := 4_999_999 } = (.negated, none) ∧
+    art217Sentencing.expected { c0 with illegalBusinessFen := 5_000_000 } = (.established, some .upToThreeYears) ∧
+    art217Sentencing.expected { c0 with illegalBusinessFen := 49_999_999 } = (.established, some .upToThreeYears) ∧
+    art217Sentencing.expected { c0 with illegalBusinessFen := 50_000_000 } = (.established, some .threeToTenYears) ∧
+    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalGainFen := 1_999_999 } =
+      (.negated, none) ∧
+    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalGainFen := 2_000_000 } =
+      (.established, some .upToThreeYears) ∧
     art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalGainFen := 19_999_999 } =
-      (.negated, none) ∧
+      (.established, some .upToThreeYears) ∧
     art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalGainFen := 20_000_000 } =
-      (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalGainFen := 199_999_999 } =
-      (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalGainFen := 200_000_000 } =
       (.established, some .threeToTenYears) ∧
-    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 29_999_999 } =
+    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 2_999_999 } =
       (.negated, none) ∧
+    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 3_000_000 } =
+      (.established, some .upToThreeYears) ∧
+    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 29_999_999 } =
+      (.established, some .upToThreeYears) ∧
     art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 30_000_000 } =
-      (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 299_999_999 } =
-      (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with recidivismWithinTwoYears := .established, illegalBusinessFen := 300_000_000 } =
       (.established, some .threeToTenYears) ∧
     -- 复制件 500/5000、网络传播 500/5000件、下载 1万/10万、点击 10万/100万、会员 1千/1万 ±1 边界
     art217Sentencing.expected { c0 with reproducedCopyCount := 499 } = (.negated, none) ∧
@@ -1611,18 +1613,18 @@ theorem art217_monetary_and_copy_boundaries :
         forProfitPurpose := .negated
         infringingAct := fun _ => .negated
         providesCircumventionDeviceOrService := .established
-        illegalGainFen := 30_000_000 } = (.established, some .upToThreeYears) ∧
+        illegalGainFen := 3_000_000 } = (.established, some .upToThreeYears) ∧
     art217Sentencing.expected
       { c0 with
         forProfitPurpose := .negated
         infringingAct := fun _ => .negated
         providesCircumventionDeviceOrService := .established
-        illegalGainFen := 300_000_000 } = (.established, some .threeToTenYears) ∧
+        illegalGainFen := 30_000_000 } = (.established, some .threeToTenYears) ∧
     art217Sentencing.expected
       { c0 with
         infringingAct := fun | .circumventOrDestroyTechnicalMeasures => .established | _ => .negated
         reproducedCopyCount := 500 } = (.established, some .upToThreeYears) ∧
-    art217Sentencing.expected { c0 with illegalGainFen := 200_000_000, recidivismWithinTwoYears := .undetermined } =
+    art217Sentencing.expected { c0 with illegalGainFen := 20_000_000, recidivismWithinTwoYears := .undetermined } =
       (.established, none) ∧
     art217Sentencing.expected { c0 with reproducedCopyCount := 500, forProfitPurpose := .undetermined } =
       (.undetermined, none) := by
