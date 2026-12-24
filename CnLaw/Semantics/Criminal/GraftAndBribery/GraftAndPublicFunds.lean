@@ -1743,19 +1743,23 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
          rawEvasionToUnit
      f.directPersonalOrPersonalNameUse.or deemedByArt9⟩
 
-/-- 《贪污贿赂解释（二）》第10条“挪用公款数额巨大不退还”核验输入事实。 -/
+/-- 《贪污贿赂解释（二）》第10条“挪用公款数额巨大不退还”核验输入事实：
+`courtElectsNonRecognitionOnExOfficioRecovery` 表征第10条第2句“可以不认定”之司法裁量决定（`.established` 裁量不认定、`.negated` 裁量仍予认定、`.undetermined` 裁量未决）。 -/
 @[legal_model] structure Art10HugeUnreturnedFacts where
   pathway : Art384MisappropriationPathway
   amountFen : Nat
   cannotReturnBeforeProsecutionObjective : FactStatus
   recoveredExOfficioBeforeProsecution : FactStatus
+  courtElectsNonRecognitionOnExOfficioRecovery : FactStatus
 
-/-- 《贪污贿赂解释（二）》第10条联读《法释〔2016〕9号》第5、6条“挪用公款数额巨大不退还”及依职权追回阻断模型：
+/-- 《贪污贿赂解释（二）》第10条联读《法释〔2016〕9号》第5、6条“挪用公款数额巨大不退还”及依职权追回裁量不认定模型：
 返回 `("挪用公款数额巨大不退还"成立状态, 量刑须区分依职权追回与被告人自行退还标记)`：
 1. 首先须达对应通道“数额巨大”门槛（进行非法活动 `300_000_000` 分 = 300万元；进行营利活动或超三月未还 `500_000_000` 分 = 500万元）；未达数额巨大恒返回 `(.negated, false)`；
-2. 达数额巨大且因客观原因在提起公诉前不能退还：
-   - 若提起公诉前办案机关**未**依职权将公款追回（`recoveredExOfficioBeforeProsecution = .negated`） → 认定“挪用公款数额巨大不退还” `(.established, false)`（升入十年以上或无期徒刑档）；
-   - 若提起公诉前办案机关**依照职权将公款追回**（`recoveredExOfficioBeforeProsecution = .established`） → 依第10条第2句排除认定“挪用公款数额巨大不退还” `(.negated, true)`（阻断十年以上／无期档，同时标记 `true` 提示量刑须考虑与被告人自己退还的区别）。 -/
+2. 达数额巨大时，先核验“因客观原因在提起公诉前不能退还”：否定返回 `(.negated, false)`，待核恒保持 `(.undetermined, false)`（不得在前提待核时径行输出否定）；
+3. 达数额巨大且客观不能退还已确证：
+   - 提起公诉前办案机关**未**依职权追回（`.negated`） → 应当认定 `(.established, false)`；
+   - 是否依职权追回待核（`.undetermined`） → 保持待核 `(.undetermined, false)`；
+   - 提起公诉前办案机关**依照职权将公款追回**（`.established`） → 依第10条第2句“可以不认定”，置区分标记 `true` 并依 `courtElectsNonRecognitionOnExOfficioRecovery` 区分裁量不认定（`(.negated, true)`）、裁量仍认定（`(.established, true)`）与裁量未决（`(.undetermined, true)`）。 -/
 @[legal_model] def art10HugeUnreturnedStatus :
     LegalModel (Art10HugeUnreturnedFacts → FactStatus × Bool) :=
   ⟨{ source := ⟨⟨.pending "fashi_2026_graft_ii" "最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）",
@@ -1773,10 +1777,10 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
        ⟨art384MisappropriationPathways.reading.source, .relatedProvision,
         "刑法第384条第1款‘挪用公款数额巨大不退还的，处十年以上有期徒刑或者无期徒刑’。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "‘挪用公款数额巨大不退还’以300万元（非法活动）或500万元（营利／超三月未还）为数额前提，以提起公诉前因客观原因不能退还且未被办案机关依职权追回为实质条件；依职权诉前追回的阻断升入十年以上或无期档，但量刑须与自行退还相区分。"
-     scopeNote := "有能力退还而拒不退还或携挪用公款潜逃（主观转化为非法占有目的）的，依司法解释转按第382、383条贪污罪定罪处罚，不属本条‘因客观原因不能退还’范畴。"
+     conclusion := "‘挪用公款数额巨大不退还’以300万元（非法活动）或500万元（营利／超三月未还）及提起公诉前因客观原因不能退还为前提；未被办案机关依职权追回的应当认定，在提起公诉前由办案机关依职权追回的‘可以不认定’（属司法机关个案裁量，区分裁量不认定、仍予认定与裁量未决，且量刑须与自行退还相区分）；客观不能退还前提待核时保持待定。"
+     scopeNote := "第10条第2句采用授权性措辞‘可以不认定’，故通过 `courtElectsNonRecognitionOnExOfficioRecovery` 保留司法机关个案裁量，不将依职权追回固化为必然排除；有能力退还而拒不退还或携款潜逃（主观转化为非法占有目的）的，依司法解释转按第382、383条贪污罪定罪处罚，不属本条范畴。"
      assumptions := ["金额以人民币整数分（1元=100分）计。"]
-     externalFacts := ["行为通道、挪用金额、提起公诉前是否因客观原因不能退还、以及办案机关是否在提起公诉前依职权追回公款。"] },
+     externalFacts := ["行为通道、挪用金额、提起公诉前是否因客观原因不能退还、办案机关是否在提起公诉前依职权追回公款，以及司法机关是否依第10条第2句裁量不认定。"] },
    fun f =>
      let hugeFloor :=
        match f.pathway with
@@ -1786,14 +1790,16 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
      else
        match f.cannotReturnBeforeProsecutionObjective with
        | .negated => (.negated, false)
-       | .undetermined =>
-         if f.recoveredExOfficioBeforeProsecution = .established then (.negated, true)
-         else (.undetermined, false)
+       | .undetermined => (.undetermined, false)
        | .established =>
          match f.recoveredExOfficioBeforeProsecution with
          | .negated => (.established, false)
-         | .established => (.negated, true)
-         | .undetermined => (.undetermined, false)⟩
+         | .undetermined => (.undetermined, false)
+         | .established =>
+           match f.courtElectsNonRecognitionOnExOfficioRecovery with
+           | .established => (.negated, true)
+           | .negated => (.established, true)
+           | .undetermined => (.undetermined, true)⟩
 
 /-- 第384条单一行为通道量刑核定输入结构。 -/
 @[legal_model] structure Art384PathwayInput where
@@ -1804,6 +1810,7 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
   otherSeriousCircumstances : FactStatus
   cannotReturnBeforeProsecutionObjective : FactStatus
   recoveredExOfficioBeforeProsecution : FactStatus
+  courtElectsNonRecognitionOnExOfficioRecovery : FactStatus
 
 /-- 《法释〔2016〕9号》第5、6条联读《贪污贿赂解释（二）》第10条的单一通道三档量刑模型：
 1. **进行非法活动**（第5条）：
@@ -1877,6 +1884,7 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
            amountFen := inp.amountFen
            cannotReturnBeforeProsecutionObjective := inp.cannotReturnBeforeProsecutionObjective
            recoveredExOfficioBeforeProsecution := inp.recoveredExOfficioBeforeProsecution
+           courtElectsNonRecognitionOnExOfficioRecovery := inp.courtElectsNonRecognitionOnExOfficioRecovery
          }).1
        match hugeUnret with
        | .established => some .tenYearsUpOrLifeForHugeUnreturned
@@ -1919,6 +1927,7 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
   otherSeriousCircumstances : FactStatus
   cannotReturnBeforeProsecutionObjective : FactStatus
   recoveredExOfficioBeforeProsecution : FactStatus
+  courtElectsNonRecognitionOnExOfficioRecovery : FactStatus
   amountFen : Nat
 
 /-- 第384条综合评估输出结构。 -/
@@ -1985,6 +1994,7 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
          otherSeriousCircumstances := f.otherSeriousCircumstances
          cannotReturnBeforeProsecutionObjective := f.cannotReturnBeforeProsecutionObjective
          recoveredExOfficioBeforeProsecution := f.recoveredExOfficioBeforeProsecution
+         courtElectsNonRecognitionOnExOfficioRecovery := f.courtElectsNonRecognitionOnExOfficioRecovery
        }
        let cIll : FactStatus :=
          if 3_000_000 ≤ f.amountFen then f.forIllegalActivity else .negated
@@ -2034,13 +2044,15 @@ theorem art23DetermineRecoveryMode_iff_and_bona_fide_shield (f : Art23RecoveryFa
                pathway := .illegalActivity
                amountFen := f.amountFen
                cannotReturnBeforeProsecutionObjective := f.cannotReturnBeforeProsecutionObjective
-               recoveredExOfficioBeforeProsecution := f.recoveredExOfficioBeforeProsecution }).2) ||
+               recoveredExOfficioBeforeProsecution := f.recoveredExOfficioBeforeProsecution
+               courtElectsNonRecognitionOnExOfficioRecovery := f.courtElectsNonRecognitionOnExOfficioRecovery }).2) ||
            ((f.forProfitActivity = .established ∨ f.exceededThreeMonthsUnreturned = .established) ∧
              (art10HugeUnreturnedStatus.expected {
                pathway := .forProfitActivity
                amountFen := f.amountFen
                cannotReturnBeforeProsecutionObjective := f.cannotReturnBeforeProsecutionObjective
-               recoveredExOfficioBeforeProsecution := f.recoveredExOfficioBeforeProsecution }).2)
+               recoveredExOfficioBeforeProsecution := f.recoveredExOfficioBeforeProsecution
+               courtElectsNonRecognitionOnExOfficioRecovery := f.courtElectsNonRecognitionOnExOfficioRecovery }).2)
          ⟨.established, finalTier, specRelief, exOfficioFlag⟩
        else
          ⟨conv, none, .negated, false⟩⟩
@@ -2101,9 +2113,13 @@ theorem art9PersonalUseQualification_evasion_deemed_iff (f : Art9PersonalUseFact
       cases f.evasionMethodStatus .otherSupervisionEvasion <;>
       simp [hd, hGe, FactStatus.and, FactStatus.or]
 
-/-- 《贪污贿赂解释（二）》第10条“挪用公款数额巨大不退还”与办案机关依职权诉前追回排除对偶充要定理：
-1. 达数额巨大（非法活动300万元／营利或超三月未还500万元）且因客观原因诉前不能退还、未经依职权追回时，成立“挪用公款数额巨大不退还”（升入十年以上或无期档）；
-2. 若在提起公诉前由办案机关依职权将公款追回，则排除“挪用公款数额巨大不退还” `(.negated, true)`（退回五年以上有期徒刑档，且标记量刑须与被告人自行退还相区分）。 -/
+/-- 《贪污贿赂解释（二）》第10条“挪用公款数额巨大不退还”与办案机关依职权诉前追回“可以不认定”裁量全称充要定理：
+1. 达数额巨大且因客观原因诉前不能退还、未经依职权追回时，应当认定 `(.established, false)`；
+2. 达数额巨大且客观不能退还前提已核、办案机关在提起公诉前依职权追回时，置区分标记 `true`，并依第10条第2句“可以不认定”裁量位精确区分：
+   - 裁量不认定（`.established`） → `(.negated, true)`；
+   - 裁量仍认定（`.negated`） → `(.established, true)`；
+   - 裁量未决（`.undetermined`） → `(.undetermined, true)`；
+3. 当客观不能退还前提待核（`.undetermined`）时，即使依职权追回已核亦恒保持待定 `(.undetermined, false)`，绝不径行输出否定。 -/
 theorem art10HugeUnreturnedStatus_ex_officio_exclusion_iff
     (f : Art10HugeUnreturnedFacts) :
     (art10HugeUnreturnedStatus.expected f = (.established, false) ↔
@@ -2114,25 +2130,87 @@ theorem art10HugeUnreturnedStatus_ex_officio_exclusion_iff
     (art10HugeUnreturnedStatus.expected f = (.negated, true) ↔
       ((f.pathway = .illegalActivity ∧ 300_000_000 ≤ f.amountFen) ∨
        (f.pathway ≠ .illegalActivity ∧ 500_000_000 ≤ f.amountFen)) ∧
-      f.cannotReturnBeforeProsecutionObjective ≠ .negated ∧
-      f.recoveredExOfficioBeforeProsecution = .established) := by
-  rcases f with ⟨p, amt, obj, recov⟩
-  refine ⟨?_, ?_⟩ <;>
-  · unfold art10HugeUnreturnedStatus
-    dsimp only
-    cases p
+      f.cannotReturnBeforeProsecutionObjective = .established ∧
+      f.recoveredExOfficioBeforeProsecution = .established ∧
+      f.courtElectsNonRecognitionOnExOfficioRecovery = .established) ∧
+    (art10HugeUnreturnedStatus.expected f = (.established, true) ↔
+      ((f.pathway = .illegalActivity ∧ 300_000_000 ≤ f.amountFen) ∨
+       (f.pathway ≠ .illegalActivity ∧ 500_000_000 ≤ f.amountFen)) ∧
+      f.cannotReturnBeforeProsecutionObjective = .established ∧
+      f.recoveredExOfficioBeforeProsecution = .established ∧
+      f.courtElectsNonRecognitionOnExOfficioRecovery = .negated) ∧
+    (art10HugeUnreturnedStatus.expected f = (.undetermined, true) ↔
+      ((f.pathway = .illegalActivity ∧ 300_000_000 ≤ f.amountFen) ∨
+       (f.pathway ≠ .illegalActivity ∧ 500_000_000 ≤ f.amountFen)) ∧
+      f.cannotReturnBeforeProsecutionObjective = .established ∧
+      f.recoveredExOfficioBeforeProsecution = .established ∧
+      f.courtElectsNonRecognitionOnExOfficioRecovery = .undetermined) ∧
+    (((f.pathway = .illegalActivity ∧ 300_000_000 ≤ f.amountFen) ∨
+      (f.pathway ≠ .illegalActivity ∧ 500_000_000 ≤ f.amountFen)) →
+      f.cannotReturnBeforeProsecutionObjective = .undetermined →
+      art10HugeUnreturnedStatus.expected f = (.undetermined, false)) := by
+  rcases f with ⟨p, amt, obj, recov, elect⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold art10HugeUnreturnedStatus; dsimp only; cases p
     · by_cases h300 : amt < 300_000_000
       · simp [h300]; omega
       · have hGe : 300_000_000 ≤ amt := by omega
-        cases obj <;> cases recov <;> simp [h300, hGe]
+        cases obj <;> cases recov <;> cases elect <;> simp [h300, hGe]
     · by_cases h500 : amt < 500_000_000
       · simp [h500]; omega
       · have hGe : 500_000_000 ≤ amt := by omega
-        cases obj <;> cases recov <;> simp [h500, hGe]
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
     · by_cases h500 : amt < 500_000_000
       · simp [h500]; omega
       · have hGe : 500_000_000 ≤ amt := by omega
-        cases obj <;> cases recov <;> simp [h500, hGe]
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+  · unfold art10HugeUnreturnedStatus; dsimp only; cases p
+    · by_cases h300 : amt < 300_000_000
+      · simp [h300]; omega
+      · have hGe : 300_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h300, hGe]
+    · by_cases h500 : amt < 500_000_000
+      · simp [h500]; omega
+      · have hGe : 500_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+    · by_cases h500 : amt < 500_000_000
+      · simp [h500]; omega
+      · have hGe : 500_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+  · unfold art10HugeUnreturnedStatus; dsimp only; cases p
+    · by_cases h300 : amt < 300_000_000
+      · simp [h300]; omega
+      · have hGe : 300_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h300, hGe]
+    · by_cases h500 : amt < 500_000_000
+      · simp [h500]; omega
+      · have hGe : 500_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+    · by_cases h500 : amt < 500_000_000
+      · simp [h500]; omega
+      · have hGe : 500_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+  · unfold art10HugeUnreturnedStatus; dsimp only; cases p
+    · by_cases h300 : amt < 300_000_000
+      · simp [h300]; omega
+      · have hGe : 300_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h300, hGe]
+    · by_cases h500 : amt < 500_000_000
+      · simp [h500]; omega
+      · have hGe : 500_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+    · by_cases h500 : amt < 500_000_000
+      · simp [h500]; omega
+      · have hGe : 500_000_000 ≤ amt := by omega
+        cases obj <;> cases recov <;> cases elect <;> simp [h500, hGe]
+  · intro hHuge hObj
+    unfold art10HugeUnreturnedStatus; dsimp only at hHuge hObj ⊢; subst hObj; cases p
+    · have : ¬ amt < 300_000_000 := by rcases hHuge with ⟨_, h⟩ | ⟨hne, _⟩; omega; exact absurd rfl hne
+      simp [this]
+    · have : ¬ amt < 500_000_000 := by rcases hHuge with ⟨h, _⟩ | ⟨_, h⟩; cases h; omega
+      simp [this]
+    · have : ¬ amt < 500_000_000 := by rcases hHuge with ⟨h, _⟩ | ⟨_, h⟩; cases h; omega
+      simp [this]
 
 /-- 《法释〔2016〕9号》第5、6条联读《贪污贿赂解释（二）》第10条三通道三档完整充要刻画与全部八个数额分界点 ±1 分边界定理。 -/
 theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput) :
@@ -2140,11 +2218,13 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
       ((inp.pathway = .illegalActivity ∧ 300_000_000 ≤ inp.amountFen) ∨
        (inp.pathway ≠ .illegalActivity ∧ 500_000_000 ≤ inp.amountFen)) ∧
       inp.cannotReturnBeforeProsecutionObjective = .established ∧
-      inp.recoveredExOfficioBeforeProsecution = .negated) ∧
+      (inp.recoveredExOfficioBeforeProsecution = .negated ∨
+       (inp.recoveredExOfficioBeforeProsecution = .established ∧
+        inp.courtElectsNonRecognitionOnExOfficioRecovery = .negated))) ∧
     (art384SinglePathwayTier.expected inp = some .fiveYearsOrMoreFixedTerm ↔
       (art10HugeUnreturnedStatus.expected
         ⟨inp.pathway, inp.amountFen, inp.cannotReturnBeforeProsecutionObjective,
-         inp.recoveredExOfficioBeforeProsecution⟩).1 = .negated ∧
+         inp.recoveredExOfficioBeforeProsecution, inp.courtElectsNonRecognitionOnExOfficioRecovery⟩).1 = .negated ∧
       ((inp.pathway = .illegalActivity ∧ 3_000_000 ≤ inp.amountFen ∧
         (100_000_000 ≤ inp.amountFen ∨
          (50_000_000 ≤ inp.amountFen ∧
@@ -2157,64 +2237,74 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
           (inp.involvesArt384SpecificRelief = .established ∨
            inp.unreturnedAtAssessment = .established)) ∨
          inp.otherSeriousCircumstances = .established)))) ∧
-    -- 非法活动：3万、50万（特定款物／不退还）、100万（纯数额）、300万（巨大不退还 vs 依职权追回）±1 分
+    -- 非法活动：3万、50万（特定款物／不退还）、100万（纯数额）、300万（巨大不退还 vs 依职权追回三态裁量与前提待核）±1 分
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 2_999_999, .negated, .negated, .negated, .negated, .negated⟩ = none ∧
+      ⟨.illegalActivity, 2_999_999, .negated, .negated, .negated, .negated, .negated, .negated⟩ = none ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 3_000_000, .negated, .negated, .negated, .negated, .negated⟩ =
+      ⟨.illegalActivity, 3_000_000, .negated, .negated, .negated, .negated, .negated, .negated⟩ =
       some .upToFiveYearsOrDetention ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 49_999_999, .established, .negated, .negated, .negated, .negated⟩ =
+      ⟨.illegalActivity, 49_999_999, .established, .negated, .negated, .negated, .negated, .negated⟩ =
       some .upToFiveYearsOrDetention ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 50_000_000, .established, .negated, .negated, .negated, .negated⟩ =
+      ⟨.illegalActivity, 50_000_000, .established, .negated, .negated, .negated, .negated, .negated⟩ =
       some .fiveYearsOrMoreFixedTerm ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 99_999_999, .negated, .negated, .negated, .negated, .negated⟩ =
+      ⟨.illegalActivity, 99_999_999, .negated, .negated, .negated, .negated, .negated, .negated⟩ =
       some .upToFiveYearsOrDetention ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 100_000_000, .negated, .negated, .negated, .negated, .negated⟩ =
+      ⟨.illegalActivity, 100_000_000, .negated, .negated, .negated, .negated, .negated, .negated⟩ =
       some .fiveYearsOrMoreFixedTerm ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 299_999_999, .negated, .established, .negated, .established, .negated⟩ =
+      ⟨.illegalActivity, 299_999_999, .negated, .established, .negated, .established, .negated, .negated⟩ =
       some .fiveYearsOrMoreFixedTerm ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .established, .negated⟩ =
+      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .established, .negated, .negated⟩ =
       some .tenYearsUpOrLifeForHugeUnreturned ∧
     art384SinglePathwayTier.expected
-      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .established, .established⟩ =
-      some .fiveYearsOrMoreFixedTerm ∧
-    -- 营利活动／超过三个月未还：5万、100万（特定款物／不退还）、200万（纯数额）、500万（巨大不退还 vs 依职权追回）±1 分
-    art384SinglePathwayTier.expected
-      ⟨.forProfitActivity, 4_999_999, .negated, .negated, .negated, .negated, .negated⟩ = none ∧
-    art384SinglePathwayTier.expected
-      ⟨.forProfitActivity, 5_000_000, .negated, .negated, .negated, .negated, .negated⟩ =
-      some .upToFiveYearsOrDetention ∧
-    art384SinglePathwayTier.expected
-      ⟨.overdueThreeMonthsUnreturned, 99_999_999, .negated, .established, .negated, .negated, .negated⟩ =
-      some .upToFiveYearsOrDetention ∧
-    art384SinglePathwayTier.expected
-      ⟨.overdueThreeMonthsUnreturned, 100_000_000, .negated, .established, .negated, .negated, .negated⟩ =
+      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .established, .established, .established⟩ =
       some .fiveYearsOrMoreFixedTerm ∧
     art384SinglePathwayTier.expected
-      ⟨.forProfitActivity, 199_999_999, .negated, .negated, .negated, .negated, .negated⟩ =
-      some .upToFiveYearsOrDetention ∧
-    art384SinglePathwayTier.expected
-      ⟨.forProfitActivity, 200_000_000, .negated, .negated, .negated, .negated, .negated⟩ =
-      some .fiveYearsOrMoreFixedTerm ∧
-    art384SinglePathwayTier.expected
-      ⟨.overdueThreeMonthsUnreturned, 499_999_999, .negated, .established, .negated, .established, .negated⟩ =
-      some .fiveYearsOrMoreFixedTerm ∧
-    art384SinglePathwayTier.expected
-      ⟨.overdueThreeMonthsUnreturned, 500_000_000, .negated, .established, .negated, .established, .negated⟩ =
+      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .established, .established, .negated⟩ =
       some .tenYearsUpOrLifeForHugeUnreturned ∧
     art384SinglePathwayTier.expected
-      ⟨.overdueThreeMonthsUnreturned, 500_000_000, .negated, .established, .negated, .established, .established⟩ =
+      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .established, .established, .undetermined⟩ =
+      none ∧
+    art384SinglePathwayTier.expected
+      ⟨.illegalActivity, 300_000_000, .negated, .established, .negated, .undetermined, .established, .established⟩ =
+      none ∧
+    -- 营利活动／超过三个月未还：5万、100万（特定款物／不退还）、200万（纯数额）、500万（巨大不退还 vs 依职权追回裁量）±1 分
+    art384SinglePathwayTier.expected
+      ⟨.forProfitActivity, 4_999_999, .negated, .negated, .negated, .negated, .negated, .negated⟩ = none ∧
+    art384SinglePathwayTier.expected
+      ⟨.forProfitActivity, 5_000_000, .negated, .negated, .negated, .negated, .negated, .negated⟩ =
+      some .upToFiveYearsOrDetention ∧
+    art384SinglePathwayTier.expected
+      ⟨.overdueThreeMonthsUnreturned, 99_999_999, .negated, .established, .negated, .negated, .negated, .negated⟩ =
+      some .upToFiveYearsOrDetention ∧
+    art384SinglePathwayTier.expected
+      ⟨.overdueThreeMonthsUnreturned, 100_000_000, .negated, .established, .negated, .negated, .negated, .negated⟩ =
+      some .fiveYearsOrMoreFixedTerm ∧
+    art384SinglePathwayTier.expected
+      ⟨.forProfitActivity, 199_999_999, .negated, .negated, .negated, .negated, .negated, .negated⟩ =
+      some .upToFiveYearsOrDetention ∧
+    art384SinglePathwayTier.expected
+      ⟨.forProfitActivity, 200_000_000, .negated, .negated, .negated, .negated, .negated, .negated⟩ =
+      some .fiveYearsOrMoreFixedTerm ∧
+    art384SinglePathwayTier.expected
+      ⟨.overdueThreeMonthsUnreturned, 499_999_999, .negated, .established, .negated, .established, .negated, .negated⟩ =
+      some .fiveYearsOrMoreFixedTerm ∧
+    art384SinglePathwayTier.expected
+      ⟨.overdueThreeMonthsUnreturned, 500_000_000, .negated, .established, .negated, .established, .negated, .negated⟩ =
+      some .tenYearsUpOrLifeForHugeUnreturned ∧
+    art384SinglePathwayTier.expected
+      ⟨.overdueThreeMonthsUnreturned, 500_000_000, .negated, .established, .negated, .established, .established, .established⟩ =
       some .fiveYearsOrMoreFixedTerm := by
   refine ⟨?_, ?_,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
-  · rcases inp with ⟨p, amt, spec, unret, oth, obj, recov⟩
+  · rcases inp with ⟨p, amt, spec, unret, oth, obj, recov, elect⟩
     unfold art384SinglePathwayTier art10HugeUnreturnedStatus
     dsimp only
     cases p
@@ -2227,7 +2317,7 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
             split at h <;> simp at h
           · omega
         · have hGe : 300_000_000 ≤ amt := by omega
-          cases obj <;> cases recov <;> simp [h3, h300, hGe]
+          cases obj <;> cases recov <;> cases elect <;> simp [h3, h300, hGe]
           all_goals (try split <;> simp)
     · by_cases h5 : amt < 5_000_000
       · simp [h5]; omega
@@ -2238,7 +2328,7 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
             split at h <;> simp at h
           · omega
         · have hGe : 500_000_000 ≤ amt := by omega
-          cases obj <;> cases recov <;> simp [h5, h500, hGe]
+          cases obj <;> cases recov <;> cases elect <;> simp [h5, h500, hGe]
           all_goals (try split <;> simp)
     · by_cases h5 : amt < 5_000_000
       · simp [h5]; omega
@@ -2249,16 +2339,16 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
             split at h <;> simp at h
           · omega
         · have hGe : 500_000_000 ≤ amt := by omega
-          cases obj <;> cases recov <;> simp [h5, h500, hGe]
+          cases obj <;> cases recov <;> cases elect <;> simp [h5, h500, hGe]
           all_goals (try split <;> simp)
-  · rcases inp with ⟨p, amt, spec, unret, oth, obj, recov⟩
+  · rcases inp with ⟨p, amt, spec, unret, oth, obj, recov, elect⟩
     unfold art384SinglePathwayTier
     dsimp only
     cases p
     · by_cases h3 : amt < 3_000_000
       · simp [h3]; omega
       · have hGe3 : 3_000_000 ≤ amt := by omega
-        cases (art10HugeUnreturnedStatus.expected ⟨.illegalActivity, amt, obj, recov⟩).1
+        cases (art10HugeUnreturnedStatus.expected ⟨.illegalActivity, amt, obj, recov, elect⟩).1
         · simp [h3]
         · by_cases h100 : 100_000_000 ≤ amt <;>
             by_cases h50 : 50_000_000 ≤ amt <;>
@@ -2268,7 +2358,7 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
     · by_cases h5 : amt < 5_000_000
       · simp [h5]; omega
       · have hGe5 : 5_000_000 ≤ amt := by omega
-        cases (art10HugeUnreturnedStatus.expected ⟨.forProfitActivity, amt, obj, recov⟩).1
+        cases (art10HugeUnreturnedStatus.expected ⟨.forProfitActivity, amt, obj, recov, elect⟩).1
         · simp [h5]
         · by_cases h200 : 200_000_000 ≤ amt <;>
             by_cases h100 : 100_000_000 ≤ amt <;>
@@ -2278,7 +2368,7 @@ theorem art384SinglePathwayTier_iff_and_fen_boundaries (inp : Art384PathwayInput
     · by_cases h5 : amt < 5_000_000
       · simp [h5]; omega
       · have hGe5 : 5_000_000 ≤ amt := by omega
-        cases (art10HugeUnreturnedStatus.expected ⟨.overdueThreeMonthsUnreturned, amt, obj, recov⟩).1
+        cases (art10HugeUnreturnedStatus.expected ⟨.overdueThreeMonthsUnreturned, amt, obj, recov, elect⟩).1
         · simp [h5]
         · by_cases h200 : 200_000_000 ≤ amt <;>
             by_cases h100 : 100_000_000 ≤ amt <;>
@@ -2307,6 +2397,7 @@ theorem art384Evaluation_subject_specific_relief_and_graft_scope_contrast :
       otherSeriousCircumstances := .negated
       cannotReturnBeforeProsecutionObjective := .negated
       recoveredExOfficioBeforeProsecution := .negated
+      courtElectsNonRecognitionOnExOfficioRecovery := .negated
       amountFen := 5_000_000
     }
     -- 1. 贪污罪特定款物外延（9类明列＋5类社保基金）严格宽于第384条第2款挪用公款罪封闭七类特定款物
@@ -2325,14 +2416,34 @@ theorem art384Evaluation_subject_specific_relief_and_graft_scope_contrast :
         amountFen := 100_000_000
         specificReliefStatus := fun k => if k = .disasterRelief then .established else .negated } =
       ⟨.established, some .fiveYearsOrMoreFixedTerm, .established, false⟩ ∧
-    -- 5. 《解释（二）》第10条挪用500万元营利因客观原因诉前不能退还，但办案机关依职权诉前追回 → 阻断十年以上／无期档，退回五年以上档并置区分标记 true
+    -- 5. 《解释（二）》第10条挪用500万元营利因客观原因诉前不能退还，办案机关依职权诉前追回：
+    --    (a) 司法机关裁量不认定 → 退回五年以上档并置区分标记 true；
+    --    (b) 司法机关裁量仍予认定 → 保留十年以上／无期档并置区分标记 true；
+    --    (c) 客观不能退还前提待核时即使依职权追回亦保持刑档待定（none）
     art384Evaluation.expected
       { base with
         amountFen := 500_000_000
         unreturnedAtAssessment := .established
         cannotReturnBeforeProsecutionObjective := .established
-        recoveredExOfficioBeforeProsecution := .established } =
+        recoveredExOfficioBeforeProsecution := .established
+        courtElectsNonRecognitionOnExOfficioRecovery := .established } =
       ⟨.established, some .fiveYearsOrMoreFixedTerm, .negated, true⟩ ∧
+    art384Evaluation.expected
+      { base with
+        amountFen := 500_000_000
+        unreturnedAtAssessment := .established
+        cannotReturnBeforeProsecutionObjective := .established
+        recoveredExOfficioBeforeProsecution := .established
+        courtElectsNonRecognitionOnExOfficioRecovery := .negated } =
+      ⟨.established, some .tenYearsUpOrLifeForHugeUnreturned, .negated, true⟩ ∧
+    art384Evaluation.expected
+      { base with
+        amountFen := 500_000_000
+        unreturnedAtAssessment := .established
+        cannotReturnBeforeProsecutionObjective := .undetermined
+        recoveredExOfficioBeforeProsecution := .established
+        courtElectsNonRecognitionOnExOfficioRecovery := .established } =
+      ⟨.established, none, .negated, false⟩ ∧
     -- 6. 挪用150万元已查明进行营利活动（基础档），是否同时进行非法活动尚未查明（潜在第二档） → 定罪成立但刑档保持 none（失败关闭）
     art384Evaluation.expected
       { base with
@@ -2380,7 +2491,7 @@ example :
         ⟨⟨fun _ => .negated⟩, .negated, ⟨20260501, .negated, .negated, fun _ => .negated⟩,
          .negated, .negated, .negated,
          fun x => if x = r then .established else .negated,
-         .negated, .negated, .negated, .negated, 0⟩ = .established) ∧
+         .negated, .negated, .negated, .negated, .negated, 0⟩ = .established) ∧
     (∀ e : Art9EvasionMethod,
       art9PersonalUseQualification.expected
         ⟨20260501, .negated, .established,
