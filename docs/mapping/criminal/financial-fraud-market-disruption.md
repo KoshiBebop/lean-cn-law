@@ -2,6 +2,8 @@
 
 `CnLaw/Semantics/Criminal/FoodDrugAndFinancialSecurity/FinancialFraudAndMarketDisruption.lean` 基于现行《中华人民共和国刑法》（`cn_08_001`，2024-03-01 施行文本）及经最高人民法院官方网站核验文号与施行日期的两份联合司法解释——《最高人民法院、最高人民检察院关于办理妨害信用卡管理刑事案件具体应用法律若干问题的解释》（`法释〔2009〕19号`，2009-12-16 施行，未修改之第 2、3、5 条）与《最高人民法院、最高人民检察院关于修改〈关于办理妨害信用卡管理刑事案件具体应用法律若干问题的解释〉的决定》（`法释〔2018〕19号`，2018-12-01 施行，修改及新增之第 6、7、8、9、10、11、13 条），共给出 26 条纯 Lean 4 公开定理（零 `sorry`、零自定义公理），覆盖信用卡管理与信息犯罪、信用卡诈骗（含 2018 年恶意透支规则）、贷款诈骗、保险诈骗、合同诈骗、组织领导传销活动以及金融与市场秩序犯罪单位责任非对称。
 
+跨 PR 条款分工：第 264 条与 #2753（`PropertyOffences/Theft.lean`）存在交叉，一般盗窃罪五通道与省级数额阶梯归 `Theft.lean`，本模块仅核验第 196 条第 3 款盗窃信用卡并使用向第 264 条的转致边界。
+
 | 法定条款项 / 核验主题 | 核心建模符号 | 证明定理 |
 |---|---|---|
 | 刑法第 177 条之一与 2009 年解释第 2、3 条：六类信用卡管理/信息犯罪入罪与数量巨大张数阈值（伪卡/骗领/倒卖 1/10 张、空白伪卡 10/100 张、他人卡 5/50 张、信用卡信息 1/5 张）、骗领两类情形及第 3 款从重处罚仅限第 2 款 | `Art177_1CardConduct`, `art177_1BaseThreshold`, `art177_1HugeThreshold`, `art177_1Tier`, `art177_1PenaltyRange`, `art177_1Para3HeavierPunishment`, `FraudulentIdApplicationForm`, `art177_1FraudulentIdApplicationEstablished` | `art177_1_tier_complete_iff`, `art177_1_thresholds_and_cliffs_concrete`, `art177_1_para3_staff_aggravation_iff`, `art177_1_fraudulent_id_application_iff` |

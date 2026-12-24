@@ -5,6 +5,8 @@ The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248
 - [SPC/SPP Interpretation on Food Safety Criminal Cases](https://www.court.gov.cn/fabu/xiangqing/339531.html) (Fa Shi [2021] No. 24, effective 2022-01-01; repealing Fa Shi [2013] No. 12);
 - [SPC Interpretation on Illegal Medical Practice Criminal Cases](https://www.court.gov.cn/fabu/xiangqing/33031.html) (originally Fa Shi [2008] No. 5, effective 2008-05-09; as amended by the [SPC Amendment Decision](http://gongbao.court.gov.cn/Details/7030745e7f26d8d9ed467a314ebcbb.html) Fa Shi [2016] No. 27, effective 2016-12-20).
 
+Cross-PR article boundary: Articles 140, 149, and 150 overlap with PR #2746 (`CounterfeitGoods.lean`); `CounterfeitGoods.lean` models the general counterfeit-goods ladder (Arts. 140, 145–150), whereas this module models drug/food-safety concurrence under Article 149 and Article 150's exclusion of Article 336.
+
 Module `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes` · namespace `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes`.
 
 | Provision / basis | Conditions, consequences and limits | Proofs |

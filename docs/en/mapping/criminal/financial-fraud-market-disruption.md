@@ -2,6 +2,8 @@
 
 `CnLaw/Semantics/Criminal/FoodDrugAndFinancialSecurity/FinancialFraudAndMarketDisruption.lean` provides a pure Lean 4 formalization (26 public theorems, zero `sorry`, zero custom axioms) grounded in the current Criminal Law of the PRC (`cn_08_001`, effective `2024-03-01`) and two joint SPC/SPP judicial interpretations whose document numbers and effective dates were verified on the Supreme People's Court website: the 2009 Credit-Card Criminal Cases Interpretation (`fashi_2009_19`, effective `2009-12-16`, for unamended Arts. 2, 3, and 5) and the 2018 Amendment Decision (`fashi_2018_19`, effective `2018-12-01`, for amended/inserted Arts. 6, 7, 8, 9, 10, 11, and 13).
 
+Cross-PR article boundary: Article 264 overlaps with PR #2753 (`PropertyOffences/Theft.lean`), which models general theft routes and provincial thresholds; this module models only the Article 196(3) routing of physical credit-card theft to Article 264.
+
 | Statutory provision / verification topic | Core model symbols | Theorems |
 |---|---|---|
 | Criminal Law Art. 177-1 and 2009 JI Arts. 2–3: card-count entry and huge-quantity thresholds across all six card-management/card-info conducts (1/10 forged/fraudulent/traded cards, 10/100 forged blank cards, 5/50 others' cards, 1/5 card-info sets), two forms of fraudulent ID card application, and Art. 177-1(3) staff aggravation confined strictly to Paragraph 2 | `Art177_1CardConduct`, `art177_1BaseThreshold`, `art177_1HugeThreshold`, `art177_1Tier`, `art177_1PenaltyRange`, `art177_1Para3HeavierPunishment`, `FraudulentIdApplicationForm`, `art177_1FraudulentIdApplicationEstablished` | `art177_1_tier_complete_iff`, `art177_1_thresholds_and_cliffs_concrete`, `art177_1_para3_staff_aggravation_iff`, `art177_1_fraudulent_id_application_iff` |

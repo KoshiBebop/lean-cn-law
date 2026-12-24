@@ -5,6 +5,8 @@
 - [《最高人民法院、最高人民检察院关于办理危害食品安全刑事案件适用法律若干问题的解释》](https://www.court.gov.cn/fabu/xiangqing/339531.html)（法释〔2021〕24号，2022-01-01 施行，废止法释〔2013〕12号）；
 - [《最高人民法院关于审理非法行医刑事案件具体应用法律若干问题的解释》](https://www.court.gov.cn/fabu/xiangqing/33031.html)（法释〔2008〕5号，2008-05-09 施行；经[《最高人民法院关于修改〈关于审理非法行医刑事案件具体应用法律若干问题的解释〉的决定》](http://gongbao.court.gov.cn/Details/7030745e7f26d8d9ed467a314ebcbb.html)法释〔2016〕27号修正，2016-12-20 施行）。
 
+跨 PR 条款分工：第 140、149、150 条与 #2746（`CounterfeitGoods.lean`）存在交叉，本模块专注危害药品/食品安全场景下的第 149 条兜底择一重处与第 150 条排除第 336 条单位犯罪衔接，一般伪劣商品阶梯归 `CounterfeitGoods.lean`。
+
 模块 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes` · 命名空间 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes`。
 
 | 条款 / 依据 | 前提、结果与边界 | 证明 |
