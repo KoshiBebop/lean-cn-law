@@ -26,7 +26,7 @@ import CnLaw.Kernel.Organization
 `.undetermined`）与法定刑档选择；具体追诉数额标准、共同犯罪分工、自首立功等总则量刑情节由外部规范与个案证据另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.MarketOrder.CorporateFiduciary
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑析取确证等价式，供各条要件化简"]
@@ -1221,4 +1221,4 @@ example :
      (169, "1"), (169, "2"),
      (169, "1"), (169, "2")] := by decide
 
-end CnLaw.Semantics.Criminal.MarketOrder.CorporateFiduciary
+end CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary

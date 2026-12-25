@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效版本，配套绑定《最高人民法院、最高人民检察院关于办理生产、销售伪劣商品刑事案件具体应用法律若干问题的解释》（法释〔2001〕10号，2001-04-10 施行）第1、2、6、7条与《最高人民检察院、公安部关于公安机关管辖的刑事案件立案追诉标准的规定（一）》（公通字〔2008〕36号，2008-06-25 发布施行）第16条，全部引句与固定语料镜像逐字一致。
 
-模块 `CnLaw.Semantics.Criminal.MarketOrder.CounterfeitGoods`，命名空间 `CnLaw.Semantics.Criminal.MarketOrder.CounterfeitGoods`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |

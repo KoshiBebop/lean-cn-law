@@ -17,7 +17,7 @@ import CnLaw.Kernel.Organization
 5. **第205至208条法定刑双重倒挂形式化核验**：校准`法释〔2024〕4号`第11、14、15、16条入罪与“数量较大/数额较大”阈值，在基础入罪区间全称证明“下游单纯购买法定最高刑（60个月）重于上游伪造/出售（36个月）”与“购买后增加虚开或出售行为反使法定最高刑由60个月降至36个月”，并对比`法释〔2024〕4号`第16条第3款的局部竞合修补与残留倒挂。
 -/
 
-namespace CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值析取的确证等价，供各罪名分项触发条件化简"]
@@ -1452,4 +1452,4 @@ example :
      [(208, "2"), (208, "1"), (205, "1"), (206, "1"), (207, "1"), (11, "5")],
      [(16, "3"), (208, "2")]] := rfl
 
-end CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices
+end CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices

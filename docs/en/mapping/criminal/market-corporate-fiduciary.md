@@ -2,7 +2,7 @@
 
 Criminal Law of the People’s Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`). Listed as in force in the [NPC catalog of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), with all quoted statutory passages matching the repository corpus mirror verbatim.
 
-Module `CnLaw.Semantics.Criminal.MarketOrder.CorporateFiduciary`, namespace `CnLaw.Semantics.Criminal.MarketOrder.CorporateFiduciary`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary`.
 
 | Provision | Facts and effects | Proofs |
 | --- | --- | --- |

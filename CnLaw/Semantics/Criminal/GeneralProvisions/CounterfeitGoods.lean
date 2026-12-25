@@ -17,7 +17,7 @@ import CnLaw.Kernel.Organization
    - 三值事实 `FactStatus` 仅对所列法定要件求值，不替代司法机关的证据采信与自由裁量。
 -/
 
-namespace CnLaw.Semantics.Criminal.MarketOrder.CounterfeitGoods
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods
 
 open CnLaw CnLaw.Organization
 
@@ -1262,4 +1262,4 @@ example :
      [(149, "2"), (140, "1")]] := by
   decide
 
-end CnLaw.Semantics.Criminal.MarketOrder.CounterfeitGoods
+end CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods

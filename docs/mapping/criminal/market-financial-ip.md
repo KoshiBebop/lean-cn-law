@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第 176、191、192、213、214、215、217、219 条，联立最高人民法院、最高人民检察院现行有效刑事司法解释：`法释〔2024〕10号`（2024-08-20 施行，洗钱刑事案件）、`法释〔2022〕5号`（2022-03-01 施行，非法集资刑事案件）与`法释〔2025〕5号`（2025-04-26 施行，侵犯知识产权刑事案件）。全部货币阈值以人民币整数“分”（`1 万元 = 1_000_000 分`）精确核验。
 
-模块 `CnLaw.Semantics.Criminal.MarketOrder.FinancialAndIpCrimes`，命名空间 `CnLaw.Semantics.Criminal.MarketOrder.FinancialAndIpCrimes`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |

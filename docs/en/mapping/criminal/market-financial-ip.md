@@ -2,7 +2,7 @@
 
 Criminal Law of the People’s Republic of China (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Articles 176, 191, 192, 213, 214, 215, 217 and 219, paired with active Supreme People’s Court and Supreme People’s Procuratorate judicial interpretations: `Fa Shi [2024] No. 10` (effective 2024-08-20, money laundering), `Fa Shi [2022] No. 5` (effective 2022-03-01, illegal fundraising) and `Fa Shi [2025] No. 5` (effective 2025-04-26, intellectual property crimes). All monetary thresholds are modeled in exact integer RMB fen (`10,000 yuan = 1_000_000 fen`).
 
-Module `CnLaw.Semantics.Criminal.MarketOrder.FinancialAndIpCrimes`, namespace `CnLaw.Semantics.Criminal.MarketOrder.FinancialAndIpCrimes`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes`.
 
 | Provision | Facts and effects | Proofs |
 | --- | --- | --- |

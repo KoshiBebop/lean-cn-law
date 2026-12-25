@@ -2,7 +2,7 @@
 
 Criminal Law of the People’s Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`). Listed as in force in the [NPC catalog of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), paired with Articles 1, 2, 6 and 7 of the SPC and SPP Interpretation on Concrete Application of Law in Criminal Cases of Producing and Selling Counterfeit or Substandard Goods (`法释〔2001〕10号`, effective 2001-04-10) and Article 16 of the SPP and MPS Provisions (I) on Filing and Prosecution Standards for Criminal Cases under Public Security Jurisdiction (`公通字〔2008〕36号`, promulgated and effective 2008-06-25), with all quoted texts matching the repository corpus mirror verbatim.
 
-Module `CnLaw.Semantics.Criminal.MarketOrder.CounterfeitGoods`, namespace `CnLaw.Semantics.Criminal.MarketOrder.CounterfeitGoods`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods`.
 
 | Provision | Facts and effects | Proofs |
 | --- | --- | --- |

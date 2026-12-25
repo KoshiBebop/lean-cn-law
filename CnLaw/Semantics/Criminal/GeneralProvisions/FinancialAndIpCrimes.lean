@@ -16,7 +16,7 @@ import CnLaw.Kernel.Organization
 模型输出仅核对法定构成要件与法定刑档位触发条件，不替代具体个案量刑与自由裁量。
 -/
 
-namespace CnLaw.Semantics.Criminal.MarketOrder.FinancialAndIpCrimes
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes
 
 open CnLaw CnLaw.Organization
 
@@ -1836,4 +1836,4 @@ example :
      (219, "2"), (17, "1"), (17, "2")] := by
   decide
 
-end CnLaw.Semantics.Criminal.MarketOrder.FinancialAndIpCrimes
+end CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes

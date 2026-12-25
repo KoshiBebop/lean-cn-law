@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29 经《刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）分则第三章第六节第201条、第204条、第205条、第205条之一、第206条、第207条、第208条、第212条，联读《最高人民法院、最高人民检察院关于办理危害税收征管刑事案件适用法律若干问题的解释》（`法释〔2024〕4号`，2024-03-20 施行）。全部引句逐字核对仓库固定镜像与两高公布文本。金额统一以整数“分”（`1 元 = 100 分`）精确运算，比例要件均以整数交叉相乘表达。
 
-模块 `CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices`，命名空间 `CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

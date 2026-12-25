@@ -2,7 +2,7 @@
 
 Articles 201, 204, 205, 205-1, 206, 207, 208, and 212 of Chapter III, Section 6 of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`), read together with the Interpretation of the Supreme People's Court and the Supreme People's Procuratorate on Several Issues Concerning the Application of Law in Handling Criminal Cases Endangering Tax Collection and Administration (`Fa Shi [2024] No. 4`, effective 2024-03-20). All quoted provisions match the pinned repository mirror and official promulgated texts verbatim. Monetary amounts are represented in exact integer fen (`1 yuan = 100 fen`) and percentage thresholds use exact integer cross-multiplication.
 
-Module `CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices`, namespace `CnLaw.Semantics.Criminal.MarketOrder.TaxInvoices`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices`.
 
 | Provision | Elements, numerical thresholds and legal effects | Proofs |
 | --- | --- | --- |

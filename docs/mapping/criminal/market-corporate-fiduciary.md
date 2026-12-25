@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效版本，所用条文引句与仓库固定语料镜像逐字一致。
 
-模块 `CnLaw.Semantics.Criminal.MarketOrder.CorporateFiduciary`，命名空间 `CnLaw.Semantics.Criminal.MarketOrder.CorporateFiduciary`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |
