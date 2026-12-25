@@ -36,7 +36,7 @@ import CnLaw.Kernel.TimePeriod
 刑法总则第54—58条剥夺政治权利期限与执行机制不与本模块重复，第56条仅限第一章附加适用耦合范围。
 -/
 
-namespace CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.NationalSecurityDefenseAndMilitaryDuty
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty
 
 open CnLaw CnLaw.LawSource CnLaw.LegalModel CnLaw.Organization CnLaw.TimePeriod
 
@@ -3468,4 +3468,4 @@ theorem art449_vs_art72_76_probation_expungement_contrast
            | .lifeOrDeath => .negated, min, rem, nr, comm] = elig
         cases elig <;> cases comp <;> simp
 
-end CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.NationalSecurityDefenseAndMilitaryDuty
+end CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty

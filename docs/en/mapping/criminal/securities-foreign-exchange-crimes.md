@@ -9,7 +9,7 @@ Criminal Law of the People's Republic of China (`cn_08_001`, amended by Amendmen
 
 Cross-PR article boundary: Article 191 overlaps with PR #2746 (`FinancialAndIpCrimes.lean`), which models general money-laundering elements and sentencing; this module models only Article 191 × Article 225 heavier-provision concurrence for illegal payment settlement and FX trading. Boundary with upstream `CnLaw.Semantics.SecuritiesFunds.ProhibitedActs`: this module does not duplicate Securities Law or Securities Investment Fund Law administrative prohibitions or related-party voting rules; it models criminal liability thresholds, sentencing tiers, three-layer presumption separation, floating-point-free integer cross-multiplication ratios, exact Gregorian two-year windows (`CnLaw.Kernel.TimePeriod` via `Ymd.addYearsClamped? 2`, never fixed 730-day approximations), mutually exclusive cumulative accounting, and unit-crime dual-punishment asymmetries. All monetary values use exact integer fen (`1 RMB = 100 fen`), and custodial bands use whole months (`1 year = 12 months`).
 
-Module `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.SecuritiesAndForeignExchangeCrimes`, namespace `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.SecuritiesAndForeignExchangeCrimes`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes`.
 
 | Provision | Elements, Thresholds, and Legal Effect | Proofs |
 | --- | --- | --- |

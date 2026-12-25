@@ -42,7 +42,7 @@ import CnLaw.Kernel.TimePeriod
 闭区间遵循《刑法》第99条“以上、以下包括本数”。所有外部事实与个案裁量均保留为输入参数或三值状态。
 -/
 
-namespace CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes
 
 open CnLaw CnLaw.Organization CnLaw.TimePeriod
 
@@ -2569,4 +2569,4 @@ example :
        [(16, "1"), (17, "1")],
        [(13, "2")]] := rfl
 
-end CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes
+end CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes

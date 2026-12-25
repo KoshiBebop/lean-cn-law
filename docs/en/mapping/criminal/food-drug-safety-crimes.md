@@ -7,7 +7,7 @@ The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248
 
 Cross-PR article boundary: Articles 140, 149, and 150 overlap with PR #2746 (`CounterfeitGoods.lean`); `CounterfeitGoods.lean` models the general counterfeit-goods ladder (Arts. 140, 145–150), whereas this module models drug/food-safety concurrence under Article 149 and Article 150's exclusion of Article 336.
 
-Module `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes` · namespace `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes` · namespace `CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes`.
 
 | Provision / basis | Conditions, consequences and limits | Proofs |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Module `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyC
 | Criminal Law 150; Drug JI 17; Food JI 23 | Article 150 applies to Arts. 140–148 (covering 141, 142, 142-1, 143 and 144) with dual punishment (fine on the unit plus responsible individuals punished at exact 1:1 natural-person thresholds); Article 336 sits outside Art. 150 and lacks any unit-crime clause, excluding unit criminal liability. Also compares statutory custodial ceilings across all seven offences and proves three-valued undetermined preservation. | `art150_unit_crime_scope_and_threshold_invariance`, `art141_art144_death_penalty_ceiling_comparison`, `drug_and_food_three_valued_undetermined_preservation` |
 | Food JI 16–18; Drug JI 13 | Upstream food-related illegal business (Art. 225) tiers at 100k/500k yuan turnover or 50k/250k yuan illegal gain; knowing resale of Medicare-fraud-obtained drugs enters Art. 312 at 50,000 yuan while instigating Medicare fraud enters Art. 266, with complete invariance to whether the upstream purchaser is criminally prosecuted. | `food_ji_art18_illegal_business_thresholds`, `drug_ji_art13_medicare_fraud_drug_resale` |
 
-Verification: `lake build CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes` passes with 0 errors and 0 warnings; `check_time_period_hygiene.py` reports 0 blocking issues; `check_semantics_conformance.py` reports `ARCHITECTURE PASS` with 0 structural issues; `semantic_mutation_check.py --check-downstream --jobs 2` kills 20/20 mutants (0 survived); `#print axioms` across all 24 public theorems uses only `{propext, Classical.choice, Quot.sound}`. National coverage entries are in [`data/semantic_coverage/criminal-food-drug-safety-crimes.json`](../../../../data/semantic_coverage/criminal-food-drug-safety-crimes.json).
+Verification: `lake build CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes` passes with 0 errors and 0 warnings; `check_time_period_hygiene.py` reports 0 blocking issues; `check_semantics_conformance.py` reports `ARCHITECTURE PASS` with 0 structural issues; `semantic_mutation_check.py --check-downstream --jobs 2` kills 20/20 mutants (0 survived); `#print axioms` across all 24 public theorems uses only `{propext, Classical.choice, Quot.sound}`. National coverage entries are in [`data/semantic_coverage/criminal-food-drug-safety-crimes.json`](../../../../data/semantic_coverage/criminal-food-drug-safety-crimes.json).
 
 ### Actual Outputs vs. Proven Scope
 

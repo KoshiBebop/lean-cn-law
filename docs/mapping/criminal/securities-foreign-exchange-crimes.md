@@ -9,7 +9,7 @@
 
 跨 PR 条款分工：第 191 条与 #2746（`FinancialAndIpCrimes.lean`）存在交叉，一般洗钱罪构成与七类上游犯罪归 `FinancialAndIpCrimes.lean`，本模块仅核验第 225 条非法支付结算/外汇与第 191 条竞合的择一重处。本模块与上游 `CnLaw.Semantics.SecuritiesFunds.ProhibitedActs` 明确分工：不重复《证券法》《证券投资基金法》行政禁止清单或基金关联交易表决程序，专注刑事构成要件、量化门槛、证据推定分层、比例核算与单位犯罪结构。金额统一以整数分（`1 元 = 100 分`）精确运算，比例与倍数采用无浮点整数交叉相乘，自由刑期限按整月（`1 年 = 12 个月`）刻画，“二年内”时间窗口统一调用 `CnLaw.Kernel.TimePeriod` 精确公历计算（`Ymd.addYearsClamped? 2`），拒绝固定 730 天近似。
 
-模块 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.SecuritiesAndForeignExchangeCrimes`，命名空间 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.SecuritiesAndForeignExchangeCrimes`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

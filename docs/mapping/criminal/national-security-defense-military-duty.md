@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）总则第45、56（第1—2款）、72（第1、3款）、76、99条，分则第一章第102至113条，分则第七章第368、369、370、372、375、377、381条，分则第十章第420至425、431、432、435、449、450、451条，联读现行有效且未经修改的两件司法解释：[《最高人民法院关于审理危害军事通信刑事案件具体应用法律若干问题的解释》](https://www.court.gov.cn/fabu/xiangqing/1175.html)（`法释〔2007〕13号`，2007-06-29 施行，第1至7条全文）与[《最高人民法院、最高人民检察院关于办理妨害武装部队制式服装、车辆号牌管理秩序等刑事案件具体应用法律若干问题的解释》](https://www.court.gov.cn/fabu/xiangqing/3019.html)（`法释〔2011〕16号`，2011-08-01 施行，第1至7条全文）。全部条文引文与固定语料快照及最高人民法院官方发布文本逐字一致。金额统一以整数“分”（`1 元 = 100 分`）精确运算，自由刑幅度统一以整月（`1 年 = 12 个月`）表示，连续使用期间调用 `CnLaw.Kernel.TimePeriod` 精确格里高利历月/年运算（绝不使用固定天数近似）。
 
-模块 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.NationalSecurityDefenseAndMilitaryDuty`，命名空间 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.NationalSecurityDefenseAndMilitaryDuty`。与既有 `CnLaw.Semantics.Counterespionage.Measures`（《反间谍法》行政调查处置）及总则剥夺政治权利期限执行模块互补，不重复建模。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty`。与既有 `CnLaw.Semantics.Counterespionage.Measures`（《反间谍法》行政调查处置）及总则剥夺政治权利期限执行模块互补，不重复建模。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

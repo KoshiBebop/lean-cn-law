@@ -56,7 +56,7 @@ import CnLaw.Kernel.TimePeriod
    （no-hiding），对照第182条第2款与第231条全额转致自然人两档量刑与1:1同额标准，以及普通非责任人员全面排除。
 -/
 
-namespace CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.SecuritiesAndForeignExchangeCrimes
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes
 
 open CnLaw CnLaw.Organization CnLaw.TimePeriod
 
@@ -3090,4 +3090,4 @@ example :
       (ArticleId.ordinary 8, "1"), (ArticleId.ordinary 9, "1")]] := by
   decide
 
-end CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.SecuritiesAndForeignExchangeCrimes
+end CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes

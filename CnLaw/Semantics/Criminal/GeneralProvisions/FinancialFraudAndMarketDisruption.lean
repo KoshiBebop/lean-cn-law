@@ -46,7 +46,7 @@ import CnLaw.Kernel.TimePeriod
 - 个案中的“其他严重情节”“其他特别严重情节”“情节轻微”“可以不起诉/可以免予刑事处罚”的自由裁量及数罪并罚具体合并刑期由外部裁判决定。
 -/
 
-namespace CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FinancialFraudAndMarketDisruption
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption
 
 open CnLaw CnLaw.Organization CnLaw.TimePeriod
 
@@ -2349,4 +2349,4 @@ example :
     sourceJi2018Art13.provision.article = .ordinary 13 := by
   decide
 
-end CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FinancialFraudAndMarketDisruption
+end CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption

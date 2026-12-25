@@ -7,7 +7,7 @@
 
 跨 PR 条款分工：第 140、149、150 条与 #2746（`CounterfeitGoods.lean`）存在交叉，本模块专注危害药品/食品安全场景下的第 149 条兜底择一重处与第 150 条排除第 336 条单位犯罪衔接，一般伪劣商品阶梯归 `CounterfeitGoods.lean`。
 
-模块 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes` · 命名空间 `CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes` · 命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes`。
 
 | 条款 / 依据 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@
 | 刑法 150；药品解释 17；食品解释 23 | 第150条涵盖第140–148条（含141、142、142-1、143、144条），实行单位判处罚金且直接责任人员 1:1 适用自然人定罪量刑标准；第336条不在第150条范围内且无单位犯罪明文，不成立单位犯罪。同步证明七罪法定最高主刑分布及三值未定要件的保守闭环。 | `art150_unit_crime_scope_and_threshold_invariance`, `art141_art144_death_penalty_ceiling_comparison`, `drug_and_food_three_valued_undetermined_preservation` |
 | 食品解释 16–18；药品解释 13 | 上游涉食品非法经营罪（刑法第225条）按经营额 10万/50万 或违法所得 5万/25万 双通道分档；倒卖医保骗保药品明知达5万元入第312条，指使骗保入第266条，且上游购药人是否被追责对下游定罪完全无关。 | `food_ji_art18_illegal_business_thresholds`, `drug_ji_art13_medicare_fraud_drug_resale` |
 
-验证结果：`lake build CnLaw.Semantics.Criminal.FoodDrugAndFinancialSecurity.FoodAndDrugSafetyCrimes`（0 错误、0 警告）；`check_time_period_hygiene.py`（0 阻塞问题）；`check_semantics_conformance.py`（`ARCHITECTURE PASS`：0 项架构问题）；`semantic_mutation_check.py --check-downstream --jobs 2`（20/20 变异拦截，0 存活）；24 条公开定理 `#print axioms` 均仅在 `{propext, Classical.choice, Quot.sound}` 范围内。全国覆盖登记见 [`data/semantic_coverage/criminal-food-drug-safety-crimes.json`](../../../data/semantic_coverage/criminal-food-drug-safety-crimes.json)。
+验证结果：`lake build CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes`（0 错误、0 警告）；`check_time_period_hygiene.py`（0 阻塞问题）；`check_semantics_conformance.py`（`ARCHITECTURE PASS`：0 项架构问题）；`semantic_mutation_check.py --check-downstream --jobs 2`（20/20 变异拦截，0 存活）；24 条公开定理 `#print axioms` 均仅在 `{propext, Classical.choice, Quot.sound}` 范围内。全国覆盖登记见 [`data/semantic_coverage/criminal-food-drug-safety-crimes.json`](../../../data/semantic_coverage/criminal-food-drug-safety-crimes.json)。
 
 ### 实际输出与已证明范围说明
 
