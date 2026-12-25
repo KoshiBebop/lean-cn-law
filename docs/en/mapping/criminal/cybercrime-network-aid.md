@@ -2,7 +2,7 @@
 
 Articles 285, 286, 286-1, 287, 287-1, and 287-2 of Chapter VI, Section 1 of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`), read together with Articles 1–18 of the SPC and SPP Interpretation on Criminal Cases of Illegal Use of Information Networks and Aiding Information Network Criminal Activities (`Fa Shi [2019] No. 15`, effective 2019-11-01), Point 5 of the SPC, SPP, and MPS Opinion on Handling Criminal Cases of Aiding Information Network Criminal Activities (`Fa Fa [2025] No. 12`, issued 2025-07-22 and promulgated/effective 2025-07-28), and General Part Articles 37-1, 42, 45, 72, and 99. Listed as in force in the [NPC catalog of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), checked on 2026-12-17 against promulgated statutory and judicial-document texts (external judicial-interpretation mirror registrations are tracked in `results/judicial_links/sources.jsonl`, with pending source keys in Lean code). Monetary amounts use exact integer fen (`1 yuan = 100 fen`), cross-category record conversions use truncation-free integer linear combinations, and custodial or occupational-prohibition terms are checked in whole calendar months.
 
-Module `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid`, namespace `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid`.
 
 | Provision | Elements, numerical thresholds and legal effects | Proofs |
 | --- | --- | --- |

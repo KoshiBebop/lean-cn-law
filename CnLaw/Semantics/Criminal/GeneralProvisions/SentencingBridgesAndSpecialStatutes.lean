@@ -36,7 +36,7 @@ import CnLaw.Kernel.Organization
 计算法定要件、期间/金额区间与候选解释结论；具体追诉标准、社区矫正日常考核及个案裁量幅度由外部规范与证据另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PersonalAndPublicOrder.SentencingBridgesAndSpecialStatutes
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑析取确证等价式，供各条要件化简"]
@@ -2321,4 +2321,4 @@ example :
      (.registered "cn_04_057", "2012-01-01", 28, "1"),
      (.registered "cn_04_057", "2012-01-01", 28, "2")] := by decide
 
-end CnLaw.Semantics.Criminal.PersonalAndPublicOrder.SentencingBridgesAndSpecialStatutes
+end CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes

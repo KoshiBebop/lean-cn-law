@@ -33,7 +33,7 @@ import CnLaw.Kernel.Organization
 及法定刑幅度路由；人体损伤程度鉴定标准细节、自首立功等总则量刑调节及第69条数罪并罚具体合并刑期由外部鉴定与刑法总则专题另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PersonalAndPublicOrder.PersonalInfoAndBodilyConversion
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑析取确证充要引理"]
@@ -1903,4 +1903,4 @@ example :
      [(333, "2"), (333, "1"), (234, "1"), (234, "2")],
      [(333, "2"), (333, "1"), (234, "1"), (234, "2")]] := rfl
 
-end CnLaw.Semantics.Criminal.PersonalAndPublicOrder.PersonalInfoAndBodilyConversion
+end CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion

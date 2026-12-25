@@ -26,7 +26,7 @@ import CnLaw.Kernel.Organization
 模型边界：金额统一以整数“分”（`Nat`，`1 元 = 100 分`）精确运算，比例折算统一采用无截断整数线性组合，自由刑与职业禁止期限按整月核计（`1 年 = 12 个月`）。未查明事实在强克林三值逻辑下保持 `.undetermined`。《法释〔2011〕19号》关于第285、286条具体台数与违法所得的细分证据采信、第15条“犯罪情节轻微”不起诉或免予刑事处罚的裁量权衡，以及第18条罚金具体数额的量刑综合裁量由外部证据与总则规范另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid
 
 open CnLaw CnLaw.Organization
 
@@ -2687,4 +2687,4 @@ example :
        (11, "1"), (5, "1"), (12, "1"), (12, "2"), (13, "1"), (14, "1"), (15, "1"), (18, "1")] := by
   decide
 
-end CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid
+end CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid

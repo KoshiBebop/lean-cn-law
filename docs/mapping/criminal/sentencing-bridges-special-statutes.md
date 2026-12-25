@@ -2,7 +2,7 @@
 
 涵盖《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第37条、第37条之一、第42条、第45条、第69条、第72条、第76条、第133条之一，《中华人民共和国反有组织犯罪法》（2021-12-24 通过，2022-05-01 施行，`cn_08_003`）第2条、第36条、第37条，《中华人民共和国反电信网络诈骗法》（2022-09-02 通过，2022-12-01 施行，`cn_08_004`）第6条、第15条、第18条、第25条、第43条，《中华人民共和国反间谍法》（2023-04-26 修订，2023-07-01 施行，`cn_08_002`）第62条、第63条，以及配套对照规范《中华人民共和国行政强制法》（2011-06-30 通过，2012-01-01 施行，`cn_04_057`）第28条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录上述现行有效法律，所用条文引句2026-12-17 核对现行有效公布文本。
 
-模块 `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.SentencingBridgesAndSpecialStatutes`，命名空间 `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.SentencingBridgesAndSpecialStatutes`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |

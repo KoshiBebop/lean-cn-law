@@ -17,7 +17,7 @@ import CnLaw.Kernel.Organization
 自由刑统一按公历整月比较上下限（`1 年 = 12 个月`），依《刑法》第99条“以上、以下、以内，包括本数”。
 -/
 
-namespace CnLaw.Semantics.Criminal.PersonalAndPublicOrder.ProceedsConcealmentAndJudgmentDefiance
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance
 
 open CnLaw CnLaw.Organization
 
@@ -2664,4 +2664,4 @@ example :
       ("以捏造的事实提起民事诉讼", [.art307AFalseLitigationBasic]),
       ("妨害司法秩序", [.art307AFalseLitigationSerious])] }
 
-end CnLaw.Semantics.Criminal.PersonalAndPublicOrder.ProceedsConcealmentAndJudgmentDefiance
+end CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance

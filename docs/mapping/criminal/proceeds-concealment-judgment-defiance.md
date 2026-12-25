@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第六章妨害社会管理秩序罪第二节妨害司法罪第312条、第313条，联读《最高人民法院、最高人民检察院关于办理掩饰、隐瞒犯罪所得、犯罪所得收益刑事案件适用法律若干问题的解释》（2025-08-26 施行，同时废止法释〔2015〕11号与法释〔2021〕8号）第1条至第12条，以及《最高人民法院、最高人民检察院关于办理拒不执行判决、裁定刑事案件适用法律若干问题的解释》（法释〔2024〕11号，2024-12-01 施行，同时废止法释〔2015〕16号）第1条至第16条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，2026-12-17 核对母法公布文本与两高公布文本（司法解释仓外镜像登记见 `results/judicial_links/sources.jsonl`，代码内暂以待登记标识标注）。金额统一按整数“分”（`1 元 = 100 分`）精确比较，自由刑统一按公历整月核对闭区间上下限。
 
-模块 `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.ProceedsConcealmentAndJudgmentDefiance`，命名空间 `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.ProceedsConcealmentAndJudgmentDefiance`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance`。
 
 | 条款 | 构成要件、2024—2025年新解释门槛与罪间分流规则 | 证明 |
 | --- | --- | --- |

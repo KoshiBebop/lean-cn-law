@@ -2,7 +2,7 @@
 
 Articles 234 and 253-1 (Chapter IV, Crimes of Infringing upon Citizens' Personal and Democratic Rights) and Article 333 (Chapter VI, Crimes of Obstructing the Administration of Public Order), together with related Articles 286-1 and 287-1 of the Criminal Law of the People's Republic of China (as amended by Amendment XII on December 29, 2023, effective March 1, 2024), read alongside Articles 1 through 12 of the Interpretation of the Supreme People's Court and the Supreme People's Procuratorate on Several Issues Concerning the Application of Law in Handling Criminal Cases of Infringing on Citizens' Personal Information (`法释〔2017〕10号`, effective June 1, 2017). The active statutory text is listed in the [NPC Directory of Laws in Force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), and all source quotations were checked on 2026-12-17 against promulgated statutory and judicial-interpretation texts (external mirror entries tracked in `results/judicial_links/sources.jsonl`, with pending source keys in Lean code). Monetary thresholds are computed in exact integer fen (`1 yuan = 100 fen`), and multi-tier record counts are aggregated in exact integer weighted units without division truncation.
 
-Module `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.PersonalInfoAndBodilyConversion`, namespace `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.PersonalInfoAndBodilyConversion`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion`.
 
 | Article | Offence Elements, Quantitative Thresholds, and Legal Effects | Theorems |
 | --- | --- | --- |

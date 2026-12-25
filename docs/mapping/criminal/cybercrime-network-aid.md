@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）分则第六章第一节第285条、第286条、第286条之一、第287条、第287条之一、第287条之二，联读《最高人民法院、最高人民检察院关于办理非法利用信息网络、帮助信息网络犯罪活动等刑事案件适用法律若干问题的解释》（`法释〔2019〕15号`，2019-11-01 施行）第1至18条、《最高人民法院、最高人民检察院、公安部关于办理帮助信息网络犯罪活动等刑事案件有关问题的意见》（`法发〔2025〕12号`，2025-07-22 印发、2025-07-28 公布施行）第5点及《刑法》总则第37条之一、第42条、第45条、第72条、第99条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，2026-12-17 核对母法公布文本与两高一部公布文本（司法解释仓外镜像登记见 `results/judicial_links/sources.jsonl`，代码内暂以待登记标识标注）。金额统一以整数“分”（`1 元 = 100 分`）精确运算，跨类条数折算采用无截断整数线性组合，刑期与职业禁止期限按公历整月核对。
 
-模块 `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid`，命名空间 `CnLaw.Semantics.Criminal.PersonalAndPublicOrder.CybercrimeAndNetworkAid`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |
