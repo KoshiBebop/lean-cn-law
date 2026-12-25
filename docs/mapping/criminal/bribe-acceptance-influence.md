@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29 经《刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）分则第八章第385条、第386条、第388条、第388条之一（关联第383条、第387条及总则第25条、第45条），联读《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》（`法释〔2016〕9号`，2016-04-18 施行）第1至4条、第10条、第12至13条、第15至17条，以及《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》（`法释〔2026〕6号`，2026-05-01 施行）第11至15条。全部引句逐字核对固定镜像与两高正式公布文本，金额统一采用整数“分”（`1 元 = 100 分`，`1 万元 = 1,000,000 分`）精确运算。
 
-模块 `CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence`，命名空间 `CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

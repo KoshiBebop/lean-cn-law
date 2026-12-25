@@ -2,7 +2,7 @@
 
 Articles 385, 386, 388, and 388-1 of Chapter VIII of the Specific Provisions of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`, read in conjunction with Articles 383, 387, and General Provisions Articles 25 and 45), together with Articles 1–4, 10, 12–13, and 15–17 of the Interpretation of the Supreme People's Court and the Supreme People's Procuratorate on Several Issues Concerning the Application of Law in Handling Criminal Cases of Graft and Bribery (`Fa Shi [2016] No. 9`, effective 2016-04-18) and Articles 11–15 of the Interpretation (II) of the Supreme People's Court and the Supreme People's Procuratorate on Several Issues Concerning the Application of Law in Handling Criminal Cases of Graft and Bribery (`Fa Shi [2026] No. 6`, effective 2026-05-01). All statutory and judicial-interpretation quotations are matched character-for-character against the pinned repository mirror and promulgated official texts. Monetary quantities are modeled in exact integer fen (`1 yuan = 100 fen`, `10,000 yuan = 1,000,000 fen`).
 
-Module `CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence`, namespace `CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence`.
 
 | Provision | Elements, numerical thresholds and legal effects | Proofs |
 | --- | --- | --- |

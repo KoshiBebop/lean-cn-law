@@ -2,7 +2,7 @@
 
 Articles 387, 391, 393, 395, and 396 of Chapter VIII of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`), read together with Articles 1, 2, 4–7, 16, 18, 19, and 24 of the SPC and SPP Interpretation (II) on Criminal Cases of Graft and Bribery (effective 2026-05-01) and Articles 1–3 and 7–9 of the SPC and SPP Interpretation on Criminal Cases of Graft and Bribery (effective 2016-04-18). Listed as in force in the [NPC catalog of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), with all statutory and judicial-interpretation passages matching the repository corpus mirror and promulgated texts verbatim. Monetary amounts use exact integer fen (`1 yuan = 100 fen`) and custodial sentences are checked in whole calendar months with inclusive endpoints.
 
-Module `CnLaw.Semantics.Criminal.GraftAndBribery.UnitBriberyAndAssetCrimes`, namespace `CnLaw.Semantics.Criminal.GraftAndBribery.UnitBriberyAndAssetCrimes`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes`.
 
 | Provision | Elements, 2026 thresholds and conversion rules | Proofs |
 | --- | --- | --- |

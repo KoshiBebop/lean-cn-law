@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第八章贪污贿赂罪第387条、第391条、第393条、第395条、第396条，联读《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》（2026-05-01 施行）第1条、第2条、第4条至第7条、第16条、第18条、第19条、第24条及《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》（2016-04-18 施行）第1条至第3条、第7条至第9条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，全部引句与仓库固定语料镜像及两高公布文本逐字一致。金额统一以整数“分”（`1 元 = 100 分`）精确运算，自由刑统一按公历整月核对闭区间上下限。
 
-模块 `CnLaw.Semantics.Criminal.GraftAndBribery.UnitBriberyAndAssetCrimes`，命名空间 `CnLaw.Semantics.Criminal.GraftAndBribery.UnitBriberyAndAssetCrimes`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes`。
 
 | 条款 | 事实要件、2026年数额阶梯与罪间转化规则 | 证明 |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）总则第93条及分则第八章贪污贿赂罪第382条、第383条、第384条、第394条，联读《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》（`法释〔2016〕9号`，2016-04-18 施行）第1至6条、第18至19条，《最高人民检察院关于贪污养老、医疗等社会保险基金能否适用〈最高人民法院最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释〉第一条第二款第一项规定的批复》（`高检发释字〔2017〕1号`，2017-07-26），以及《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》（2026-05-01 施行）第9至10条、第21至24条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，全部引句与仓库固定语料镜像及两高公布文本逐字一致。金额统一以整数“分”（`1 元 = 100 分`）精确运算，日期统一以八位整数（`YYYYMMDD`）核对。
 
-模块 `CnLaw.Semantics.Criminal.GraftAndBribery.GraftAndPublicFunds`，命名空间 `CnLaw.Semantics.Criminal.GraftAndBribery.GraftAndPublicFunds`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

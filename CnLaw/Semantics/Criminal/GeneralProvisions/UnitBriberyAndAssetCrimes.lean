@@ -28,7 +28,7 @@ import CnLaw.Kernel.Organization
 模型边界：金额统一以整数“分”（`Nat`，`1 元 = 100 分`）表示，零浮点运算与零截断除法。未查明事实在强克林三值逻辑下保持 `.undetermined`（无法短路确定刑档时返回 `none`）。总则自首、立功、追诉时效及跨新旧解释施行案件依从旧兼从轻原则选定基准日等事项，由外部证据与总则规范另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.GraftAndBribery.UnitBriberyAndAssetCrimes
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes
 
 open CnLaw CnLaw.Organization
 
@@ -2383,4 +2383,4 @@ example :
      (19, "1"), (18, "1"), (18, "2"), (7, "1"), (24, "1"), (3, "1"), (396, "1"), (396, "2")] := by
   decide
 
-end CnLaw.Semantics.Criminal.GraftAndBribery.UnitBriberyAndAssetCrimes
+end CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes

@@ -2,7 +2,7 @@
 
 Chapter VIII of the Criminal Law of the People's Republic of China (amended December 29, 2023 by Amendment XII, effective March 1, 2024, `cn_08_001`) Articles 389, 390, 390-1 and 392, read together with the Joint SPC/SPP Interpretation on Active Bribery Criminal Cases (`法释〔2012〕22号`, effective January 1, 2013), the Joint SPC/SPP Interpretation on Graft and Bribery Criminal Cases (`法释〔2016〕9号`, effective April 18, 2016), and the Joint SPC/SPP Interpretation (II) on Graft and Bribery Criminal Cases (effective May 1, 2026). Listed as currently in force in the [NPC directory of active laws](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf); all statutory and judicial-interpretation quotations match the repository's pinned corpus mirror and promulgated texts verbatim. Monetary thresholds are computed in exact integer fen (`1 yuan = 100 fen`).
 
-Module `CnLaw.Semantics.Criminal.GraftAndBribery.BribeOfferingAndMediation`, namespace `CnLaw.Semantics.Criminal.GraftAndBribery.BribeOfferingAndMediation`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation`.
 
 | Article | Fact Elements, Thresholds and Legal Effects | Proof |
 | --- | --- | --- |

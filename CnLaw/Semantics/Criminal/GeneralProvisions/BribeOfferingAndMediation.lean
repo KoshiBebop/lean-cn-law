@@ -37,7 +37,7 @@ import CnLaw.Kernel.Organization
 及法定刑档位路由；罚金具体裁量数额、共同犯罪主从犯区分及第69条数罪并罚具体合并刑期由刑法总则与外部证据另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.GraftAndBribery.BribeOfferingAndMediation
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑析取确证充要引理"]
@@ -2540,4 +2540,4 @@ example :
      [(17, "3")],
      [(17, "1"), (17, "2"), (17, "3"), (17, "4"), (392, "1"), (10, "1"), (1, "1")]] := rfl
 
-end CnLaw.Semantics.Criminal.GraftAndBribery.BribeOfferingAndMediation
+end CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation

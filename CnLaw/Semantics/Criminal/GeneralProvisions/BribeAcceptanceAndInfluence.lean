@@ -21,7 +21,7 @@ import CnLaw.Kernel.Organization
 5. **第388条之一利用影响力受贿罪与第385条量刑分叉**：联读《法释〔2016〕9号》第10条第1款，核验现职近亲属/关系密切人与离职人员/近亲属/关系密切人两款主体共用受贿罪数额情节门槛（3万/20万/300万元与1万/10万/150万元），但主刑严格封顶于36个月、36至84个月（3至7年）、84至180个月（7至15年，无无期徒刑与死刑），全称证明同数额下的入罪同构与法定刑上限分叉。
 -/
 
-namespace CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence
 
 open CnLaw CnLaw.Organization
 
@@ -2487,4 +2487,4 @@ example :
       (1, "1"), (1, "3"), (2, "1"), (3, "1")],
      [(.inserted 388 1, "1"), (45, "1")]] := rfl
 
-end CnLaw.Semantics.Criminal.GraftAndBribery.BribeAcceptanceAndInfluence
+end CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence

@@ -2,7 +2,7 @@
 
 Article 93 of the General Provisions and Articles 382, 383, 384, and 394 of Chapter VIII of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`), read together with Articles 1–6 and 18–19 of the SPC and SPP Interpretation on Criminal Cases of Graft and Bribery (`Fa Shi [2016] No. 9`, effective 2016-04-18), the SPP Reply on Embezzling Pension, Medical and Other Social Insurance Funds (`Gao Jian Fa Shi Zi [2017] No. 1`, 2017-07-26), and Articles 9–10 and 21–24 of the SPC and SPP Interpretation (II) on Criminal Cases of Graft and Bribery (effective 2026-05-01). Listed as in force in the [NPC catalog of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), with all statutory and judicial-interpretation passages matching the repository corpus mirror and promulgated texts verbatim. Monetary amounts use exact integer fen (`1 yuan = 100 fen`) and dates use eight-digit `YYYYMMDD` integers.
 
-Module `CnLaw.Semantics.Criminal.GraftAndBribery.GraftAndPublicFunds`, namespace `CnLaw.Semantics.Criminal.GraftAndBribery.GraftAndPublicFunds`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds`.
 
 | Provision | Elements, numerical thresholds and legal effects | Proofs |
 | --- | --- | --- |

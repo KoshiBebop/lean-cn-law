@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第八章贪污贿赂罪第389条、第390条、第390条之一、第392条，联读《最高人民法院、最高人民检察院关于办理行贿刑事案件具体应用法律若干问题的解释》（`法释〔2012〕22号`，2013-01-01 施行）、《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》（`法释〔2016〕9号`，2016-04-18 施行）及《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》（2026-05-01 施行）。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效版本，全部引句与仓库固定语料镜像及两高公布文本逐字一致。金额统一以整数“分”（`1 元 = 100 分`）精确运算。
 
-模块 `CnLaw.Semantics.Criminal.GraftAndBribery.BribeOfferingAndMediation`，命名空间 `CnLaw.Semantics.Criminal.GraftAndBribery.BribeOfferingAndMediation`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

@@ -24,7 +24,7 @@ import CnLaw.Kernel.Organization
 模型边界：金额统一以整数“分”（`Nat`，`1 元 = 100 分`）精确运算，日期统一以八位整数（`YYYYMMDD`）表示，零浮点运算与零截断除法。未查明事实在强克林三值逻辑下保持 `.undetermined`（无法排除潜在更高刑档时量刑档位返回 `none`）。共同犯罪主从犯具体证据权重、总则第67条一般自首及第68条立功的裁量幅度、跨新旧司法解释案件依第12条从旧兼从轻确定的适用基准日由外部规范与个案证据另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.GraftAndBribery.GraftAndPublicFunds
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds
 
 open CnLaw CnLaw.Organization
 
@@ -2586,4 +2586,4 @@ example :
      (6, "1"), (384, "1"), (384, "2"), (5, "1"), (9, "1"), (10, "1"), (93, "1"), (93, "2")] := by
   decide
 
-end CnLaw.Semantics.Criminal.GraftAndBribery.GraftAndPublicFunds
+end CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds
