@@ -34,7 +34,7 @@ import Init.Omega
 三值 `FactStatus`（`.established` / `.negated` / `.undetermined`）忠实传递，绝不作静默布尔坍缩或越权填补。
 -/
 
-namespace CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.SmugglingOffences
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
 open CnLaw CnLaw.Organization
 
 /-! ## 零、三值逻辑基础辅助引理 -/
@@ -3413,4 +3413,4 @@ example :
      [(277, "1"), (277, "5")],
      [(157, "1"), (157, "2"), (151, "1"), (277, "1"), (277, "5")]] := rfl
 
-end CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.SmugglingOffences
+end CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences

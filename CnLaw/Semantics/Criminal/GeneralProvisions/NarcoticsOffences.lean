@@ -39,7 +39,7 @@ import Init.Data.List.Perm
    竞合时禁止双重重复评价、第74条缓刑与第81条假释法定禁令仅绑定“累犯”而不剥夺纯毒品再犯适用资格的精确结构定理。
 -/
 
-namespace CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.NarcoticsOffences
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
 
 open CnLaw CnLaw.LawSource CnLaw.LegalModel CnLaw.Organization
 
@@ -3333,4 +3333,4 @@ private theorem typicalCase_narcotics_multiDrug_harvestCutoff_and_art356_calibra
       ⟨false, true, .narcoticsRecidivism356Only, 1, false, false⟩ := by
   decide
 
-end CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.NarcoticsOffences
+end CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences

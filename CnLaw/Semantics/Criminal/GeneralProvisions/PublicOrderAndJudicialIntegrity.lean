@@ -33,7 +33,7 @@ import CnLaw.Kernel.Organization
    事前通谋以共同犯罪论处、共同犯罪人互相窝藏包庇不另定罪与被窝藏人宣告无罪的连带无罪。
 -/
 
-namespace CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.PublicOrderAndJudicialIntegrity
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity
 
 open CnLaw CnLaw.LawSource CnLaw.LegalModel CnLaw.Organization
 
@@ -3501,4 +3501,4 @@ private theorem typicalCase_publicOrder_calibration :
       ⟨false, false, true, 120, false, 0, false, false, 36⟩ = true := by
   decide
 
-end CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.PublicOrderAndJudicialIntegrity
+end CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity

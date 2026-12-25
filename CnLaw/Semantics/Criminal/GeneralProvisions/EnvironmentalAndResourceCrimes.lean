@@ -53,7 +53,7 @@ import CnLaw.Kernel.TimePeriod
 精确整数（分、千克、亩、立方米、株、小时、人数）及公历日期区间（`CnLaw.TimePeriod.Ymd`）核验；专门性污染物鉴定规程、共同犯罪主从犯量刑调节及第69条数罪并罚合并刑期由专门模块另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes
 open CnLaw CnLaw.Organization CnLaw.TimePeriod
 
 @[legal_auxiliary "三值逻辑析取确证充要引理"]
@@ -3532,4 +3532,4 @@ example :
      [(346, "1"), (13, "1"), (9, "1")],
      [(346, "1"), (13, "1"), (9, "1")]] := rfl
 
-end CnLaw.Semantics.Criminal.EnvironmentDrugsAndSmuggling.EnvironmentalAndResourceCrimes
+end CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes
