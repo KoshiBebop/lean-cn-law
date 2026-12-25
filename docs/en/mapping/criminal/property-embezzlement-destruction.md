@@ -2,7 +2,7 @@
 
 Articles 270, 271, 272, 273, 275, and 276 of Chapter V of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`), explicitly separating the pre-Amendment XI 1997 statutory penalty text (`cn_08_001`, edition `1997-10-01`) from the post-Amendment XI text (adopted 2020-12-26, effective 2021-03-01) for Articles 271 and 272, read together with the SPC Interpretation on Joint Crimes in Graft and Corporate Embezzlement Cases (2000-07-08), the SPC and SPP Interpretation on Criminal Cases of Graft and Bribery (effective 2016-04-18), the SPC and SPP Interpretation (II) on Criminal Cases of Graft and Bribery (effective 2026-05-01), and the SPP Reply on Misappropriating Unemployment Insurance Funds and Basic Living Guarantee Funds for Laid-Off Workers (`Gao Jian Fa Shi Zi [2003] No. 1`, 2003-01-28). Listed as in force in the [NPC catalog of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), with all statutory and judicial-interpretation passages matching official promulgated texts and the repository corpus mirror verbatim. Monetary amounts use exact integer fen (`1 yuan = 100 fen`) and dates use eight-digit `YYYYMMDD` integers.
 
-Module `CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction`, namespace `CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction`.
 
 | Provision | Elements, numerical thresholds and legal effects | Proofs |
 | --- | --- | --- |

@@ -31,7 +31,7 @@ import CnLaw.Kernel.Organization
 模型边界：金额统一以整数“分”（`Nat`，`1 元 = 100 分`）表示，日期统一以 `YYYYMMDD` 整数（`Nat`）表示，零浮点运算与零截断除法。未查明事实在强克林三值逻辑下保持 `.undetermined`（无法短路排除时量刑返回 `none`）。第98条告诉才处理的强制代告诉例外、共同犯罪主从犯具体证据认定及总则自首立功等裁量情节由外部规范与个案证据另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
 
 open CnLaw CnLaw.Organization
 
@@ -2457,4 +2457,4 @@ example :
      (276, "1"), (275, "1")] := by
   decide
 
-end CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction
+end CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction

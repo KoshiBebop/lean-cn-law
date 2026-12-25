@@ -17,7 +17,7 @@ import CnLaw.Kernel.Organization
 模型输出仅核对法定构成要件、法定刑档位触发条件与罚金法定上下限，不替代个案具体量刑裁量。
 -/
 
-namespace CnLaw.Semantics.Criminal.PropertyOffences.FraudAndExtortion
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion
 
 open CnLaw CnLaw.Organization
 
@@ -2202,4 +2202,4 @@ example :
      (274, "1")] := by
   decide
 
-end CnLaw.Semantics.Criminal.PropertyOffences.FraudAndExtortion
+end CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion

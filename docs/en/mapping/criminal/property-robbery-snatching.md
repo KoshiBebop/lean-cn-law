@@ -2,7 +2,7 @@
 
 Criminal Law of the People's Republic of China (amended December 29, 2023 by Amendment XII, effective March 1, 2024, `cn_08_001`), read together with the Supreme People's Court Interpretation on Robbery Cases (`法释〔2000〕35号`, effective November 28, 2000), the Supreme People's Court Official Reply on Intentional Homicide Committed in Connection with Robbery (`法释〔2001〕16号`, effective May 26, 2001), and the Joint SPC/SPP Interpretation on Snatching Criminal Cases (`法释〔2013〕25号`, effective November 18, 2013). Listed as currently in force in the [NPC directory of active laws](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf); statutory and judicial-interpretation quotations match the repository's pinned corpus mirror verbatim.
 
-Module `CnLaw.Semantics.Criminal.PropertyOffences.RobberyAndSnatching`, namespace `CnLaw.Semantics.Criminal.PropertyOffences.RobberyAndSnatching`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching`.
 
 | Article | Fact and Legal Effect | Proof |
 | --- | --- | --- |

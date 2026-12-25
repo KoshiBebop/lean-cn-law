@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`），结合《最高人民法院关于审理抢劫案件具体应用法律若干问题的解释》（`法释〔2000〕35号`，2000-11-28 施行）、《最高人民法院关于抢劫过程中故意杀人案件如何定罪问题的批复》（`法释〔2001〕16号`，2001-05-26 施行）及《最高人民法院、最高人民检察院关于办理抢夺刑事案件适用法律若干问题的解释》（`法释〔2013〕25号`，2013-11-18 施行）。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效版本，所用条文与司法解释引句同仓库固定语料镜像逐字一致。
 
-模块 `CnLaw.Semantics.Criminal.PropertyOffences.RobberyAndSnatching`，命名空间 `CnLaw.Semantics.Criminal.PropertyOffences.RobberyAndSnatching`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |

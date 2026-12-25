@@ -2,7 +2,7 @@
 
 Articles 264 and 265 of Chapter V of the Criminal Law of the People's Republic of China (as amended by Amendment XII on 2023-12-29, effective 2024-03-01, `cn_08_001`), read together with Articles 1–3, 6–9, and 12–14 of the Interpretation of the Supreme People's Court and the Supreme People's Procuratorate on Several Issues Concerning the Application of Law in Handling Criminal Cases of Theft (`Fa Shi [2013] No. 8`, effective 2013-04-04) and the Reply of the Supreme People's Procuratorate on How to Apply the Law Where Relevant Personnel of a Unit Organize and Commit Theft (`Gao Jian Fa Shi Zi [2002] No. 5`, issued 2002-08-09). All quoted provisions match the pinned repository mirror and official promulgated texts verbatim. Monetary amounts are represented in exact integer fen (`1 yuan = 100 fen`) and 50% threshold reductions use exact integer cross-multiplication (`floorFen ≤ 2 * stolenFen`) with no floating-point arithmetic or truncating division.
 
-Module `CnLaw.Semantics.Criminal.PropertyOffences.Theft`, namespace `CnLaw.Semantics.Criminal.PropertyOffences.Theft`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.Theft`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.Theft`.
 
 | Provision | Elements, numerical thresholds and legal effects | Proofs |
 | --- | --- | --- |

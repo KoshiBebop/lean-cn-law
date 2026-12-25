@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第 266 条（诈骗罪）、第 274 条（敲诈勒索罪），联立最高人民法院、最高人民检察院现行有效刑事司法解释：`法释〔2011〕7号`（2011-04-08 施行，诈骗刑事案件第 1—10 条）与`法释〔2013〕10号`（2013-04-27 施行，敲诈勒索刑事案件第 1—8 条）。全部货币阈值统一以人民币整数“分”（`1 元 = 100 分`，`1 万元 = 1_000_000 分`）精确表达，50% 与 80% 折算采用自然数交叉相乘，无浮点与整除截断近似。
 
-模块 `CnLaw.Semantics.Criminal.PropertyOffences.FraudAndExtortion`，命名空间 `CnLaw.Semantics.Criminal.PropertyOffences.FraudAndExtortion`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |

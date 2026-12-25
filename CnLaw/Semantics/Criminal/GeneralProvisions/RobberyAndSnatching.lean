@@ -34,7 +34,7 @@ import CnLaw.Kernel.Organization
 及法定刑幅度路由；共同犯罪主从犯区分、未遂从轻减轻、自首立功及第69条数罪并罚具体合并刑期由总则专题与个案证据另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PropertyOffences.RobberyAndSnatching
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑析取确证充要引理，供各条复合要件化简"]
@@ -2370,4 +2370,4 @@ example :
      (269, "1"), (263, "1"), (1, "2"),
      (269, "1"), (263, "1"), (263, "1.1"), (1, "2")] := by decide
 
-end CnLaw.Semantics.Criminal.PropertyOffences.RobberyAndSnatching
+end CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching

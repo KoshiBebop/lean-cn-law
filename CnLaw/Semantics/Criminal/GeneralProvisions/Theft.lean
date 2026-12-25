@@ -20,7 +20,7 @@ import CnLaw.Kernel.LegalModel.Attributes
 6. **第265条盗接通信线路、复制电信码号转致与单位组织盗窃自然人归责**：核验第265条“以牟利为目的”刚性前置要件，以及《高检发释字〔2002〕5号》与《法释〔2013〕8号》第13条下单位本身不构成盗窃罪、直接责任人员（组织者、指使者、直接实施者）按第264条自然人犯罪追责的归责边界。
 -/
 
-namespace CnLaw.Semantics.Criminal.PropertyOffences.Theft
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.Theft
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值合取的确证等价，供累积构成要件化简"]
@@ -1481,4 +1481,4 @@ example :
      [(13, "1")],
      [(13, "1"), (264, "1"), (ArticleId.body, "4")]] := rfl
 
-end CnLaw.Semantics.Criminal.PropertyOffences.Theft
+end CnLaw.Semantics.Criminal.GeneralProvisions.Theft

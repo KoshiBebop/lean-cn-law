@@ -2,7 +2,7 @@
 
 《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第五章侵犯财产罪第270条、第271条、第272条、第273条、第275条、第276条，并就第271条、第272条显式区分《刑法修正案（十一）》（2020-12-26 通过，2021-03-01 施行）修正前的 1997 年修订版母法法定刑文本（`cn_08_001`，版别 `1997-10-01`），联读《最高人民法院关于审理贪污、职务侵占案件如何认定共同犯罪几个问题的解释》（2000-07-08）、《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》（2016-04-18 施行）、《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释（二）》（2026-05-01 施行）及《最高人民检察院关于挪用失业保险基金和下岗职工基本生活保障资金的行为适用法律问题的批复》（`高检发释字〔2003〕1号`，2003-01-28）。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，全部引句与官方公布文本及仓库固定语料镜像逐字一致。金额统一以整数“分”（`1 元 = 100 分`）精确运算，时间节点统一以八位整数日期（`YYYYMMDD`）核对。
 
-模块 `CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction`，命名空间 `CnLaw.Semantics.Criminal.PropertyOffences.EmbezzlementAndDestruction`。
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction`。
 
 | 条款 | 事实要件、数额标准与法律效果 | 证明 |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 Criminal Law of the People’s Republic of China (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Articles 266 (fraud) and 274 (extortion), paired with active Supreme People’s Court and Supreme People’s Procuratorate judicial interpretations: `Fa Shi [2011] No. 7` (effective 2011-04-08, fraud criminal cases, Articles 1–10) and `Fa Shi [2013] No. 10` (effective 2013-04-27, extortion criminal cases, Articles 1–8). All monetary thresholds are modeled in exact integer RMB fen (`1 yuan = 100 fen`, `10,000 yuan = 1_000_000 fen`) using exact integer cross-multiplication for the 50% and 80% statutory ratios, with no floating-point operations or division truncation.
 
-Module `CnLaw.Semantics.Criminal.PropertyOffences.FraudAndExtortion`, namespace `CnLaw.Semantics.Criminal.PropertyOffences.FraudAndExtortion`.
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion`.
 
 | Provision | Facts and effects | Proofs |
 | --- | --- | --- |
