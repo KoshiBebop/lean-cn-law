@@ -40,7 +40,7 @@ import Init.Data.List.Perm
    以及《解释（一）》第9条从严惩处、第10条司法解释冲突适用规则。
 -/
 
-namespace CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.MalfeasanceInOffice
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
 
 open CnLaw CnLaw.LawSource CnLaw.LegalModel CnLaw.Organization
 
@@ -2942,4 +2942,4 @@ private theorem typicalCase_malfeasance_postFilingRecovery_and_briberyDuality_ca
       some ⟨.singleHeavierOffence, 48, 48, true⟩ := by
   decide
 
-end CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.MalfeasanceInOffice
+end CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice

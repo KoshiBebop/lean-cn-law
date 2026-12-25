@@ -44,7 +44,7 @@ import CnLaw.Kernel.Organization
 罪名转化或竞合路由及分则法定刑幅度；法医损伤鉴定技术标准细节及自首、立功、数罪并罚具体合并刑期由外部鉴定与总则专题另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.PersonalRightsAndSelfDefense
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑合取确证充要引理"]
@@ -2859,4 +2859,4 @@ private theorem guidingCase93_and_sppGuidingCase47_selfDefense_calibration :
       some ⟨.specialDefenseExempt, .established, false⟩ := by
   decide
 
-end CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.PersonalRightsAndSelfDefense
+end CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense

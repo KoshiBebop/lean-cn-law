@@ -48,7 +48,7 @@ import CnLaw.Kernel.Organization
 及法定刑幅度匹配；事故技术鉴定细节、自首立功等总则量刑调节及第69条数罪并罚具体合并执行刑期由外部证据与刑法总则专题另核。
 -/
 
-namespace CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.ProductionSafetyAndDangerousOperations
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations
 open CnLaw CnLaw.Organization
 
 @[legal_auxiliary "三值逻辑析取确证充要引理"]
@@ -3127,4 +3127,4 @@ private theorem typicalCase_dangerousOperations_stopOrder_calibration :
       some ⟨.majorLiabilityAccident134Para1, .upToThreeYearsOrDetention, .noFine⟩ := by
   decide
 
-end CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.ProductionSafetyAndDangerousOperations
+end CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations

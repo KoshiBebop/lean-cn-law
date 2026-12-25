@@ -34,7 +34,7 @@ import CnLaw.Kernel.Organization
 实质危害性综合评估保留 `FactStatus` 三值状态（`.established` / `.negated` / `.undetermined`），不作静默布尔坍缩。
 -/
 
-namespace CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.TrafficAndWeaponsPublicSafety
+namespace CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety
 open CnLaw CnLaw.Organization
 
 /-! ## 零、三值逻辑基础辅助引理 -/
@@ -2717,4 +2717,4 @@ private theorem typicalCase_fashi2018_8_carnivalAirGunStall_calibration :
       (.established, some ⟨.threeToTenYearsFixedTerm, .noFine⟩) := by
   decide
 
-end CnLaw.Semantics.Criminal.PublicSafetyAndMalfeasance.TrafficAndWeaponsPublicSafety
+end CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety
